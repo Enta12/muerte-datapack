@@ -1,0 +1,8 @@
+# @s = joueur à inscrire
+
+execute if entity @s[tag=muerte.participant] run tellraw @s {"text":"Tu es déjà inscrit à la partie.","color":"yellow"}
+execute if entity @s[tag=muerte.participant] run return fail
+
+tag @s add muerte.participant
+scoreboard players add $count muerte.participants 1
+tellraw @s {"text":"Tu es inscrit à la partie.","color":"green"}
