@@ -2,8 +2,11 @@
 
 execute in minecraft:overworld run time set day
 
-# Kills de la partie à zéro
+# Kills de la partie à zéro (+ compteurs de détection)
 scoreboard players set @a[tag=muerte.participant] muerte.kills 0
+scoreboard players set @a[tag=muerte.participant] muerte.pk 0
+scoreboard players set @a[tag=muerte.participant] muerte.deaths 0
+tag @a remove muerte.kill_taken
 
 # Nombre de participants enregistré (recompte des inscrits connectés)
 scoreboard players set $count muerte.participants 0
