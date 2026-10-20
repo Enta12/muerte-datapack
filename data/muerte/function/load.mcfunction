@@ -9,8 +9,10 @@ scoreboard objectives add muerte.state dummy
 scoreboard objectives add invisible trigger
 scoreboard objectives add reclaim trigger
 
-# État : 0 = arrêtée, 1 = en cours (ne pas écraser un reload mid-partie)
+# État : 0 = arrêtée, 1 = décompte, 2 = en cours (ne pas écraser un reload mid-partie)
 execute unless score $match muerte.state matches 0.. run scoreboard players set $match muerte.state 0
 
 # Temps restant (ticks) : 72000 (1 h) au start — ne pas écraser mid-partie
+# $grace (même objectif) : ticks restants du décompte avant que les coups comptent
 execute unless score $time muerte.time matches 0.. run scoreboard players set $time muerte.time 0
+execute unless score $grace muerte.time matches 0.. run scoreboard players set $grace muerte.time 0
