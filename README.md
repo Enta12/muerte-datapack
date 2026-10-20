@@ -4,7 +4,16 @@ Partie **Île de la Muerte** pour Minecraft Java : une partie façon hunger game
 
 Le palmarès et les pièces restent dans [coin-datapack](https://github.com/Enta12/coin-datapack). Ce dépôt appelle `coins:winner` et `coins:draw` ; il ne réécrit pas ces fonctions.
 
-Le découpage du travail est dans les issues, dans l’ordre d’une partie.
+Le découpage du travail est dans le jalon [Partie](https://github.com/Enta12/muerte-datapack/milestone/1), dans l’ordre d’une partie.
+
+1. [Socle du datapack](https://github.com/Enta12/muerte-datapack/issues/1)
+2. [Inscrire le joueur le plus proche](https://github.com/Enta12/muerte-datapack/issues/2)
+3. [Démarrer la partie](https://github.com/Enta12/muerte-datapack/issues/3)
+4. [Compter les kills directs](https://github.com/Enta12/muerte-datapack/issues/4)
+5. [Son de mort et spectateur verrouillé](https://github.com/Enta12/muerte-datapack/issues/5)
+6. [Invisibilité](https://github.com/Enta12/muerte-datapack/issues/6)
+7. [Réclamer une mort indirecte](https://github.com/Enta12/muerte-datapack/issues/7)
+8. [Fin de partie, récompense et nettoyage](https://github.com/Enta12/muerte-datapack/issues/8)
 
 ## Déroulé
 
