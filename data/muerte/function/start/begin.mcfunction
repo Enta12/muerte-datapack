@@ -1,8 +1,6 @@
-# Mise en place au start : jour, survie, scores, bossbar, décompte
+# Mise en place au start : jour, scores, bossbar, décompte
 
 execute in minecraft:overworld run time set day
-
-gamemode survival @a[tag=muerte.participant]
 
 # Kills de la partie à zéro
 scoreboard players set @a[tag=muerte.participant] muerte.kills 0
