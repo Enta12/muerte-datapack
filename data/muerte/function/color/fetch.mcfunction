@@ -1,4 +1,4 @@
-# $(id) — charge la couleur dans muerte:temp.color (defaut jaune bossbar)
+# $(id) — charge la couleur dans muerte:temp.color (defaut jaune)
 
 data modify storage muerte:temp color set value "FFFF55"
-$data modify storage muerte:temp color set from storage muerte:hues.c$(id)
+$data modify storage muerte:temp color set from storage muerte:hues c$(id)
