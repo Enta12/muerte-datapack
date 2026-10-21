@@ -19,6 +19,7 @@ scoreboard players reset * muerte.attach_cd
 scoreboard players reset * muerte.cause
 scoreboard players reset * muerte.reclaim_t
 scoreboard players reset * muerte.slot
+scoreboard players reset * muerte.hue
 scoreboard players reset * invisible
 scoreboard players reset * reclaim
 

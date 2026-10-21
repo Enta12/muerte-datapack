@@ -26,6 +26,9 @@ scoreboard objectives add muerte.cause dummy
 scoreboard objectives add muerte.reclaim_t dummy
 scoreboard objectives add muerte.slot dummy
 
+# Couleur locator (0-7) — posee en externe entre join et start, appliquee au start
+scoreboard objectives add muerte.hue dummy
+
 # État : 0 = arrêtée, 1 = décompte, 2 = en cours (ne pas écraser un reload mid-partie)
 execute unless score $match muerte.state matches 0.. run scoreboard players set $match muerte.state 0
 
@@ -57,7 +60,6 @@ team add muerte.blue
 team modify muerte.blue color blue
 team add muerte.white
 team modify muerte.white color white
-execute unless score $hue muerte.meta matches 0.. run scoreboard players set $hue muerte.meta 0
 
 # Epoch de cleanup : synchroniser les joueurs déjà connectés (évite une purge au /reload)
 execute unless score $epoch muerte.meta matches 1.. run scoreboard players set $epoch muerte.meta 1
