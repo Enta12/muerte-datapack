@@ -15,6 +15,7 @@ tag @s remove muerte._victim
 tag @s remove muerte._killer
 tag @s remove muerte._claimer
 tag @s remove muerte._claim_tgt
+tag @s remove muerte._joiner
 tag @s remove muerte._spec
 tag @s remove muerte._tgt
 
