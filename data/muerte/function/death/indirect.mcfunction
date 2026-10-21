@@ -1,4 +1,5 @@
 # @s = mort sans tueur direct — fenetre de reclaim 5 min (6000 ticks)
+# Pas de click_event : un composant invalide empeche toute la fonction de charger (1.21.5+)
 
 scoreboard players add $next muerte.slot 1
 scoreboard players operation @s muerte.slot = $next muerte.slot
@@ -7,14 +8,11 @@ tag @s add muerte.reclaimable
 
 execute unless score @s muerte.cause matches 1..5 run scoreboard players set @s muerte.cause 4
 
-# Annonce texte (sans click_event — ne doit jamais etre silencieuse)
-execute if score @s muerte.cause matches 1 run tellraw @a[tag=muerte.participant] [{"selector":"@s","color":"red"},{"text":" est mort (chute). Tape /trigger reclaim","color":"gray"}]
-execute if score @s muerte.cause matches 2 run tellraw @a[tag=muerte.participant] [{"selector":"@s","color":"red"},{"text":" est mort (lave). Tape /trigger reclaim","color":"gray"}]
-execute if score @s muerte.cause matches 3 run tellraw @a[tag=muerte.participant] [{"selector":"@s","color":"red"},{"text":" est mort (feu). Tape /trigger reclaim","color":"gray"}]
-execute if score @s muerte.cause matches 4 run tellraw @a[tag=muerte.participant] [{"selector":"@s","color":"red"},{"text":" est mort (piege). Tape /trigger reclaim","color":"gray"}]
-execute if score @s muerte.cause matches 5 run tellraw @a[tag=muerte.participant] [{"selector":"@s","color":"red"},{"text":" est mort (noyade). Tape /trigger reclaim","color":"gray"}]
+# Annonce unique, format identique aux tellraw qui marchent deja dans le pack
+execute if score @s muerte.cause matches 1 run tellraw @a [{"text":"[Muerte] ","color":"gold"},{"selector":"@s","color":"red"},{"text":" est mort (chute). /trigger reclaim","color":"yellow"}]
+execute if score @s muerte.cause matches 2 run tellraw @a [{"text":"[Muerte] ","color":"gold"},{"selector":"@s","color":"red"},{"text":" est mort (lave). /trigger reclaim","color":"yellow"}]
+execute if score @s muerte.cause matches 3 run tellraw @a [{"text":"[Muerte] ","color":"gold"},{"selector":"@s","color":"red"},{"text":" est mort (feu). /trigger reclaim","color":"yellow"}]
+execute if score @s muerte.cause matches 4 run tellraw @a [{"text":"[Muerte] ","color":"gold"},{"selector":"@s","color":"red"},{"text":" est mort (piege). /trigger reclaim","color":"yellow"}]
+execute if score @s muerte.cause matches 5 run tellraw @a [{"text":"[Muerte] ","color":"gold"},{"selector":"@s","color":"red"},{"text":" est mort (noyade). /trigger reclaim","color":"yellow"}]
 
-# Bouton separe (si click_event est rejete, l'annonce ci-dessus reste)
-tellraw @a[tag=muerte.participant] [{"text":"[Reclamer le point]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger reclaim"},"hover_event":{"action":"show_text","value":{"text":"Prendre le point (5 min)","color":"green"}}}]
-
-title @a[tag=muerte.participant] actionbar [{"selector":"@s","color":"red"},{"text":" — reclaim 5 min","color":"green"}]
+title @a actionbar [{"text":"Reclaim 5 min : ","color":"green"},{"selector":"@s","color":"red"},{"text":" — /trigger reclaim","color":"gray"}]

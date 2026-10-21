@@ -24,6 +24,10 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,scores={mu
 # Chute / lave / feu / noyade : jamais un kill direct (meme si combat log Minecraft)
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] if score @s muerte.cause matches 1..3 run tag @s add muerte.force_indirect
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] if score @s muerte.cause matches 5 run tag @s add muerte.force_indirect
+# Secours chute : FallDistance encore present au tick de mort
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] store result score #fall muerte.time run data get entity @s FallDistance 1
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] if score #fall muerte.time matches 3.. run scoreboard players set @s muerte.cause 1
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] if score #fall muerte.time matches 3.. run tag @s add muerte.force_indirect
 
 # Kills directs : participant tue participant → +1 immédiat
 execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.pk=1..}] run function muerte:kill/direct
