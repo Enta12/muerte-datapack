@@ -18,4 +18,7 @@ tag @s remove muerte._claim_tgt
 tag @s remove muerte._spec
 tag @s remove muerte._tgt
 
+team leave @s
+waypoint modify @s color reset
+
 scoreboard players operation @s muerte.meta = $epoch muerte.meta

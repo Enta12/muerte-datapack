@@ -25,7 +25,7 @@ tellraw @s [{"text":"+1 kill","color":"green","bold":true},{"text":" — Ton tot
 
 # Les autres participants voient la ligne dans le chat
 tag @s add muerte._killer
-tellraw @a[tag=muerte.participant,tag=!muerte._killer] [{"selector":"@a[tag=muerte._killer,limit=1]","color":"gold"},{"text":" a tué ","color":"gray"},{"selector":"@a[tag=muerte._victim,limit=1]","color":"red"},{"text":" (+1).","color":"dark_gray"}]
+tellraw @a[tag=muerte.participant,tag=!muerte._killer] [{"selector":"@a[tag=muerte._killer,limit=1]"},{"text":" a tue ","color":"yellow"},{"selector":"@a[tag=muerte._victim,limit=1]"},{"text":" (+1).","color":"yellow"}]
 tag @s remove muerte._killer
 tag @a[tag=muerte._victim] remove muerte._victim
 

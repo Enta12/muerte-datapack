@@ -43,6 +43,7 @@ scoreboard players set $match muerte.state 1
 bossbar remove muerte:timer
 bossbar add muerte:timer {"text":"Temps restant","color":"yellow"}
 bossbar set muerte:timer color yellow
+# Jaune = meme accent que les messages [Muerte] / locator
 bossbar set muerte:timer style progress
 bossbar set muerte:timer max 72000
 bossbar set muerte:timer value 72000

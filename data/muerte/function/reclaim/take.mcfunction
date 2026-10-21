@@ -12,7 +12,7 @@ tag @s add muerte.kill_taken
 execute as @a[tag=muerte._claimer,limit=1] run scoreboard players add @s muerte.kills 1
 scoreboard players operation #msg muerte.kills = @a[tag=muerte._claimer,limit=1] muerte.kills
 
-tellraw @a[tag=muerte.participant] [{"selector":"@a[tag=muerte._claimer,limit=1]","color":"gold"},{"text":" a reclame la mort de ","color":"gray"},{"selector":"@s","color":"red"},{"text":" — Total : ","color":"dark_gray"},{"score":{"name":"#msg","objective":"muerte.kills"},"color":"white"}]
-title @a[tag=muerte.participant] actionbar [{"selector":"@a[tag=muerte._claimer,limit=1]","color":"gold"},{"text":" +1 reclaim","color":"green"}]
+tellraw @a[tag=muerte.participant] [{"selector":"@a[tag=muerte._claimer,limit=1]"},{"text":" a reclame la mort de ","color":"yellow"},{"selector":"@s"},{"text":" — Total : ","color":"yellow"},{"score":{"name":"#msg","objective":"muerte.kills"},"color":"white"}]
+title @a[tag=muerte.participant] actionbar [{"selector":"@a[tag=muerte._claimer,limit=1]"},{"text":" +1 reclaim","color":"yellow"}]
 
 tag @a[tag=muerte._claimer] remove muerte._claimer
