@@ -16,13 +16,13 @@ scoreboard players remove @s muerte.pk 1
 tag @a[tag=muerte.participant,scores={muerte.deaths=1..},limit=1] add muerte._victim
 execute as @a[tag=muerte._victim,limit=1] run function muerte:kill/mark_victim
 
-# Feedback tueur : +1 et nouveau total (chat — visible, pas un title éphémère)
+# Feedback tueur : +1 et nouveau total (chat)
 scoreboard players operation #msg muerte.kills = @s muerte.kills
-tellraw @s [{"text":"+1","color":"green","bold":true},{"text":" — Total : ","color":"gray"},{"score":{"name":"#msg","objective":"muerte.kills"},"color":"white"}]
+tellraw @s [{"text":"+1 kill","color":"green","bold":true},{"text":" — Ton total pour cette partie : ","color":"gray"},{"score":{"name":"#msg","objective":"muerte.kills"},"color":"white"}]
 
 # Les autres participants voient la ligne dans le chat
 tag @s add muerte._killer
-tellraw @a[tag=muerte.participant,tag=!muerte._killer] [{"selector":"@a[tag=muerte._killer,limit=1]","color":"gold"},{"text":" a tué ","color":"gray"},{"selector":"@a[tag=muerte._victim,limit=1]","color":"red"},{"text":".","color":"gray"}]
+tellraw @a[tag=muerte.participant,tag=!muerte._killer] [{"selector":"@a[tag=muerte._killer,limit=1]","color":"gold"},{"text":" a tué ","color":"gray"},{"selector":"@a[tag=muerte._victim,limit=1]","color":"red"},{"text":" (+1).","color":"dark_gray"}]
 tag @s remove muerte._killer
 tag @a[tag=muerte._victim] remove muerte._victim
 
