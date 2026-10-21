@@ -1,8 +1,8 @@
-# @s = mort sans tueur direct — ouvre une fenetre de reclaim (10 s)
+# @s = mort sans tueur direct — ouvre une fenetre de reclaim (5 min)
 
 scoreboard players add $next muerte.slot 1
 scoreboard players operation @s muerte.slot = $next muerte.slot
-scoreboard players set @s muerte.reclaim_t 200
+scoreboard players set @s muerte.reclaim_t 6000
 tag @s add muerte.reclaimable
 
 # Cause inconnue → piege
@@ -17,6 +17,6 @@ execute if score @s muerte.cause matches 3 run data modify storage muerte:temp c
 execute if score @s muerte.cause matches 5 run data modify storage muerte:temp cause set value "noyade"
 
 # Ligne toujours visible meme si le bouton macro echoue
-tellraw @a[tag=muerte.participant] [{"selector":"@s","color":"red"},{"text":" est mort — reclaim ouvert 10 s (/trigger reclaim)","color":"gray"}]
+tellraw @a[tag=muerte.participant] [{"selector":"@s","color":"red"},{"text":" est mort — reclaim ouvert 5 min (/trigger reclaim)","color":"gray"}]
 
 function muerte:death/announce_reclaim with storage muerte:temp

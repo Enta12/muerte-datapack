@@ -30,7 +30,7 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run fu
 # Spectateurs verrouillés sur un vivant
 execute if score $match muerte.state matches 2 as @a[tag=muerte.dead] run function muerte:death/spectator_tick
 
-# Fenêtres de reclaim : 10 s puis point perdu
+# Fenêtres de reclaim : 5 min puis point perdu
 execute if score $match muerte.state matches 2 as @a[tag=muerte.reclaimable] run function muerte:reclaim/tick_one
 
 # Temps restant : décompte uniquement une fois la partie active
