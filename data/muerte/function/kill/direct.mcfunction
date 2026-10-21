@@ -16,11 +16,9 @@ scoreboard players remove @s muerte.pk 1
 tag @a[tag=muerte.participant,scores={muerte.deaths=1..},limit=1] add muerte._victim
 execute as @a[tag=muerte._victim,limit=1] run function muerte:kill/mark_victim
 
-# Feedback tueur : +1 et nouveau total
+# Feedback tueur : +1 et nouveau total (chat — visible, pas un title éphémère)
 scoreboard players operation #msg muerte.kills = @s muerte.kills
-title @s times 0 20 5
-title @s title {"text":"+1","color":"green","bold":true}
-title @s subtitle [{"text":"Total : ","color":"gray"},{"score":{"name":"#msg","objective":"muerte.kills"},"color":"white"}]
+tellraw @s [{"text":"+1","color":"green","bold":true},{"text":" — Total : ","color":"gray"},{"score":{"name":"#msg","objective":"muerte.kills"},"color":"white"}]
 
 # Les autres participants voient la ligne dans le chat
 tag @s add muerte._killer
