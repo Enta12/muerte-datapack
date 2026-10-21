@@ -19,6 +19,4 @@ tag @s remove muerte._joiner
 tag @s remove muerte._spec
 tag @s remove muerte._tgt
 
-waypoint modify @s color reset
-
 scoreboard players operation @s muerte.meta = $epoch muerte.meta

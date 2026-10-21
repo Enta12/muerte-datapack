@@ -8,10 +8,11 @@ scoreboard players add $count muerte.participants 1
 function muerte:death/assign_id
 scoreboard players operation @s muerte.meta = $epoch muerte.meta
 
-# Stocker la couleur hex (reprise au start + chat)
+# Stocker + appliquer tout de suite sur la locator bar
 $data modify storage muerte:temp color set value "$(color)"
 execute store result storage muerte:temp id int 1 run scoreboard players get @s muerte.id
 function muerte:color/store with storage muerte:temp
+function muerte:color/waypoint with storage muerte:temp
 
 tellraw @s [{"text":"[Muerte] ","color":"yellow"},{"text":"Tu es inscrit a la partie.","color":"yellow"}]
 tag @s add muerte._joiner
