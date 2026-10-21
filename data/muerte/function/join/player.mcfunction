@@ -17,10 +17,8 @@ function muerte:color/store with storage muerte:temp
 function muerte:color/locator with storage muerte:temp
 function muerte:color/tab with storage muerte:temp
 
-# Retour visible
-execute if score #new muerte.id matches 1 run tellraw @s [{text:"[Muerte] ",color:"yellow"},{text:"Tu es inscrit a la partie.",color:"yellow"}]
-execute if score #new muerte.id matches 0 run tellraw @s [{text:"[Muerte] ",color:"yellow"},{text:"Deja inscrit — couleur mise a jour.",color:"yellow"}]
-function muerte:join/feedback with storage muerte:temp
+execute if score #new muerte.id matches 1 run function muerte:join/confirm with storage muerte:temp
+execute if score #new muerte.id matches 0 run function muerte:join/confirm_update with storage muerte:temp
 
 tag @s add muerte._joiner
 execute if score #new muerte.id matches 1 run function muerte:join/announce with storage muerte:temp

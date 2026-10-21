@@ -1,3 +1,3 @@
-# @s = inscrit — $(color) RRGGBB — \u0023 evite le commentaire #
+# @s = inscrit — $(color) RRGGBB
 
-$tellraw @a[tag=muerte.participant,tag=!muerte._joiner] [{text:"[Muerte] ",color:"yellow"},{selector:"@s",color:"\u0023$(color)"},{text:" s'est inscrit.",color:"yellow"}]
+$tellraw @a[tag=muerte.participant,tag=!muerte._joiner] [{text:"[Muerte] ",color:"\u0023$(color)"},{selector:"@s",color:"\u0023$(color)"},{text:" s'est inscrit.",color:"\u0023$(color)"}]
