@@ -30,6 +30,9 @@ scoreboard players set $alive muerte.participants 0
 # Tags des joueurs connectés (+ survival si spectateur)
 execute as @a run function muerte:cleanup/strip_player
 
+# Ancres de limbo spectateur (plus aucune cible suivable)
+kill @e[type=marker,tag=muerte.lock]
+
 # Barre de boss
 bossbar remove muerte:timer
 

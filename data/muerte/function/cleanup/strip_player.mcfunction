@@ -1,6 +1,7 @@
 # @s = joueur à purger (tags muerte.* + sync génération)
 
 gamemode survival @s[gamemode=spectator]
+effect clear @s minecraft:blindness
 
 tag @s remove muerte.participant
 tag @s remove muerte.alive
