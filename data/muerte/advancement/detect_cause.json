@@ -1,0 +1,63 @@
+{
+  "criteria": {
+    "fall": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "minecraft:is_fall",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lava": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "muerte:is_lava",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fire": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "minecraft:is_fire",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "other": {
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "requirements": [
+    [
+      "fall",
+      "lava",
+      "fire",
+      "other"
+    ]
+  ],
+  "rewards": {
+    "function": "muerte:death/note_cause"
+  }
+}

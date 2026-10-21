@@ -8,6 +8,9 @@ execute as @a[tag=muerte.participant] run scoreboard players enable @s reclaim
 # /trigger invisible : bascule suivable / non suivable
 execute as @a[tag=muerte.participant,scores={invisible=1..}] run function muerte:invisible/toggle
 
+# /trigger reclaim : prendre le point d'une mort indirecte
+execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={reclaim=1..}] run function muerte:reclaim/from_trigger
+
 # Décompte de start (coups pas encore comptés)
 execute if score $match muerte.state matches 1 if score $grace muerte.time matches 1.. run function muerte:start/grace_tick
 
@@ -26,6 +29,9 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run fu
 
 # Spectateurs verrouillés sur un vivant
 execute if score $match muerte.state matches 2 as @a[tag=muerte.dead] run function muerte:death/spectator_tick
+
+# Fenêtres de reclaim : 10 s puis point perdu
+execute if score $match muerte.state matches 2 as @a[tag=muerte.reclaimable] run function muerte:reclaim/tick_one
 
 # Temps restant : décompte uniquement une fois la partie active
 execute if score $match muerte.state matches 2 if score $time muerte.time matches 1.. run scoreboard players remove $time muerte.time 1

@@ -16,6 +16,9 @@ scoreboard players reset * muerte.follow
 scoreboard players reset * muerte.sneak
 scoreboard players reset * muerte.sneak_was
 scoreboard players reset * muerte.attach_cd
+scoreboard players reset * muerte.cause
+scoreboard players reset * muerte.reclaim_t
+scoreboard players reset * muerte.slot
 scoreboard players reset * invisible
 scoreboard players reset * reclaim
 
@@ -24,6 +27,7 @@ scoreboard players set $match muerte.state 0
 scoreboard players set $time muerte.time 0
 scoreboard players set $grace muerte.time 0
 scoreboard players set $next muerte.id 0
+scoreboard players set $next muerte.slot 0
 scoreboard players set $count muerte.participants 0
 scoreboard players set $alive muerte.participants 0
 

@@ -8,9 +8,12 @@ tag @s remove muerte.alive
 tag @s remove muerte.dead
 tag @s remove muerte.died_now
 tag @s remove muerte.kill_taken
+tag @s remove muerte.reclaimable
 tag @s remove muerte.invisible
 tag @s remove muerte._victim
 tag @s remove muerte._killer
+tag @s remove muerte._claimer
+tag @s remove muerte._claim_tgt
 tag @s remove muerte._spec
 tag @s remove muerte._tgt
 
