@@ -19,4 +19,7 @@ tag @s remove muerte._joiner
 tag @s remove muerte._spec
 tag @s remove muerte._tgt
 
+# Quitter la team Muerte du tab (sans reset waypoint — couleur locator conservee)
+execute if score @s muerte.id matches 1.. run function muerte:color/leave_team
+
 scoreboard players operation @s muerte.meta = $epoch muerte.meta

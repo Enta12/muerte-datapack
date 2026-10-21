@@ -40,6 +40,9 @@ execute unless score $next muerte.id matches 0.. run scoreboard players set $nex
 # Prochain slot de reclaim (boutons chat)
 execute unless score $next muerte.slot matches 0.. run scoreboard players set $next muerte.slot 0
 
+# Locator bar active
+gamerule locatorBar true
+
 # Epoch de cleanup : synchroniser les joueurs déjà connectés (évite une purge au /reload)
 execute unless score $epoch muerte.meta matches 1.. run scoreboard players set $epoch muerte.meta 1
 execute as @a unless score @s muerte.meta = $epoch muerte.meta run scoreboard players operation @s muerte.meta = $epoch muerte.meta
