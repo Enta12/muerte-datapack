@@ -8,8 +8,8 @@ execute as @a[tag=muerte.participant] run scoreboard players enable @s reclaim
 # /trigger invisible : bascule suivable / non suivable
 execute as @a[tag=muerte.participant,scores={invisible=1..}] run function muerte:invisible/toggle
 
-# /trigger reclaim : prendre le point d'une mort indirecte
-execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={reclaim=1..}] run function muerte:reclaim/from_trigger
+# /trigger reclaim : feedback meme hors partie
+execute as @a[tag=muerte.participant,scores={reclaim=1..}] run function muerte:reclaim/from_trigger
 
 # Décompte de start (coups pas encore comptés)
 execute if score $match muerte.state matches 1 if score $grace muerte.time matches 1.. run function muerte:start/grace_tick
@@ -20,6 +20,10 @@ execute if score $match muerte.state matches 1 as @a[scores={muerte.deaths=1..}]
 
 # Marquer les morts de cette tick avant que kill/direct n'efface deaths
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,scores={muerte.deaths=1..}] run tag @s add muerte.died_now
+
+# Chute / lave / feu / noyade : jamais un kill direct (meme si combat log Minecraft)
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] if score @s muerte.cause matches 1..3 run tag @s add muerte.force_indirect
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] if score @s muerte.cause matches 5 run tag @s add muerte.force_indirect
 
 # Kills directs : participant tue participant → +1 immédiat
 execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.pk=1..}] run function muerte:kill/direct

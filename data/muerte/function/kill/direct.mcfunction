@@ -6,14 +6,14 @@ execute unless score $match muerte.state matches 2 run return fail
 execute unless entity @s[tag=muerte.participant] run scoreboard players set @s muerte.pk 0
 execute unless entity @s[tag=muerte.participant] run return fail
 
-# Victime doit être un participant mort ce tick (sinon pas de point / pas de reclaim bloqué à tort)
-execute unless entity @a[tag=muerte.participant,scores={muerte.deaths=1..}] run scoreboard players set @s muerte.pk 0
-execute unless entity @a[tag=muerte.participant,scores={muerte.deaths=1..}] run return fail
+# Victime : mort ce tick, pas une mort environnementale forcee en reclaim
+execute unless entity @a[tag=muerte.participant,tag=!muerte.force_indirect,scores={muerte.deaths=1..}] run scoreboard players set @s muerte.pk 0
+execute unless entity @a[tag=muerte.participant,tag=!muerte.force_indirect,scores={muerte.deaths=1..}] run return fail
 
 scoreboard players add @s muerte.kills 1
 scoreboard players remove @s muerte.pk 1
 
-tag @a[tag=muerte.participant,scores={muerte.deaths=1..},limit=1] add muerte._victim
+tag @a[tag=muerte.participant,tag=!muerte.force_indirect,scores={muerte.deaths=1..},limit=1] add muerte._victim
 execute as @a[tag=muerte._victim,limit=1] run function muerte:kill/mark_victim
 
 # Feedback tueur : +1 au centre (assez long pour être lu) + détail en chat
