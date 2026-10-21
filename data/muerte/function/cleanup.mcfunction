@@ -23,7 +23,7 @@ scoreboard players reset * invisible
 scoreboard players reset * reclaim
 
 # Couleurs hex d'inscription
-data remove storage muerte:hues
+data modify storage muerte:hues set value {}
 
 # Faux joueurs d'état
 scoreboard players set $match muerte.state 0
