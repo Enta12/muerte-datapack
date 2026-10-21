@@ -1,12 +1,4 @@
-# @s = participant — $(color) RRGGBB, $(id) int
-# Locator bar (hex) + pastille coloree dans le tab
+# @s — $(color) $(id) — applique locator puis tab (separes pour ne pas tout annuler)
 
-attribute @s minecraft:waypoint_transmit_range base set 60000000
-attribute @s minecraft:waypoint_receive_range base set 60000000
-
-$waypoint modify @s color hex $(color)
-
-$team add muerte.i$(id)
-$team modify muerte.i$(id) color white
-$team modify muerte.i$(id) prefix {"text":"● ","color":"#$(color)"}
-$team join muerte.i$(id) @s
+function muerte:color/locator with storage muerte:temp
+function muerte:color/tab with storage muerte:temp

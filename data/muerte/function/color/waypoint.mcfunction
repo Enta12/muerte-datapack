@@ -1,4 +1,3 @@
-# @s — $(color) = RRGGBB
+# Alias compat — $(color) RRGGBB
 
-attribute @s minecraft:waypoint_transmit_range base set 60000000
-$waypoint modify @s color hex $(color)
+function muerte:color/locator with storage muerte:temp
