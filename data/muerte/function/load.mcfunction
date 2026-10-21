@@ -21,7 +21,7 @@ scoreboard objectives add muerte.meta dummy
 scoreboard objectives add invisible trigger
 scoreboard objectives add reclaim trigger
 
-# Mort indirecte : cause (1 chute / 2 lave / 3 feu / 4 piège), timer, slot bouton
+# Mort indirecte : cause (1 chute / 2 lave / 3 feu / 4 piege / 5 noyade), timer, slot
 scoreboard objectives add muerte.cause dummy
 scoreboard objectives add muerte.reclaim_t dummy
 scoreboard objectives add muerte.slot dummy

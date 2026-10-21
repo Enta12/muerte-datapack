@@ -45,6 +45,21 @@
         }
       }
     },
+    "drown": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "muerte:is_drown",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
     "other": {
       "trigger": "minecraft:entity_hurt_player"
     }
@@ -54,6 +69,7 @@
       "fall",
       "lava",
       "fire",
+      "drown",
       "other"
     ]
   ],
