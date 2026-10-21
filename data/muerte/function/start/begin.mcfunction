@@ -8,14 +8,16 @@ scoreboard players set @a[tag=muerte.participant] muerte.pk 0
 scoreboard players set @a[tag=muerte.participant] muerte.deaths 0
 tag @a remove muerte.kill_taken
 
-# Spectateurs / vivants de la partie précédente
+# Spectateurs / vivants / invisibilité de la partie précédente
 tag @a remove muerte.dead
 tag @a remove muerte.alive
 tag @a remove muerte.died_now
+tag @a remove muerte.invisible
 scoreboard players set @a muerte.follow 0
 scoreboard players set @a muerte.sneak_was 0
 scoreboard players set @a muerte.sneak 0
 scoreboard players set @a muerte.attach_cd 0
+scoreboard players set @a[tag=muerte.participant] invisible 0
 execute as @a[tag=muerte.participant] unless score @s muerte.id matches 1.. run function muerte:death/assign_id
 
 # Nombre de participants enregistré (recompte des inscrits connectés)

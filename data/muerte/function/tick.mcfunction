@@ -5,6 +5,9 @@ execute as @a unless score @s muerte.meta = $epoch muerte.meta run function muer
 execute as @a[tag=muerte.participant] run scoreboard players enable @s invisible
 execute as @a[tag=muerte.participant] run scoreboard players enable @s reclaim
 
+# /trigger invisible : bascule suivable / non suivable
+execute as @a[tag=muerte.participant,scores={invisible=1..}] run function muerte:invisible/toggle
+
 # Décompte de start (coups pas encore comptés)
 execute if score $match muerte.state matches 1 if score $grace muerte.time matches 1.. run function muerte:start/grace_tick
 
