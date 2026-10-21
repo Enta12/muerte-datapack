@@ -2,10 +2,20 @@
 scoreboard objectives add muerte.kills dummy
 scoreboard objectives add muerte.participants dummy
 scoreboard objectives add muerte.time dummy
-scoreboard objectives add muerte.sneak dummy
 scoreboard objectives add muerte.state dummy
 scoreboard objectives add muerte.pk playerKillCount
 scoreboard objectives add muerte.deaths deathCount
+
+# Identifiants pour le suivi spectateur + détection d'accroupissement
+scoreboard objectives add muerte.id dummy
+scoreboard objectives add muerte.follow dummy
+scoreboard objectives remove muerte.sneak
+scoreboard objectives add muerte.sneak minecraft.custom:minecraft.sneak_time
+scoreboard objectives add muerte.sneak_was dummy
+scoreboard objectives add muerte.attach_cd dummy
+
+# Génération de purge (cleanup) — ne pas reset * ici
+scoreboard objectives add muerte.meta dummy
 
 # Triggers (invisibilité / reclaim)
 scoreboard objectives add invisible trigger
@@ -18,3 +28,10 @@ execute unless score $match muerte.state matches 0.. run scoreboard players set 
 # $grace (même objectif) : ticks restants du décompte avant que les coups comptent
 execute unless score $time muerte.time matches 0.. run scoreboard players set $time muerte.time 0
 execute unless score $grace muerte.time matches 0.. run scoreboard players set $grace muerte.time 0
+
+# Prochain id joueur pour le suivi spectateur
+execute unless score $next muerte.id matches 0.. run scoreboard players set $next muerte.id 0
+
+# Epoch de cleanup : synchroniser les joueurs déjà connectés (évite une purge au /reload)
+execute unless score $epoch muerte.meta matches 1.. run scoreboard players set $epoch muerte.meta 1
+execute as @a unless score @s muerte.meta = $epoch muerte.meta run scoreboard players operation @s muerte.meta = $epoch muerte.meta

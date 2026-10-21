@@ -5,4 +5,6 @@ execute if entity @s[tag=muerte.participant] run return fail
 
 tag @s add muerte.participant
 scoreboard players add $count muerte.participants 1
+function muerte:death/assign_id
+scoreboard players operation @s muerte.meta = $epoch muerte.meta
 tellraw @s {"text":"Tu es inscrit à la partie.","color":"green"}
