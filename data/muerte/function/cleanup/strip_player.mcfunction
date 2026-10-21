@@ -1,0 +1,16 @@
+# @s = joueur à purger (tags muerte.* + sync génération)
+
+gamemode survival @s[gamemode=spectator]
+
+tag @s remove muerte.participant
+tag @s remove muerte.alive
+tag @s remove muerte.dead
+tag @s remove muerte.died_now
+tag @s remove muerte.kill_taken
+tag @s remove muerte.invisible
+tag @s remove muerte._victim
+tag @s remove muerte._killer
+tag @s remove muerte._spec
+tag @s remove muerte._tgt
+
+scoreboard players operation @s muerte.meta = $epoch muerte.meta

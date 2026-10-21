@@ -1,3 +1,6 @@
+# Après cleanup : retirer les tags des joueurs qui se reconnectent (scores déjà reset *)
+execute as @a unless score @s muerte.meta = $epoch muerte.meta run function muerte:cleanup/strip_player
+
 # Réactiver les triggers pour les participants inscrits
 execute as @a[tag=muerte.participant] run scoreboard players enable @s invisible
 execute as @a[tag=muerte.participant] run scoreboard players enable @s reclaim

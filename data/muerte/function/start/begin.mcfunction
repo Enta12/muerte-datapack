@@ -15,6 +15,7 @@ tag @a remove muerte.died_now
 scoreboard players set @a muerte.follow 0
 scoreboard players set @a muerte.sneak_was 0
 scoreboard players set @a muerte.sneak 0
+scoreboard players set @a muerte.attach_cd 0
 execute as @a[tag=muerte.participant] unless score @s muerte.id matches 1.. run function muerte:death/assign_id
 
 # Nombre de participants enregistré (recompte des inscrits connectés)

@@ -7,7 +7,7 @@ scoreboard players set @s muerte.deaths 0
 gamemode spectator @s
 
 # Tous les participants (y compris le mort) entendent le tonnerre
-execute as @a[tag=muerte.participant] at @s run playsound minecraft:entity.lightning_bolt.impact master @s ~ ~ ~ 1 1
+execute as @a[tag=muerte.participant] at @s run playsound minecraft:entity.lightning_bolt.thunder master @s ~ ~ ~ 1 1
 
 function muerte:death/count_alive
 function muerte:death/pick_target

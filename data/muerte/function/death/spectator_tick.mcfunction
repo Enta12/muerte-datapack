@@ -3,13 +3,16 @@
 function muerte:death/ensure_target
 
 # Accroupissement : front montant → vivant suivant
+# (Shift quitte aussi le /spectate : on ne recolle pas tant que Shift est tenu)
 execute if score @s muerte.sneak matches 1.. unless score @s muerte.sneak_was matches 1 run function muerte:death/cycle
 execute if score @s muerte.sneak matches 1.. run scoreboard players set @s muerte.sneak_was 1
 execute if score @s muerte.sneak matches 0 run scoreboard players set @s muerte.sneak_was 0
-scoreboard players set @s muerte.sneak 0
 
-# Recolle s'il s'est décroché
-function muerte:death/attach
+# Délai après un cycle / pendant Shift : sinon la caméra reste libre au niveau du joueur
+execute if score @s muerte.attach_cd matches 1.. run scoreboard players remove @s muerte.attach_cd 1
+execute if score @s muerte.sneak matches 0 unless score @s muerte.attach_cd matches 1.. run function muerte:death/attach
+
+scoreboard players set @s muerte.sneak 0
 
 # Barre d'action : qui il suit + vivants restants
 function muerte:death/count_alive
