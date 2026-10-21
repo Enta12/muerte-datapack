@@ -4,6 +4,8 @@ scoreboard objectives add muerte.participants dummy
 scoreboard objectives add muerte.time dummy
 scoreboard objectives add muerte.sneak dummy
 scoreboard objectives add muerte.state dummy
+scoreboard objectives add muerte.pk playerKillCount
+scoreboard objectives add muerte.deaths deathCount
 
 # Triggers (invisibilité / reclaim)
 scoreboard objectives add invisible trigger

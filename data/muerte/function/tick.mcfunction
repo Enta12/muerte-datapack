@@ -5,6 +5,13 @@ execute as @a[tag=muerte.participant] run scoreboard players enable @s reclaim
 # Décompte de start (coups pas encore comptés)
 execute if score $match muerte.state matches 1 if score $grace muerte.time matches 1.. run function muerte:start/grace_tick
 
+# Pendant le décompte : ignorer kills / morts (les coups ne comptent pas)
+execute if score $match muerte.state matches 1 as @a[scores={muerte.pk=1..}] run scoreboard players set @s muerte.pk 0
+execute if score $match muerte.state matches 1 as @a[scores={muerte.deaths=1..}] run scoreboard players set @s muerte.deaths 0
+
+# Kills directs : participant tue participant → +1 immédiat
+execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.pk=1..}] run function muerte:kill/direct
+
 # Temps restant : décompte uniquement une fois la partie active
 execute if score $match muerte.state matches 2 if score $time muerte.time matches 1.. run scoreboard players remove $time muerte.time 1
 
