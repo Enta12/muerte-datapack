@@ -5,4 +5,5 @@ execute if entity @s[tag=muerte.participant] run return fail
 
 tag @s add muerte.participant
 scoreboard players add $count muerte.participants 1
+function muerte:death/assign_id
 tellraw @s {"text":"Tu es inscrit à la partie.","color":"green"}

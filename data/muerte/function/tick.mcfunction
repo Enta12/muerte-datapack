@@ -9,8 +9,17 @@ execute if score $match muerte.state matches 1 if score $grace muerte.time match
 execute if score $match muerte.state matches 1 as @a[scores={muerte.pk=1..}] run scoreboard players set @s muerte.pk 0
 execute if score $match muerte.state matches 1 as @a[scores={muerte.deaths=1..}] run scoreboard players set @s muerte.deaths 0
 
+# Marquer les morts de cette tick avant que kill/direct n'efface deaths
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,scores={muerte.deaths=1..}] run tag @s add muerte.died_now
+
 # Kills directs : participant tue participant → +1 immédiat
 execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.pk=1..}] run function muerte:kill/direct
+
+# Mort : son + passage spectateur (directe ou indirecte)
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run function muerte:death/handle
+
+# Spectateurs verrouillés sur un vivant
+execute if score $match muerte.state matches 2 as @a[tag=muerte.dead] run function muerte:death/spectator_tick
 
 # Temps restant : décompte uniquement une fois la partie active
 execute if score $match muerte.state matches 2 if score $time muerte.time matches 1.. run scoreboard players remove $time muerte.time 1
