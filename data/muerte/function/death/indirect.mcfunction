@@ -7,13 +7,14 @@ tag @s add muerte.reclaimable
 
 execute unless score @s muerte.cause matches 1..5 run scoreboard players set @s muerte.cause 4
 
-# Jaune = bossbar / locator ; selector = couleur du joueur
-execute if score @s muerte.cause matches 1 run tellraw @a[tag=muerte.participant] [{"text":"[Muerte] ","color":"yellow"},{"selector":"@s"},{"text":" est mort (chute).","color":"yellow"}]
-execute if score @s muerte.cause matches 2 run tellraw @a[tag=muerte.participant] [{"text":"[Muerte] ","color":"yellow"},{"selector":"@s"},{"text":" est mort (lave).","color":"yellow"}]
-execute if score @s muerte.cause matches 3 run tellraw @a[tag=muerte.participant] [{"text":"[Muerte] ","color":"yellow"},{"selector":"@s"},{"text":" est mort (feu).","color":"yellow"}]
-execute if score @s muerte.cause matches 4 run tellraw @a[tag=muerte.participant] [{"text":"[Muerte] ","color":"yellow"},{"selector":"@s"},{"text":" est mort (piege).","color":"yellow"}]
-execute if score @s muerte.cause matches 5 run tellraw @a[tag=muerte.participant] [{"text":"[Muerte] ","color":"yellow"},{"selector":"@s"},{"text":" est mort (noyade).","color":"yellow"}]
+function muerte:color/to_temp
+execute if score @s muerte.cause matches 1 run data modify storage muerte:temp cause set value "chute"
+execute if score @s muerte.cause matches 2 run data modify storage muerte:temp cause set value "lave"
+execute if score @s muerte.cause matches 3 run data modify storage muerte:temp cause set value "feu"
+execute if score @s muerte.cause matches 4 run data modify storage muerte:temp cause set value "piege"
+execute if score @s muerte.cause matches 5 run data modify storage muerte:temp cause set value "noyade"
+function muerte:death/announce_line with storage muerte:temp
 
 function muerte:death/announce_button
 
-title @a[tag=muerte.participant] actionbar [{"text":"Reclaim 5 min : ","color":"yellow"},{"selector":"@s"},{"text":" — clique ou /trigger reclaim","color":"yellow"}]
+title @a[tag=muerte.participant] actionbar [{"text":"Reclaim 5 min — clique ou /trigger reclaim","color":"yellow"}]

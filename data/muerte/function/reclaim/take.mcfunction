@@ -12,7 +12,12 @@ tag @s add muerte.kill_taken
 execute as @a[tag=muerte._claimer,limit=1] run scoreboard players add @s muerte.kills 1
 scoreboard players operation #msg muerte.kills = @a[tag=muerte._claimer,limit=1] muerte.kills
 
-tellraw @a[tag=muerte.participant] [{"selector":"@a[tag=muerte._claimer,limit=1]"},{"text":" a reclame la mort de ","color":"yellow"},{"selector":"@s"},{"text":" — Total : ","color":"yellow"},{"score":{"name":"#msg","objective":"muerte.kills"},"color":"white"}]
-title @a[tag=muerte.participant] actionbar [{"selector":"@a[tag=muerte._claimer,limit=1]"},{"text":" +1 reclaim","color":"yellow"}]
+execute as @a[tag=muerte._claimer,limit=1] run function muerte:color/to_temp
+data modify storage muerte:temp ck set from storage muerte:temp color
+function muerte:color/to_temp
+data modify storage muerte:temp cv set from storage muerte:temp color
+data modify storage muerte:temp kills set value 0
+execute store result storage muerte:temp kills int 1 run scoreboard players get #msg muerte.kills
+function muerte:reclaim/announce_take with storage muerte:temp
 
 tag @a[tag=muerte._claimer] remove muerte._claimer

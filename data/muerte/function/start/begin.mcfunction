@@ -33,7 +33,7 @@ execute as @a[tag=muerte.participant] unless score @s muerte.id matches 1.. run 
 scoreboard players set $count muerte.participants 0
 execute as @a[tag=muerte.participant] run scoreboard players add $count muerte.participants 1
 
-# Reprendre les couleurs locator definies en externe (muerte.hue / paint)
+# Reprendre les couleurs hex posees a l'inscription → locator bar
 execute as @a[tag=muerte.participant] run function muerte:color/apply
 
 # Temps restant : 1 heure (72000 ticks)
