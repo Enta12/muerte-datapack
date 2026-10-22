@@ -7,21 +7,34 @@ title @a[tag=muerte.participant] times 10 70 20
 title @a[tag=muerte.participant] title [{"selector":"@a[tag=muerte.winner,limit=1]","color":"gold","bold":true}]
 title @a[tag=muerte.participant] subtitle {"text":"a gagne l'Ile de la Muerte !","color":"yellow"}
 
+# Son + particules de victoire
+execute at @s run playsound minecraft:ui.toast.challenge_complete master @a[tag=muerte.participant] ~ ~ ~ 1 1
+execute at @s run playsound minecraft:entity.player.levelup master @a[tag=muerte.participant] ~ ~ ~ 1 0.8
+execute at @s run particle minecraft:totem_of_undying ~ ~1 ~ 0.6 1 0.6 0.15 100
+execute at @s run particle minecraft:firework ~ ~1.2 ~ 0.8 0.8 0.8 0.05 50
+
 # 3. Tout le monde sur le gagnant, repasse en survie
 gamemode survival @a[tag=muerte.participant]
 tp @a[tag=muerte.participant] @s
 
-# count draw = participants + kills du gagnant (avant nettoyage)
-scoreboard players operation #draw muerte.kills = $count muerte.participants
-scoreboard players operation #draw muerte.kills += @s muerte.kills
-execute store result storage muerte:temp count int 1 run scoreboard players get #draw muerte.kills
-
-# Pseudo du gagnant pour coins:winner
+# Pseudo du gagnant pour coins:winner + portraits des pièces
 function muerte:end/resolve_name
+execute unless data storage muerte:temp portrait run tellraw @a[tag=muerte.participant] {"text":"[Muerte] Impossible de lire le pseudo du gagnant — victoire coins non enregistree.","color":"red"}
+execute if data storage muerte:temp portrait run tellraw @a[tag=muerte.participant] [{"text":"[Muerte] Victoire : ","color":"gray"},{"nbt":"portrait","storage":"muerte:temp","color":"gold"}]
 
-# 4–5. Récompense coin-datapack (ne pas réécrire coins:*)
-function coins:winner with storage muerte:temp
+# Portrait figé pour les pièces par kill (coins:* réécrit coins:temp)
+data remove storage muerte:reward portrait
+data modify storage muerte:reward portrait set from storage muerte:temp portrait
+
+# 4. Enregistrer le gagnant (meme appel que /function coins:winner {portrait:"..."})
+execute if data storage muerte:temp portrait run function coins:winner with storage muerte:temp
+
+# 5a. Gagnant : 1 pièce par participant (nombre de joueurs)
+execute store result storage muerte:temp count int 1 run scoreboard players get $count muerte.participants
 function coins:draw with storage muerte:temp
+
+# 5b. Tout le monde (gagnant compris) : 1 pièce par kill
+execute if data storage muerte:reward portrait run function muerte:end/reward_kills
 
 # 6. Récap kills (haut → bas) + nombre de participants
 function muerte:end/recap

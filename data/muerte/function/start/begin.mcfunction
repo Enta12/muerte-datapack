@@ -55,5 +55,8 @@ title @a[tag=muerte.participant] times 5 15 5
 title @a[tag=muerte.participant] title {"text":"Île de la Muerte","color":"gold","bold":true}
 title @a[tag=muerte.participant] subtitle {"text":"La partie commence…","color":"gray"}
 
+# Son de début (spawn wither — plus net qu'un son de dragon)
+execute as @a[tag=muerte.participant] at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 0.6 1
+
 # 120 ticks = 1 s d'annonce + 5 s de décompte (5→1), puis go
 scoreboard players set $grace muerte.time 120
