@@ -15,4 +15,9 @@ execute unless entity @s[tag=muerte.participant] run return fail
 execute unless entity @s[gamemode=survival] run tellraw @a [{"text":"[Muerte] Fin refusee : ","color":"red"},{"selector":"@s"},{"text":" doit etre en survie.","color":"red"}]
 execute unless entity @s[gamemode=survival] run return fail
 
+# Il ne doit rester qu'un seul participant en vie (le gagnant)
+function muerte:death/count_alive
+execute if score $alive muerte.participants matches 2.. run tellraw @a [{"text":"[Muerte] Fin refusee : il reste ","color":"red"},{"score":{"name":"$alive","objective":"muerte.participants"},"color":"white"},{"text":" participants en vie.","color":"red"}]
+execute if score $alive muerte.participants matches 2.. run return fail
+
 function muerte:end/go
