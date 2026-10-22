@@ -7,6 +7,13 @@ scoreboard players set @a[tag=muerte.participant] muerte.kills 0
 scoreboard players set @a[tag=muerte.participant] muerte.pk 0
 scoreboard players set @a[tag=muerte.participant] muerte.deaths 0
 tag @a remove muerte.kill_taken
+tag @a remove muerte.reclaimable
+tag @a remove muerte.force_indirect
+scoreboard players set @a muerte.cause 0
+scoreboard players set @a muerte.reclaim_t 0
+scoreboard players set @a muerte.slot 0
+scoreboard players set $next muerte.slot 0
+scoreboard players set @a[tag=muerte.participant] reclaim 0
 
 # Spectateurs / vivants / invisibilité de la partie précédente
 tag @a remove muerte.dead
@@ -36,6 +43,7 @@ scoreboard players set $match muerte.state 1
 bossbar remove muerte:timer
 bossbar add muerte:timer {"text":"Temps restant","color":"yellow"}
 bossbar set muerte:timer color yellow
+# Jaune = meme accent que les messages [Muerte] / locator
 bossbar set muerte:timer style progress
 bossbar set muerte:timer max 72000
 bossbar set muerte:timer value 72000

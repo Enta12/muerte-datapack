@@ -21,6 +21,11 @@ scoreboard objectives add muerte.meta dummy
 scoreboard objectives add invisible trigger
 scoreboard objectives add reclaim trigger
 
+# Mort indirecte : cause (1 chute / 2 lave / 3 feu / 4 piege / 5 noyade), timer, slot
+scoreboard objectives add muerte.cause dummy
+scoreboard objectives add muerte.reclaim_t dummy
+scoreboard objectives add muerte.slot dummy
+
 # État : 0 = arrêtée, 1 = décompte, 2 = en cours (ne pas écraser un reload mid-partie)
 execute unless score $match muerte.state matches 0.. run scoreboard players set $match muerte.state 0
 
@@ -31,6 +36,9 @@ execute unless score $grace muerte.time matches 0.. run scoreboard players set $
 
 # Prochain id joueur pour le suivi spectateur
 execute unless score $next muerte.id matches 0.. run scoreboard players set $next muerte.id 0
+
+# Prochain slot de reclaim (boutons chat)
+execute unless score $next muerte.slot matches 0.. run scoreboard players set $next muerte.slot 0
 
 # Epoch de cleanup : synchroniser les joueurs déjà connectés (évite une purge au /reload)
 execute unless score $epoch muerte.meta matches 1.. run scoreboard players set $epoch muerte.meta 1

@@ -1,0 +1,23 @@
+# @s = victime reclaimable ; claimer = tag muerte._claimer
+
+execute unless entity @s[tag=muerte.reclaimable] run tag @a[tag=muerte._claimer] remove muerte._claimer
+execute unless entity @s[tag=muerte.reclaimable] run tag @s remove muerte._claim_tgt
+execute unless entity @s[tag=muerte.reclaimable] run return fail
+
+tag @s remove muerte.reclaimable
+tag @s remove muerte._claim_tgt
+scoreboard players set @s muerte.reclaim_t 0
+tag @s add muerte.kill_taken
+
+execute as @a[tag=muerte._claimer,limit=1] run scoreboard players add @s muerte.kills 1
+scoreboard players operation #msg muerte.kills = @a[tag=muerte._claimer,limit=1] muerte.kills
+
+execute as @a[tag=muerte._claimer,limit=1] run function muerte:color/to_temp
+data modify storage muerte:temp ck set from storage muerte:temp color
+function muerte:color/to_temp
+data modify storage muerte:temp cv set from storage muerte:temp color
+data modify storage muerte:temp kills set value 0
+execute store result storage muerte:temp kills int 1 run scoreboard players get #msg muerte.kills
+function muerte:reclaim/announce_take with storage muerte:temp
+
+tag @a[tag=muerte._claimer] remove muerte._claimer
