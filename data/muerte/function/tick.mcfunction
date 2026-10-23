@@ -21,13 +21,16 @@ execute if score $match muerte.state matches 1 as @a[scores={muerte.deaths=1..}]
 # Marquer les morts de cette tick avant que kill/direct n'efface deaths
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,scores={muerte.deaths=1..}] run tag @s add muerte.died_now
 
-# Cause + morts environnementales : jamais un kill direct (meme si combat log)
+# Cause (chute / lave / feu / …) pour le message de reclaim uniquement
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run function muerte:death/detect_cause
-execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] if score @s muerte.cause matches 1..3 run tag @s add muerte.force_indirect
-execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] if score @s muerte.cause matches 5 run tag @s add muerte.force_indirect
 
-# Kills directs : participant tue participant → +1 immédiat
+# Kills directs d'abord : si Minecraft crédite un tueur (pk), c'est un kill
+# (arme flamme / Fire Aspect inclus — pas de reclaim)
 execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.pk=1..}] run function muerte:kill/direct
+
+# Sans tueur crédité : mort environnementale → reclaim (cause 1–3, 5)
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now,tag=!muerte.kill_taken] if score @s muerte.cause matches 1..3 run tag @s add muerte.force_indirect
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now,tag=!muerte.kill_taken] if score @s muerte.cause matches 5 run tag @s add muerte.force_indirect
 
 # Mort : son + passage spectateur (directe ou indirecte)
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run function muerte:death/handle

@@ -6,13 +6,13 @@ execute unless score $match muerte.state matches 2 run return fail
 execute unless entity @s[tag=muerte.participant] run scoreboard players set @s muerte.pk 0
 execute unless entity @s[tag=muerte.participant] run return fail
 
-execute unless entity @a[tag=muerte.participant,tag=!muerte.force_indirect,scores={muerte.deaths=1..}] run scoreboard players set @s muerte.pk 0
-execute unless entity @a[tag=muerte.participant,tag=!muerte.force_indirect,scores={muerte.deaths=1..}] run return fail
+execute unless entity @a[tag=muerte.participant,tag=muerte.died_now,tag=!muerte.kill_taken,scores={muerte.deaths=1..}] run scoreboard players set @s muerte.pk 0
+execute unless entity @a[tag=muerte.participant,tag=muerte.died_now,tag=!muerte.kill_taken,scores={muerte.deaths=1..}] run return fail
 
 scoreboard players add @s muerte.kills 1
 scoreboard players remove @s muerte.pk 1
 
-tag @a[tag=muerte.participant,tag=!muerte.force_indirect,scores={muerte.deaths=1..},limit=1] add muerte._victim
+tag @a[tag=muerte.participant,tag=muerte.died_now,tag=!muerte.kill_taken,scores={muerte.deaths=1..},limit=1] add muerte._victim
 execute as @a[tag=muerte._victim,limit=1] run function muerte:kill/mark_victim
 
 scoreboard players operation #msg muerte.kills = @s muerte.kills
