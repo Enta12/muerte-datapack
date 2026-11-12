@@ -15,3 +15,6 @@ execute unless entity @s[tag=muerte.kill_taken] run function muerte:death/indire
 function muerte:death/count_alive
 function muerte:death/pick_target
 function muerte:death/attach
+
+# Un seul vivant : on lui propose de se téléporter au point de fin
+execute if score $alive muerte.participants matches 1 as @a[tag=muerte.alive,limit=1] run function muerte:endpoint/offer
