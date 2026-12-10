@@ -55,12 +55,10 @@ scoreboard objectives add muerte.gen dummy
 scoreboard objectives add muerte.killer dummy
 scoreboard objectives add muerte.target dummy
 scoreboard objectives add muerte.pact_cell dummy
-scoreboard objectives add muerte.offer_t dummy
 scoreboard objectives add muerte.potion_t dummy
 scoreboard objectives add muerte.sp minecraft.used:minecraft.splash_potion
 scoreboard objectives add muerte.lp minecraft.used:minecraft.lingering_potion
 scoreboard objectives add muerte.ach_coins dummy
-scoreboard objectives add pact trigger
 scoreboard objectives add claim trigger
 
 # Constantes

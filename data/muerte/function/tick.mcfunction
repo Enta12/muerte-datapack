@@ -83,8 +83,6 @@ execute if score #g muerte.coli matches 0 as @a[tag=!muerte.participant,scores={
 
 # ---------------- Pacte / Esprit / Boutique
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,tag=!muerte.spirit] run function muerte:pact/scan
-execute as @a[tag=muerte.pact_offer] run function muerte:pact/offer_tick
-execute as @a[tag=muerte.pact_offer,scores={pact=1..}] run function muerte:pact/choose
 execute as @e[type=minecraft:interaction,tag=muerte.shop] at @s if data entity @s interaction run function muerte:shop/click
 
 # ---------------- Succes natifs : suivis par tick

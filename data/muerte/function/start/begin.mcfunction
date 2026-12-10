@@ -39,7 +39,7 @@ tag @a remove muerte.hub
 tag @a remove muerte.spirit
 tag @a remove muerte.duelist
 tag @a remove muerte.pact
-tag @a remove muerte.pact_offer
+tag @a remove muerte.pact_wait
 tag @a remove muerte.brume_death
 scoreboard players set @a muerte.fog 0
 scoreboard players set @a muerte.killer 0

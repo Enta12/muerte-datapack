@@ -168,29 +168,26 @@ Buying:
 1. Right-click the counter with fewer than 3 netherite coins: "Il faut 3 piece(s) netherite", villager "no". With 3 coins: coins are consumed and a **Pacte de l'Esprit** (totem look, enchant glint, lore "Cellule 1") is given. `/function muerte:cell/list` shows cell 1 in state 3 with a lease of 4.
 2. Buy again with a Pacte in the inventory or in the offhand: refused. With no cell ready: "Rupture de stock".
 
-Using the Pacte (match with 2+ players, you enrolled):
-1. **Hold the Pacte in either hand** and get killed by another player. Expected: you die normally (thunder, kill credited), the Pacte drops on the ground (it must not vanish), and chat shows "[Revenir en Esprit] [Rester spectateur]".
-2. Click "Revenir en Esprit" (within 30 s). Expected: the dropped Pacte disappears; you appear in cell 1 in adventure mode with a wither skull on your head; everybody else gets the Darkness effect, a wither sound, and the message "Un esprit est revenu d'entre les morts…". The cell is now state 1 (à remplir).
-3. In adventure mode check you can open the cell chest, take the gear, and cannot break blocks. Walk to the island through the portal; the Brume does not affect you. Spectators following living players can follow you too.
-4. Kill your killer. Expected: totem effect, "Vengeance !", survival mode, the skull is removed from your head. A kill is counted.
-5. Variations:
-   - Without the Pacte in hand (in the inventory only): the death is a normal one, no offer.
+Using the Pacte (match with 2+ players, you enrolled). The Pacte must be **in a hand** (main or offhand) when you die. It is always destroyed on death, and the return is automatic (no menu):
+
+1. **Killed directly by a player who is still alive:** you die normally (thunder, kill credited), the Pacte disappears from the ground, and you reappear **at once** in your cell as an **Esprit**: adventure mode, wither skull on your head, everybody else gets Darkness + a wither sound + "Un esprit est revenu d'entre les morts…". The cell is now state 1 (à remplir). Achievements: `resurrect` (and `revenant` if you later win).
+2. In adventure mode check you can open the cell chest, take the gear, cannot break blocks. Leave through the portal to the island; the Brume doesn't affect you until you first enter the island. Spectators can follow you.
+3. Kill your killer: totem effect, "Vengeance !", survival mode, skull removed, `vengeful` unlocked, the kill is counted.
+4. **Indirect death** (fall, lava, Brume, explosion): the Pacte is destroyed and you stay a spectator, with the message "Si un joueur reclame ta mort, tu reviendras". Another player clicks "Reclamer le point": you come back **at once** as an Esprit whose target is **the claimer**. If nobody claims within 5 min: "Personne n'a reclame ta mort : le Pacte est perdu", and the cell goes back to state 2 (prête; its gear is untouched).
+5. **Killer already dead** at the moment of the return (they died on the same tick or you were claimed by someone who already died): you come back as a normal player in survival, no skull, no target.
+6. More variations:
+   - Pacte in the inventory only (not in a hand): the death is a normal one, the Pacte drops on the ground like any item (stealable, still valid if someone holds it when they die).
    - Pacte in the offhand: works.
-   - Click "Rester spectateur" or wait 30 s: no revival; the Pacte stays on the ground and the cell stays sold. Another player picking it up and dying with it in hand can use it.
-   - Your killer died before you chose: you come back in survival (no skull), and the title says "Ton tueur n'est plus…".
-   - Indirect death (fall): same free return in survival.
    - The spirit dies again: skull destroyed (no drop), becomes a normal spectator.
-   - The Pacte item is destroyed (lava) before you choose: "Le Pacte a disparu".
-   - Two Pacts held by two dying players on the same tick: both offers work with their own cells.
-   - Last normal player + a spirit alive: the normal player is considered the last survivor and `muerte:end` accepts them; the spirit does not block the end, and the spirit cannot win at the end place.
+   - Two Pacte holders dying on the same tick: each uses their own cell.
+   - Last normal player + a spirit alive: the normal player is considered the last survivor and `muerte:end` accepts them; the spirit doesn't block the end, and can't win at the end place.
    - The match ends with a spirit alive: skull removed, back to survival.
-   - Lease: finish 4 matches without using a bought Pacte. After the 4th, cell 1 is state 2 again and the old Pacte no longer works (die holding it: no offer).
-   - Buy two Pacts for two cells, ready cells are used in id order.
+   - Lease: finish 4 matches without ever using a bought Pacte. After the 4th, cell 1 is state 2 again and the old Pacte no longer works (die holding it: nothing happens, the item stays on the ground as a normal item).
    - A Pacte bought while a match is running works in that match.
 
 ## 7. Cross-feature edge cases
 
-1. A Pacte holder is one of the first two deaths with the Colisée on: they go to the arena, no Pacte offer is made and the item stays on the ground.
+1. A Pacte holder is one of the first two deaths with the Colisée on: they go to the arena, the Pacte isn't used and the item stays on the ground.
 2. A spirit walks outside the Brume square then kills their target outside it: back to normal player, the Brume applies from then (15 s).
 3. A Colisée winner (or a spirit who became normal) starts outside the square: they are exempt from the Brume until their first entry into the island, then subject to it like everyone. Verify they are not killed in the Hub and that leaving the island again afterwards does trigger it.
 4. Winning at the end place while a duel is running: both duelists get their 1 coin and the achievement payout also arrives.

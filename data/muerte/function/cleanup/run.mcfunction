@@ -32,11 +32,9 @@ scoreboard players reset * muerte.fw_t
 scoreboard players reset * muerte.rec
 scoreboard players reset * muerte.target
 scoreboard players reset * muerte.pact_cell
-scoreboard players reset * muerte.offer_t
 scoreboard players reset * muerte.potion_t
 scoreboard players reset * muerte.sp
 scoreboard players reset * muerte.lp
-scoreboard players reset * pact
 # Brume : jauge des joueurs connectes seulement (muerte.fog contient aussi la config)
 scoreboard players reset @a muerte.fog
 # Succes : muerte.ach_coins n'est jamais purge (pieces en attente) ; les succes sont des advancements, conserves a vie

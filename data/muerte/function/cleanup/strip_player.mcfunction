@@ -12,7 +12,7 @@ tag @s remove muerte.hub
 tag @s remove muerte.spirit
 tag @s remove muerte.duelist
 tag @s remove muerte.pact
-tag @s remove muerte.pact_offer
+tag @s remove muerte.pact_wait
 tag @s remove muerte.brume_death
 tag @s remove muerte._loser
 tag @s remove muerte._a

@@ -37,7 +37,7 @@ Procédure de test complète : [docs/TESTING.md](docs/TESTING.md).
 | **Lieu de la Fin** | `endplace/add`, `endplace/remove {index:N}`, `endplace/list`, `endplace/clear` | Tiré au sort au start, révélé à T-10 min, le premier vivant dedans à 0 gagne |
 | **Succès** (62 advancements natifs, onglet « Île de la Muerte ») | tag `muerte.admin` pour recevoir les demandes ; `python3 tools/gen_advancements.py` régénère les fichiers | Armes, victoires, disques, morts ridicules, secrets ; Architecte / Avatar / Guilde à réclamer via `/trigger claim` |
 | **Colisée** | `coliseum/set_a`, `set_b`, `enable`, `disable` | Les 2 premiers morts (≥ 4 participants) s'affrontent, le gagnant revient |
-| **Pacte / Esprit** | `cell/set {id}`, `cell/seal {id}` (tête de wither squelette en main), `cell/list`, `cell/clear {id}`, `shop/create`, `shop/remove` | Acheter un Pacte (3 pièces netherite), le tenir en main, choisir Esprit à la mort |
+| **Pacte / Esprit** | `cell/set {id}`, `cell/seal {id}` (tête de wither squelette en main), `cell/list`, `cell/clear {id}`, `shop/create`, `shop/remove` | Acheter un Pacte (3 pièces netherite), le tenir en main : à la mort il est détruit et le joueur revient en Esprit (mort directe, immédiat ; mort indirecte, dès qu'on réclame sa mort) |
 
 Configuration conservée entre les parties : Brume, Lieux de la Fin, points du Colisée, Cellules, comptoirs, Succès et pièces en attente. Modèle du Pacte : `/data modify storage muerte:config pact_model set value "muerte:pact"` quand le resource pack est prêt.
 

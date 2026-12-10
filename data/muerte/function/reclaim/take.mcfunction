@@ -20,6 +20,9 @@ data modify storage muerte:temp kills set value 0
 execute store result storage muerte:temp kills int 1 run scoreboard players get #msg muerte.kills
 function muerte:reclaim/announce_take with storage muerte:temp
 
+# Pacte en attente : la mort reclamee ramene la victime en Esprit, cible = le reclamant
+execute if entity @s[tag=muerte.pact_wait] run function muerte:pact/claimed
+
 # Succes « Piegeur » : mort-piege reclamee
 execute if score @s muerte.cause matches 4 as @a[tag=muerte._claimer,limit=1] run function muerte:ach/try {id:"trap"}
 execute if score @s muerte.cause matches 7 as @a[tag=muerte._claimer,limit=1] run function muerte:ach/try {id:"w_tnt"}

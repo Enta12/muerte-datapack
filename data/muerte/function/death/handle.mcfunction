@@ -32,11 +32,11 @@ function muerte:death/pick_target
 function muerte:death/attach
 
 # Un seul vivant : on lui propose de se téléporter au point de fin
-execute if score $alive muerte.participants matches 1 as @a[tag=muerte.alive,limit=1] run function muerte:endpoint/offer
+execute if score $alive muerte.participants matches 1 as @a[tag=muerte.alive,tag=!muerte.spirit,limit=1] run function muerte:endpoint/offer
 
 # Colisee : les deux premiers morts (>= 4 participants, un seul duel par partie)
 execute if data storage muerte:coliseum {on:1b} if score $phase muerte.coli matches 0 if score $n muerte.coli matches ..1 if score $count muerte.participants matches 4.. run function muerte:coliseum/draft
 
-# Pacte tenu en main : choix Esprit / spectateur (pas pour un duelliste)
-execute if entity @s[tag=muerte.pact,tag=!muerte.duelist] run function muerte:pact/offer
+# Pacte tenu en main : retour automatique en Esprit (pas pour un duelliste)
+execute if entity @s[tag=muerte.pact,tag=!muerte.duelist] run function muerte:pact/on_death
 tag @s remove muerte.pact

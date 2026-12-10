@@ -40,7 +40,7 @@ Participant revenu après sa mort via un Pacte. Mode aventure, tête de wither. 
 _Avoid_: fantôme, ghost, vending spirit
 
 **Pacte**:
-Objet totem personnalisé lié à une Cellule. Actif uniquement en main (comme un vrai totem). À la mort de son porteur, propose Spectateur ou Esprit.
+Objet totem personnalisé lié à une Cellule. Actif uniquement en main (comme un vrai totem). À la mort de son porteur il est détruit et le ramène en Esprit sans choix : tout de suite si le tueur est connu, dès qu'un joueur réclame la mort sinon.
 _Avoid_: totem, spell
 
 **Cellule**:

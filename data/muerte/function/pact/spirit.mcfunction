@@ -1,12 +1,7 @@
-# @s = mort qui choisit de revenir. Verifie le Pacte (encore au sol, Cellule toujours vendue), puis retour.
+# @s = mort dont le Pacte (detruit a la mort) ramene en jeu — automatique, sans choix.
+# muerte.pact_cell = Cellule ; muerte.killer = id de la cible (tueur direct, ou joueur qui a reclame la mort).
 
 execute store result storage muerte:temp n int 1 run scoreboard players get @s muerte.pact_cell
-function muerte:pact/take_item with storage muerte:temp
-execute unless score #k muerte.cell matches 1.. run tellraw @s {"text":"[Pacte] Le Pacte a disparu (ramasse par quelqu'un ou perdu).","color":"red"}
-execute unless score #k muerte.cell matches 1.. run tag @s remove muerte.pact_offer
-execute unless score #k muerte.cell matches 1.. run return fail
-
-tag @s remove muerte.pact_offer
 tag @s add muerte._me
 function muerte:pact/release_cell with storage muerte:temp
 
