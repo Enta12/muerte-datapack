@@ -34,7 +34,7 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,tag=
 
 # Sans tueur crédité : mort environnementale → reclaim (cause 1–3, 5)
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now,tag=!muerte.kill_taken] if score @s muerte.cause matches 1..3 run tag @s add muerte.force_indirect
-execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now,tag=!muerte.kill_taken] if score @s muerte.cause matches 5..6 run tag @s add muerte.force_indirect
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now,tag=!muerte.kill_taken] if score @s muerte.cause matches 5..7 run tag @s add muerte.force_indirect
 
 # Mort : son + passage spectateur (directe ou indirecte)
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run function muerte:death/handle
@@ -86,3 +86,12 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,tag=!muert
 execute as @a[tag=muerte.pact_offer] run function muerte:pact/offer_tick
 execute as @a[tag=muerte.pact_offer,scores={pact=1..}] run function muerte:pact/choose
 execute as @e[type=minecraft:interaction,tag=muerte.shop] at @s if data entity @s interaction run function muerte:shop/click
+
+# ---------------- Succes natifs : suivis par tick
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] run function muerte:ach/fw_scan
+execute as @a[scores={muerte.fw_t=1..}] run scoreboard players remove @s muerte.fw_t 1
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] at @s if entity @e[type=minecraft:tnt,distance=..10] run scoreboard players set @s muerte.tnt_t 4
+execute as @a[scores={muerte.tnt_t=1..}] run scoreboard players remove @s muerte.tnt_t 1
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] if items entity @s weapon.mainhand #minecraft:music_discs run function muerte:ach/disc_hold
+execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.rec=1..}] run function muerte:ach/disc_play
+execute unless score $match muerte.state matches 2 as @a[scores={muerte.rec=1..}] run scoreboard players set @s muerte.rec 0

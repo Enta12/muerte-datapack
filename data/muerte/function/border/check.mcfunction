@@ -15,6 +15,9 @@ scoreboard players operation #d muerte.fog = #dx muerte.fog
 scoreboard players operation #d muerte.fog > #dz muerte.fog
 scoreboard players operation #d muerte.fog -= $r muerte.fog
 
+# Succes « Brumeux » : retour dans l'ile apres plus de 10 s de brume
+execute if score #d muerte.fog matches ..0 if score @s muerte.fog matches 200.. run function muerte:ach/try {id:"brumeux"}
+
 # Hors de l'ile apres un retour du Colisee / d'un Esprit : exempte jusqu'a la premiere entree dans l'ile
 execute if entity @s[tag=muerte.hub] if score #d muerte.fog matches ..0 run tag @s remove muerte.hub
 execute if entity @s[tag=muerte.hub] run return 0

@@ -3,8 +3,7 @@
 tag @s add muerte.winner
 
 # Succes du gagnant (pieces versees apres le nettoyage)
-function muerte:ach/try {id:"win",name:"Survivant",coins:3}
-execute unless entity @s[tag=muerte.armored] run function muerte:ach/try {id:"naked",name:"À poil",coins:4}
+function muerte:ach/win_checks
 
 # Colisee encore en cours a la fin : les deux duellistes touchent 1 piece netherite
 execute if score $phase muerte.coli matches 1..2 run scoreboard players add @a[tag=muerte.duelist] muerte.ach_coins 1

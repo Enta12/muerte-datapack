@@ -1,0 +1,26 @@
+{
+  "parent": "muerte:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_dye"
+    },
+    "title": {
+      "text": "0,5 cœur"
+    },
+    "description": {
+      "text": "Gagner avec un demi-cœur"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "muerte:ach/coins_4"
+  }
+}

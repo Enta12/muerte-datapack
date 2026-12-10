@@ -1,5 +1,8 @@
 # @s = participant mort cette tick (tag muerte.died_now)
 
+# Proprietaire de loup proche (succes « Meute »), avant de retirer died_now
+function muerte:ach/wolf_mark
+
 tag @s remove muerte.died_now
 tag @s remove muerte.brume_death
 tag @s remove muerte.alive
@@ -10,8 +13,13 @@ gamemode spectator @s
 # Esprit qui meurt a nouveau : tete detruite
 execute if entity @s[tag=muerte.spirit] run function muerte:pact/spirit_died
 
+# Morts ridicules et « Piege maison » (cause piege/explosion sans aucun autre vivant a 40 blocs)
+execute if score @s muerte.odd matches 1.. run function muerte:ach/odd
+execute if score @s muerte.cause matches 4 at @s unless entity @a[tag=muerte.alive,distance=..40] run function muerte:ach/try {id:"own_trap"}
+execute if score @s muerte.cause matches 7 at @s unless entity @a[tag=muerte.alive,distance=..40] run function muerte:ach/try {id:"own_trap"}
+
 # Succes « Mort-nee » : mort dans les 3 premieres minutes (72000 - 3600 = 68400)
-execute if score $time muerte.time matches 68400.. run function muerte:ach/try {id:"mortnee",name:"Mort-née",coins:1}
+execute if score $time muerte.time matches 68400.. run function muerte:ach/try {id:"mortnee"}
 
 # Tous les participants (y compris le mort) entendent le tonnerre
 execute as @a[tag=muerte.participant] at @s run playsound minecraft:entity.lightning_bolt.thunder master @s ~ ~ ~ 1 1

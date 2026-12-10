@@ -19,7 +19,9 @@ scoreboard players operation @a[tag=muerte._victim,limit=1] muerte.killer = @s m
 # Esprit qui tue sa cible : redevient normal
 execute if entity @s[tag=muerte.spirit] if score @s muerte.target = @a[tag=muerte._victim,limit=1] muerte.id run function muerte:pact/redeem
 # Succes « Alchimiste » (potion lancee dans les 10 s)
-execute if score @s muerte.potion_t matches 1.. run function muerte:ach/try {id:"potion",name:"Alchimiste",coins:2}
+execute if score @s muerte.potion_t matches 1.. run function muerte:ach/try {id:"potion"}
+# Premier sang, armes, dernier rire, kamikaze
+function muerte:ach/on_kill
 
 scoreboard players operation #msg muerte.kills = @s muerte.kills
 title @s times 10 60 20

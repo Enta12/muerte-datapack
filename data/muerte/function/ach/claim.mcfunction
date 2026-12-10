@@ -1,17 +1,7 @@
-# @s = joueur avec claim >= 1 : demande de Succes manuel (Architecte), validee par un admin
+# @s = joueur avec claim >= 1 : 1 = menu, 2 = Architecte, 3 = Avatar, 4 = Guilde (valides par un admin)
+scoreboard players operation #v muerte.coli = @s claim
 scoreboard players set @s claim 0
-
-execute if score @s muerte.a_house matches 1.. run tellraw @s {"text":"[Succes] Tu as deja obtenu Architecte.","color":"red"}
-execute if score @s muerte.a_house matches 1.. run return fail
-execute if entity @s[tag=muerte.claim_pending] run tellraw @s {"text":"[Succes] Ta demande est deja en attente.","color":"yellow"}
-execute if entity @s[tag=muerte.claim_pending] run return fail
-execute unless entity @a[tag=muerte.admin] run tellraw @s {"text":"[Succes] Aucun admin en ligne : reessaie plus tard.","color":"red"}
-execute unless entity @a[tag=muerte.admin] run return fail
-
-execute unless score @s muerte.id matches 1.. run function muerte:death/assign_id
-tag @s add muerte.claim_pending
-tag @s add muerte._claimant
-execute store result storage muerte:temp id int 1 run scoreboard players get @s muerte.id
-function muerte:ach/claim_notify with storage muerte:temp
-tag @s remove muerte._claimant
-tellraw @s {"text":"[Succes] Demande envoyee aux admins.","color":"green"}
+execute if score #v muerte.coli matches 1 run function muerte:ach/claim_menu
+execute if score #v muerte.coli matches 2 run function muerte:ach/claim_req {ach:"house",label:"Architecte (maison construite)"}
+execute if score #v muerte.coli matches 3 run function muerte:ach/claim_req {ach:"avatar",label:"Avatar (tue par un avatar)"}
+execute if score #v muerte.coli matches 4 run function muerte:ach/claim_req {ach:"guild",label:"Guilde (alliance formee)"}

@@ -1,5 +1,6 @@
 # Timer a zero : le Lieu de la Fin s'ouvre, le premier vivant qui y entre gagne
 scoreboard players set $endopen muerte.state 1
+execute as @a[tag=muerte.alive,tag=!muerte.spirit] run function muerte:ach/try {id:"marathon"}
 execute unless data storage muerte:match endplace run tellraw @a[tag=muerte.participant] {"text":"[Muerte] Temps ecoule, mais aucun Lieu de la Fin n'est enregistre : la partie continue jusqu'au dernier survivant.","color":"yellow"}
 execute unless data storage muerte:match endplace run return 0
 execute unless score $revealed muerte.state matches 1 run function muerte:endplace/reveal

@@ -1,5 +1,6 @@
 # @s = duelliste vainqueur : revient en jeu (sort de l'arene par un portail du Nether)
 scoreboard players set $phase muerte.coli 3
+function muerte:ach/try {id:"gladiator"}
 tag @s remove muerte.duelist
 tag @s remove muerte.dead
 tag @s add muerte.alive

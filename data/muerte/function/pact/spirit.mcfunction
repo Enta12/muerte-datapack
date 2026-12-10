@@ -17,6 +17,8 @@ execute if score @s muerte.killer matches 1.. if entity @a[tag=muerte._ktarget] 
 tag @a remove muerte._ktarget
 tag @s remove muerte._s
 
+execute if entity @s[tag=muerte.spirit] run tag @s add muerte.revenant
+execute if entity @s[tag=muerte.spirit] run function muerte:ach/try {id:"resurrect"}
 tag @s remove muerte.dead
 tag @s add muerte.alive
 scoreboard players operation @s muerte.target = @s muerte.killer

@@ -8,7 +8,7 @@ execute as @a[tag=muerte.participant] at @s run playsound minecraft:entity.ender
 function muerte:endplace/pick
 
 # Succes « Bienvenue sur l'ile »
-execute as @a[tag=muerte.participant] run function muerte:ach/try {id:"join",name:"Bienvenue sur l'île",coins:1}
+execute as @a[tag=muerte.participant] run function muerte:ach/try {id:"join"}
 
 # Vivants au kick-off
 tag @a[tag=muerte.participant] add muerte.alive

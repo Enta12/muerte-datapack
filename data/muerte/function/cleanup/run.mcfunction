@@ -24,6 +24,12 @@ scoreboard players reset * reclaim
 scoreboard players reset * endtp
 
 scoreboard players reset * muerte.killer
+scoreboard players reset * muerte.claims
+scoreboard players reset * muerte.wolf
+scoreboard players reset * muerte.tnt_t
+scoreboard players reset * muerte.odd
+scoreboard players reset * muerte.fw_t
+scoreboard players reset * muerte.rec
 scoreboard players reset * muerte.target
 scoreboard players reset * muerte.pact_cell
 scoreboard players reset * muerte.offer_t
@@ -33,7 +39,7 @@ scoreboard players reset * muerte.lp
 scoreboard players reset * pact
 # Brume : jauge des joueurs connectes seulement (muerte.fog contient aussi la config)
 scoreboard players reset @a muerte.fog
-# Succes : muerte.ach_coins et muerte.a_* ne sont jamais purges (pieces en attente, Succes a vie)
+# Succes : muerte.ach_coins n'est jamais purge (pieces en attente) ; les succes sont des advancements, conserves a vie
 
 # Couleurs hex d'inscription (chemin {} = racine du storage)
 data modify storage muerte:hues {} set value {}

@@ -60,13 +60,6 @@ scoreboard objectives add muerte.potion_t dummy
 scoreboard objectives add muerte.sp minecraft.used:minecraft.splash_potion
 scoreboard objectives add muerte.lp minecraft.used:minecraft.lingering_potion
 scoreboard objectives add muerte.ach_coins dummy
-scoreboard objectives add muerte.a_mortnee dummy
-scoreboard objectives add muerte.a_join dummy
-scoreboard objectives add muerte.a_win dummy
-scoreboard objectives add muerte.a_trap dummy
-scoreboard objectives add muerte.a_potion dummy
-scoreboard objectives add muerte.a_house dummy
-scoreboard objectives add muerte.a_naked dummy
 scoreboard objectives add pact trigger
 scoreboard objectives add claim trigger
 
@@ -82,3 +75,11 @@ execute unless score $phase muerte.coli matches 0.. run scoreboard players set $
 execute unless score $n muerte.coli matches 0.. run scoreboard players set $n muerte.coli 0
 execute unless score #price muerte.cell matches 1.. run scoreboard players set #price muerte.cell 3
 execute unless data storage muerte:config pact_model run data modify storage muerte:config pact_model set value "minecraft:totem_of_undying"
+
+# Succes natifs (advancements muerte:*) : compteurs et detections
+scoreboard objectives add muerte.claims dummy
+scoreboard objectives add muerte.wolf dummy
+scoreboard objectives add muerte.tnt_t dummy
+scoreboard objectives add muerte.odd dummy
+scoreboard objectives add muerte.fw_t dummy
+scoreboard objectives add muerte.rec minecraft.custom:minecraft.play_record

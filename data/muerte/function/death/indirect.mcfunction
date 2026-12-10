@@ -5,7 +5,7 @@ scoreboard players operation @s muerte.slot = $next muerte.slot
 scoreboard players set @s muerte.reclaim_t 6000
 tag @s add muerte.reclaimable
 
-execute unless score @s muerte.cause matches 1..6 run scoreboard players set @s muerte.cause 4
+execute unless score @s muerte.cause matches 1..7 run scoreboard players set @s muerte.cause 4
 
 function muerte:color/to_temp
 execute if score @s muerte.cause matches 1 run data modify storage muerte:temp cause set value "chute"
@@ -14,6 +14,7 @@ execute if score @s muerte.cause matches 3 run data modify storage muerte:temp c
 execute if score @s muerte.cause matches 4 run data modify storage muerte:temp cause set value "piege"
 execute if score @s muerte.cause matches 5 run data modify storage muerte:temp cause set value "noyade"
 execute if score @s muerte.cause matches 6 run data modify storage muerte:temp cause set value "brume"
+execute if score @s muerte.cause matches 7 run data modify storage muerte:temp cause set value "explosion"
 function muerte:death/announce_line with storage muerte:temp
 
 function muerte:death/announce_button

@@ -1,5 +1,5 @@
-# @s = demandeur
-execute unless entity @s[tag=muerte.claim_pending] run return fail
-tag @s remove muerte.claim_pending
-tellraw @a[tag=muerte.admin] [{"text":"[Succes] Architecte valide pour ","color":"green"},{"selector":"@s"}]
-function muerte:ach/try {id:"house",name:"Architecte",coins:2}
+# @s = demandeur — macro : ach
+$execute unless entity @s[tag=muerte.cp_$(ach)] run return fail
+$tag @s remove muerte.cp_$(ach)
+$advancement grant @s only muerte:$(ach)
+$tellraw @a[tag=muerte.admin] [{"text":"[Succes] Valide pour ","color":"green"},{"selector":"@s"},{"text":" ($(ach))","color":"gray"}]

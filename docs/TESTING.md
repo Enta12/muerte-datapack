@@ -8,7 +8,7 @@ Everything here is checked in game: a datapack has no unit tests. Run these in o
 
 1. Put `coin-datapack` and `muerte-datapack` (this branch) in the world's `datapacks/`. Resource pack optional.
 2. `/reload`. Expected: no red error in the server log. `/datapack list` shows both enabled.
-3. `/scoreboard objectives list` includes: `muerte.fog`, `muerte.coli`, `muerte.cell`, `muerte.lease`, `muerte.gen`, `muerte.a_mortnee`, `muerte.a_join`, `muerte.a_win`, `muerte.a_trap`, `muerte.a_potion`, `muerte.a_house`, `muerte.a_naked`, `muerte.ach_coins`, `pact`, `claim`.
+3. `/scoreboard objectives list` includes: `muerte.fog`, `muerte.coli`, `muerte.cell`, `muerte.lease`, `muerte.gen`, `muerte.ach_coins`, `muerte.odd`, `muerte.rec`, `pact`, `claim`.
 4. Make yourself an admin for chat buttons: `/tag <you> add muerte.admin`. Make yourself op.
 5. You need at least 2 players for most tests, and **4** for the Colisée. Solo shortcuts exist (they are called out below). Handy cheats:
    - Enrol yourself: `/function muerte:join/player {color:"FF8800"}`
@@ -55,28 +55,84 @@ Setup: stand at two different spots and run `/function muerte:endplace/add` at e
    - Match cleaned mid-way (`/function muerte:cleanup`): the marker and particles disappear and the next match starts fresh.
    - ⚠ The marker lives in a chunk; if no player is within render distance of it, nothing ticks. Confirm the win triggers when you arrive after a long walk.
 
-## 4. Succes (achievements)
+## 4. Succès (native advancements)
 
-Rule reminder: once per player per world; in a match the coins are paid after the match, outside a match within 5 s. Coins are netherite coins with the player's own portrait.
+The achievements are real advancements in the tab **Île de la Muerte** (`L` key): toast, chat announcement, secret ones hidden until unlocked. They are regenerated from `tools/gen_advancements.py` (`python3 tools/gen_advancements.py`).
 
-For every test, check the chat line "[Succes] <name> — +N piece(s) netherite", the toast sound, the totem particles, and afterwards the item in your inventory. Use `/scoreboard players reset <you> muerte.a_<id>` to retry.
+Rules: once per player per world (advancements are permanent); coins are netherite coins with the player's own portrait, put on hold during a match and paid right after it, or within 5 s outside a match. To retry a test: `/advancement revoke <you> only muerte:<id>`; to see them all: `/advancement grant <you> everything` is **not** recommended (it pays everything).
 
-| Id | Name | Coins | How to trigger |
-|---|---|---|---|
-| `mortnee` | Mort-née | 1 | Die in the first 3 min: set `$time` to 68500 and die. |
-| `join` | Bienvenue sur l'île | 1 | Start any match you are enrolled in. |
-| `win` | Survivant | 3 | Win a match. |
-| `naked` | À poil | 4 | Win without ever wearing armor (put on a helmet for 1 s → no award). |
-| `trap` | Piégeur | 2 | Take (via the reclaim button) a trap death: a death by something not fall/lava/fire/drowning, e.g. suffocation or a dispenser. |
-| `potion` | Alchimiste | 2 | Throw a splash/lingering potion of harming and kill a player within 10 s. ⚠ heuristic: a melee kill within 10 s of throwing any potion also counts. |
-| `house` | Architecte | 2 | `/trigger claim`. |
+⚠ First check at `/reload`: the log must contain no error about `data/muerte/advancement/*.json`. Likeliest issues: the icon item ids (e.g. `minecraft:iron_spear`, `minecraft:music_disc_creator_music_box`, `music_disc_precipice`) if your version doesn't have them; only that advancement fails to load, the rest still works. Open the advancement screen and check there is a tab with a root and ~62 children, secret ones missing until unlocked.
 
-1. For each automatic one, check it is paid **after** the match ends (chat shows "+N piece(s) netherite versee(s)" and coins appear).
-2. Get the same achievement twice. Expected: no second award, no duplicate coins.
-3. `Architecte`: with no admin online (`/tag <you> remove muerte.admin`): "Aucun admin en ligne". With the tag: the player runs `/trigger claim`; the admin gets "[Valider] [Refuser]". Clicking Valider as op gives the achievement. Refuser sends a refusal to the player. Claim twice quickly: "demande deja en attente". A non-op clicking the button must be refused by the server.
-4. Dying players are paid too, and a player who left the match before the end is paid when they return.
-5. Disconnect with pending coins and reconnect later: coins arrive within 5 s.
-6. Edge cases: the portrait read fails (rare) → message "Impossible de lire ton pseudo", coins kept for the next attempt; achievements earned outside any match arrive within 5 s.
+For every test check: toast, chat announcement, `+N piece(s) netherite` line, and the coins in your inventory afterwards.
+
+### 4.1 Base (auto)
+| Id | Coins | How to trigger |
+|---|---|---|
+| `mortnee` Mort-née | 1 | Die in the first 3 min (`/scoreboard players set $time muerte.time 68500`). |
+| `join` Bienvenue sur l'île | 1 | Be enrolled when a match starts. |
+| `win` Survivant | 3 | Win a match. |
+| `naked` À poil | 4 | Win without ever wearing armor (wearing a piece for 1 s cancels it). |
+| `trap` Piégeur | 2 | Claim (reclaim button) a trap death (cause "piege"). |
+| `potion` Alchimiste | 2 | Kill a player within 10 s of throwing a splash/lingering potion. ⚠ heuristic. |
+| `firstblood` Premier sang | 1 | First direct kill of the match. |
+
+### 4.2 Weapons (killer's main hand at the kill, ⚠ heuristic)
+Mace 3 (`w_mace`), trident 2 (`w_trident`), bow 2 (`w_bow`), crossbow 2 (`w_crossbow`), **firework** 2 (`w_firework`: crossbow loaded with a rocket in the last 10 s), axe 2 (`w_axe`, any axe), sword 2 (`w_sword`), **bare hands** 3 (`w_fist`, empty main hand), **spear** 2 (`w_lance`, ⚠ needs a game version with spears; the function `ach/w_lance` is isolated for that reason).
+Test: kill a player with each. Check that holding the weapon matters (switching to another item after the hit but before the kill gives the other weapon's achievement, a known limitation). Crossbow without a rocket gives `w_crossbow`, with a rocket `w_firework` only.
+
+Via a reclaim (claim an indirect death):
+- `w_wolf` Meute 2: the victim died with a wolf **you own** within 20 blocks. Tame a wolf, die next to it (fall), the claimer is the owner.
+- `w_tnt` Dynamiteur 2: the victim died to a TNT explosion (cause "explosion"): light TNT next to a player. Claim it.
+- `publicenemy` Ennemi public 2: claim 3 indirect deaths in one match.
+
+### 4.3 Wins and feats (checked when the match ends, @winner)
+| Id | Coins | Test |
+|---|---|---|
+| `w_netherite` Netherite | 4 | Win wearing **one** netherite armor piece. |
+| `w_halfheart` 0,5 cœur | 4 | Win with exactly half a heart (`/damage` yourself to 1 HP before `muerte:end`, or `/attribute`). |
+| `speedrun` Speedrun | 3 | Win with `$time` still ≥ 48000 (set it back up if you tested other things). |
+| `pacifist` Pacifiste (secret) | 4 | Win with 0 kills. |
+| `exterminator` Exterminateur (secret) | 4 | Win with at least 3 participants and all others killed by you. |
+| `revenant` Revenant vainqueur (secret) | 4 | Return as an **Esprit** (section 6) then win the match. |
+| `endplace_win` La Fin justifie les moyens | 3 | Win through the Lieu de la Fin (section 3). |
+| `marathon` Marathonien | 2 | Be alive when the timer hits 0 (all living non-spirit participants). |
+| `gladiator` Gladiateur | 3 | Win the Colisée duel. |
+| `vengeful` Esprit vengeur | 2 | Kill your target as an Esprit. |
+| `resurrect` Résurrection | 2 | Return as an Esprit (not the free return in survival). |
+| `brumeux` Brumeux (secret) | 2 | Spend 10+ s in the Brume then come back inside. |
+| `lastlaugh` Le dernier rire (secret) | 3 | Kill a player while you are at ≤ 0.5 heart. |
+| `kamikaze` Kamikaze (secret) | 3 | Kill someone and die on the **same tick** (two players hit each other with TNT/arrows at the same time; both get it). |
+
+### 4.4 Discs (1 coin each, only during a match)
+`disc_13`, `cat`, `blocks`, `chirp`, `far`, `mall`, `mellohi`, `stal`, `strad`, `ward`, `11`, `wait`, `otherside`, `5`, `pigstep`, `relic`, `creator`, `creator_music_box`, `precipice`.
+Test: during a running match, put a disc in a jukebox (survival, from the main hand). The matching advancement unlocks. Outside a match: nothing. A disc is tracked from the last tick it was held in the main hand; test with the disc in the **main hand**, not the offhand or a hopper. Not covered: newer discs without an advancement file (add them in `tools/gen_advancements.py`).
+
+### 4.5 Secret odd deaths
+| Id | Coins | How |
+|---|---|---|
+| `odd_cactus` Câlin | 1 | Die touching a cactus. |
+| `odd_berry` Baies amères | 1 | Die in a sweet berry bush. |
+| `odd_magma` | 1 | Die standing on magma. |
+| `odd_campfire` Bien cuit | 1 | Die on/in a campfire. |
+| `odd_freeze` Congelé | 1 | Freeze to death in powder snow. |
+| `odd_misc` Mort ridicule | 2 | Die to lightning, in the void, suffocated in a block, or by starvation. |
+| `own_trap` Piège maison | 2 | A trap/explosion death with no living participant within 40 blocks. |
+Each is a **heuristic** from the death position and state; the "cause" shown to players is unchanged (still claimable). Verify there are no false positives: a normal fall or a PvP death must not unlock any of them.
+
+### 4.6 Manual claims
+`/trigger claim` shows a menu: **Architecte** (`house`, 2), **Avatar** (`avatar`, 3, killed by the special zombie), **Guilde** (`guild`, 3, formed an alliance). Each claim pings the admins (`/tag <admin> add muerte.admin`) with [Valider] [Refuser].
+1. No admin online: "Aucun admin en ligne".
+2. Claim, then claim the same again: "demande deja en attente".
+3. Admin clicks Valider: the advancement is granted, the player gets the toast and coins. Refuser: refusal message, can claim again.
+4. A non-op clicking the buttons is refused by the server.
+5. Claiming something already unlocked: "Deja obtenu".
+
+### 4.7 Payment and edge cases
+1. Coins earned in a match arrive after the match ends (after the winner coins) and within about 5 s.
+2. The same advancement cannot give coins twice (revoke it to retest).
+3. Dead players, players who left before the end, and non-participants who claim `Architecte` outside a match are paid.
+4. Disconnect with pending coins, reconnect later: coins arrive within 5 s.
+5. If the portrait lookup fails, the player gets "Impossible de lire ton pseudo" (every 5 s until it works) and keeps the pending coins.
 
 ## 5. Colisée
 

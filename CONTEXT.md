@@ -51,11 +51,17 @@ _Avoid_: cell (en jeu : « cellule »)
 Durée de vie d'un Pacte : 4 parties. À zéro, le Pacte est nul et la Cellule libre.
 
 **Succès**:
-Récompense en pièces netherite, versée une seule fois par joueur et par monde. Dans une partie, versée à la fin ; hors partie, tout de suite. Paliers : facile 1, moyen 2, difficile 4 (sauf exception).
-_Avoid_: achievement, advancement
+Advancement natif de l'onglet « Île de la Muerte » qui rapporte des pièces netherite (palier 1 à 4), une seule fois par joueur et par monde. En partie, les pièces sont versées après la fin ; hors partie, tout de suite. Certains sont secrets (cachés tant qu'ils ne sont pas obtenus).
+_Avoid_: achievement
 
 **Succès manuel**:
-Succès réclamé par `/trigger claim` et validé par un op.
+Succès qui ne se détecte pas (Architecte, Avatar, Guilde) : réclamé par `/trigger claim`, validé par un admin.
+
+**Avatar**:
+Zombie spécial ; se faire tuer par un avatar est un Succès manuel.
+
+**Guilde**:
+Alliance spéciale entre joueurs ; en former une est un Succès manuel.
 
 **Mort réclamable**:
 Mort indirecte dont le point peut être pris par un participant (existant : `reclaim`).

@@ -21,6 +21,12 @@ execute store result storage muerte:temp kills int 1 run scoreboard players get 
 function muerte:reclaim/announce_take with storage muerte:temp
 
 # Succes « Piegeur » : mort-piege reclamee
-execute if score @s muerte.cause matches 4 as @a[tag=muerte._claimer,limit=1] run function muerte:ach/try {id:"trap",name:"Piégeur",coins:2}
+execute if score @s muerte.cause matches 4 as @a[tag=muerte._claimer,limit=1] run function muerte:ach/try {id:"trap"}
+execute if score @s muerte.cause matches 7 as @a[tag=muerte._claimer,limit=1] run function muerte:ach/try {id:"w_tnt"}
+scoreboard players set #w muerte.wolf 0
+scoreboard players operation #w muerte.wolf = @s muerte.wolf
+execute if score #w muerte.wolf matches 1.. as @a[tag=muerte._claimer,limit=1] if score @s muerte.id = #w muerte.wolf run function muerte:ach/try {id:"w_wolf"}
+execute as @a[tag=muerte._claimer,limit=1] run scoreboard players add @s muerte.claims 1
+execute as @a[tag=muerte._claimer,limit=1] if score @s muerte.claims matches 3.. run function muerte:ach/try {id:"publicenemy"}
 
 tag @a[tag=muerte._claimer] remove muerte._claimer
