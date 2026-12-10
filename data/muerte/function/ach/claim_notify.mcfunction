@@ -1,0 +1,2 @@
+# macro : id — prevenir les admins (tag muerte.admin)
+$tellraw @a[tag=muerte.admin] [{"text":"[Succes] ","color":"gold","bold":true},{"selector":"@a[tag=muerte._claimant,limit=1]","color":"white"},{"text":" demande « Architecte » (maison construite). ","color":"gray"},{"text":"[Valider]","color":"green","bold":true,"click_event":{"action":"run_command","command":"function muerte:ach/approve {id:$(id)}"}},{"text":" "},{"text":"[Refuser]","color":"red","bold":true,"click_event":{"action":"run_command","command":"function muerte:ach/refuse {id:$(id)}"}}]

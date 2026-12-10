@@ -2,6 +2,17 @@
 
 tag @s add muerte.winner
 
+# Succes du gagnant (pieces versees apres le nettoyage)
+function muerte:ach/try {id:"win",name:"Survivant",coins:3}
+execute unless entity @s[tag=muerte.armored] run function muerte:ach/try {id:"naked",name:"À poil",coins:4}
+
+# Colisee encore en cours a la fin : les deux duellistes touchent 1 piece netherite
+execute if score $phase muerte.coli matches 1..2 run scoreboard players add @a[tag=muerte.duelist] muerte.ach_coins 1
+execute if score $phase muerte.coli matches 1..2 run tellraw @a[tag=muerte.duelist] {"text":"[Colisee] La partie s'acheve : +1 piece netherite pour le duel.","color":"gold"}
+
+# Baux des Pactes : -1 partie
+function muerte:pact/lease_all
+
 # 1–2. Titre avec le nom du gagnant
 title @a[tag=muerte.participant] times 10 70 20
 title @a[tag=muerte.participant] title [{"selector":"@a[tag=muerte.winner,limit=1]","color":"gold","bold":true}]

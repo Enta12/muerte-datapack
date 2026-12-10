@@ -1,0 +1,2 @@
+# macro : n (Cellule), s (serie), model — le Pacte ne marche qu'en main
+$give @s minecraft:echo_shard[minecraft:custom_data={muerte_pact:1b,muerte_cell:$(n),muerte_serial:$(s)},minecraft:item_name={text:"Pacte de l'Esprit",color:"light_purple",italic:false},minecraft:lore=[{text:"Tiens-le en main quand tu meurs.",color:"gray",italic:false},{text:"Cellule $(n)",color:"dark_gray",italic:false}],minecraft:item_model="$(model)",minecraft:max_stack_size=1,minecraft:rarity="epic",minecraft:enchantment_glint_override=true] 1

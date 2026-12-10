@@ -23,8 +23,27 @@ scoreboard players reset * invisible
 scoreboard players reset * reclaim
 scoreboard players reset * endtp
 
+scoreboard players reset * muerte.killer
+scoreboard players reset * muerte.target
+scoreboard players reset * muerte.pact_cell
+scoreboard players reset * muerte.offer_t
+scoreboard players reset * muerte.potion_t
+scoreboard players reset * muerte.sp
+scoreboard players reset * muerte.lp
+scoreboard players reset * pact
+# Brume : jauge des joueurs connectes seulement (muerte.fog contient aussi la config)
+scoreboard players reset @a muerte.fog
+# Succes : muerte.ach_coins et muerte.a_* ne sont jamais purges (pieces en attente, Succes a vie)
+
 # Couleurs hex d'inscription (chemin {} = racine du storage)
 data modify storage muerte:hues {} set value {}
+
+# Colisee, Lieu de la Fin
+scoreboard players set $phase muerte.coli 0
+scoreboard players set $n muerte.coli 0
+scoreboard players set $t muerte.coli 0
+kill @e[type=minecraft:marker,tag=muerte.endmark]
+data remove storage muerte:match endplace
 
 # Faux joueurs d'état
 scoreboard players set $match muerte.state 0

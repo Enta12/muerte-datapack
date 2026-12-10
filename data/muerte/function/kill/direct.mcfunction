@@ -14,6 +14,12 @@ scoreboard players remove @s muerte.pk 1
 
 tag @a[tag=muerte.participant,tag=muerte.died_now,tag=!muerte.kill_taken,scores={muerte.deaths=1..},limit=1] add muerte._victim
 execute as @a[tag=muerte._victim,limit=1] run function muerte:kill/mark_victim
+# Id du tueur memorise sur la victime (cible d'un eventuel Esprit)
+scoreboard players operation @a[tag=muerte._victim,limit=1] muerte.killer = @s muerte.id
+# Esprit qui tue sa cible : redevient normal
+execute if entity @s[tag=muerte.spirit] if score @s muerte.target = @a[tag=muerte._victim,limit=1] muerte.id run function muerte:pact/redeem
+# Succes « Alchimiste » (potion lancee dans les 10 s)
+execute if score @s muerte.potion_t matches 1.. run function muerte:ach/try {id:"potion",name:"Alchimiste",coins:2}
 
 scoreboard players operation #msg muerte.kills = @s muerte.kills
 title @s times 10 60 20

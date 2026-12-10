@@ -1,9 +1,22 @@
 # @s = joueur à purger (tags muerte.* + sync génération)
 
 gamemode survival @s[gamemode=spectator]
+execute if entity @s[tag=muerte.spirit] run function muerte:pact/strip_spirit
+gamemode survival @s[tag=muerte.duelist]
 effect clear @s minecraft:blindness
 
 tag @s remove muerte.participant
+tag @s remove muerte.armored
+tag @s remove muerte.spirit
+tag @s remove muerte.duelist
+tag @s remove muerte.pact
+tag @s remove muerte.pact_offer
+tag @s remove muerte.brume_death
+tag @s remove muerte._loser
+tag @s remove muerte._a
+tag @s remove muerte._s
+tag @s remove muerte._me
+tag @s remove muerte._ktarget
 tag @s remove muerte.alive
 tag @s remove muerte.dead
 tag @s remove muerte.died_now

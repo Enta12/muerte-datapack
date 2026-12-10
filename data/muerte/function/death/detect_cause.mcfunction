@@ -1,5 +1,8 @@
 # @s = morte cette tick — estime la cause sans advancement (evite les erreurs de registry)
-# 1 chute / 2 lave / 3 feu / 4 piege / 5 noyade
+# 1 chute / 2 lave / 3 feu / 4 piege / 5 noyade / 6 brume
+
+# Brume : cause 6, deja posee par border/take
+execute if entity @s[tag=muerte.brume_death] run return run scoreboard players set @s muerte.cause 6
 
 scoreboard players set @s muerte.cause 4
 

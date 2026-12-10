@@ -1,10 +1,17 @@
 # @s = participant mort cette tick (tag muerte.died_now)
 
 tag @s remove muerte.died_now
+tag @s remove muerte.brume_death
 tag @s remove muerte.alive
 tag @s add muerte.dead
 scoreboard players set @s muerte.deaths 0
 gamemode spectator @s
+
+# Esprit qui meurt a nouveau : tete detruite
+execute if entity @s[tag=muerte.spirit] run function muerte:pact/spirit_died
+
+# Succes « Mort-nee » : mort dans les 3 premieres minutes (72000 - 3600 = 68400)
+execute if score $time muerte.time matches 68400.. run function muerte:ach/try {id:"mortnee",name:"Mort-née",coins:1}
 
 # Tous les participants (y compris le mort) entendent le tonnerre
 execute as @a[tag=muerte.participant] at @s run playsound minecraft:entity.lightning_bolt.thunder master @s ~ ~ ~ 1 1
@@ -18,3 +25,10 @@ function muerte:death/attach
 
 # Un seul vivant : on lui propose de se téléporter au point de fin
 execute if score $alive muerte.participants matches 1 as @a[tag=muerte.alive,limit=1] run function muerte:endpoint/offer
+
+# Colisee : les deux premiers morts (>= 4 participants, un seul duel par partie)
+execute if data storage muerte:coliseum {on:1b} if score $phase muerte.coli matches 0 if score $n muerte.coli matches ..1 if score $count muerte.participants matches 4.. run function muerte:coliseum/draft
+
+# Pacte tenu en main : choix Esprit / spectateur (pas pour un duelliste)
+execute if entity @s[tag=muerte.pact,tag=!muerte.duelist] run function muerte:pact/offer
+tag @s remove muerte.pact
