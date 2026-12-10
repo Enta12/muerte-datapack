@@ -1,0 +1,61 @@
+# Île de la Muerte
+
+Une partie façon hunger games sur une île, en datapack. Les joueurs s'éliminent, les pièces `coin-datapack` récompensent, et tout objet donné aux joueurs vient du farm en survie.
+
+## Language
+
+**Partie**:
+Une manche entre participants, du start à la commande de fin.
+_Avoid_: match, game
+
+**Participant**:
+Joueur inscrit à la partie en cours.
+_Avoid_: joueur actif
+
+**Île**:
+Zone de jeu carrée délimitée par la Brume. Tout ce qui est hors de l'île (arène, boutiques, cellules) est le Hub.
+_Avoid_: map, zone de jeu
+
+**Hub**:
+Zone hors île où se trouvent la Boutique, les Cellules et le Colisée. Reliée à l'île par des portails du Nether.
+_Avoid_: lobby, spawn
+
+**Brume**:
+Bordure lore de l'île : avertissement, effets, puis mort réclamable (cause « brume »).
+_Avoid_: world border, bordure
+
+**Lieu de la Fin**:
+Point enregistré où le premier participant vivant qui y entre une fois le timer à zéro gagne. Un lieu est tiré au hasard au start parmi ceux enregistrés, révélé à T-10 min.
+_Avoid_: end point, arrivée
+
+**Colisée**:
+Fonction activable/désactivable. Les deux premiers morts de la partie s'y affrontent ; le vainqueur revient en jeu.
+_Avoid_: arène (désigne le lieu), duel
+
+**Duelliste**:
+L'un des deux premiers morts, téléporté au Colisée.
+
+**Esprit**:
+Participant revenu après sa mort via un Pacte. Mode aventure, tête de wither. Ne peut pas gagner la partie.
+_Avoid_: fantôme, ghost, vending spirit
+
+**Pacte**:
+Objet totem personnalisé lié à une Cellule. Actif uniquement en main (comme un vrai totem). À la mort de son porteur, propose Spectateur ou Esprit.
+_Avoid_: totem, spell
+
+**Cellule**:
+Pièce du Hub contenant l'équipement de farm d'un Esprit. Liée à un Pacte (bail de 4 parties) ou « à remplir ».
+_Avoid_: cell (en jeu : « cellule »)
+
+**Bail**:
+Durée de vie d'un Pacte : 4 parties. À zéro, le Pacte est nul et la Cellule libre.
+
+**Succès**:
+Récompense en pièces netherite, versée une seule fois par joueur et par monde. Dans une partie, versée à la fin ; hors partie, tout de suite. Paliers : facile 1, moyen 2, difficile 4 (sauf exception).
+_Avoid_: achievement, advancement
+
+**Succès manuel**:
+Succès réclamé par `/trigger claim` et validé par un op.
+
+**Mort réclamable**:
+Mort indirecte dont le point peut être pris par un participant (existant : `reclaim`).
