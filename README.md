@@ -14,6 +14,7 @@ Le découpage du travail est dans le jalon [Partie](https://github.com/Enta12/mu
 6. [Invisibilité](https://github.com/Enta12/muerte-datapack/issues/6)
 7. [Réclamer une mort indirecte](https://github.com/Enta12/muerte-datapack/issues/7)
 8. [Fin de partie, récompense et nettoyage](https://github.com/Enta12/muerte-datapack/issues/8)
+9. [Point de téléportation de fin et résurrection](https://github.com/Enta12/muerte-datapack/issues/17)
 
 ## Déroulé
 
@@ -23,7 +24,8 @@ Le découpage du travail est dans le jalon [Partie](https://github.com/Enta12/mu
 4. Chaque mort joue `minecraft:entity.lightning_bolt.impact` pour tous les participants. Le mort suit un vivant en spectateur. L’accroupissement change de cible. Le vol libre est rattrapé.
 5. `/trigger invisible` retire le joueur des cibles, puis le remet. Lui seul voit la confirmation.
 6. Une mort indirecte (chute, lave, feu, piège) est annoncée à tous les participants, avec un bouton pour prendre le point. Aucun coup n’est exigé. Le premier qui le prend l’a. Passé le délai, le point est perdu.
-7. La commande de fin téléporte tout le monde sur le dernier vivant, le repasse en survie, appelle `coins:winner` puis `coins:draw` (`count` = participants + kills du gagnant), affiche le récap, puis efface l’état de la partie. Les victoires déjà enregistrées dans `coin-datapack` restent.
+7. Point de téléportation de fin : `/function muerte:endpoint/set` le définit à ta position (`/function muerte:endpoint/clear` le supprime). Quand il ne reste qu’un vivant, il reçoit un message cliquable pour s’y téléporter (particules et son d’enderman au départ et à l’arrivée).
+8. La commande de fin téléporte tout le monde sur le dernier vivant, le repasse en survie (effet de résurrection façon totem pour les ex-spectateurs), appelle `coins:winner` puis `coins:draw` (`count` = participants + kills du gagnant), affiche le récap, puis efface l’état de la partie. Les victoires déjà enregistrées dans `coin-datapack` restent.
 
 ## Dépendance
 

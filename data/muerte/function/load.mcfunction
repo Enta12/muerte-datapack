@@ -20,6 +20,8 @@ scoreboard objectives add muerte.meta dummy
 # Triggers (invisibilité / reclaim)
 scoreboard objectives add invisible trigger
 scoreboard objectives add reclaim trigger
+# Trigger du bouton « se téléporter au point final » (dernier vivant)
+scoreboard objectives add endtp trigger
 
 # Mort indirecte : cause (1 chute / 2 lave / 3 feu / 4 piege / 5 noyade), timer, slot
 scoreboard objectives add muerte.cause dummy

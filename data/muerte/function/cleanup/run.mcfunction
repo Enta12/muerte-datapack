@@ -21,6 +21,7 @@ scoreboard players reset * muerte.reclaim_t
 scoreboard players reset * muerte.slot
 scoreboard players reset * invisible
 scoreboard players reset * reclaim
+scoreboard players reset * endtp
 
 # Couleurs hex d'inscription (chemin {} = racine du storage)
 data modify storage muerte:hues {} set value {}

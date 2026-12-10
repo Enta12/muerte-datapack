@@ -17,6 +17,9 @@ execute at @s run particle minecraft:firework ~ ~1.2 ~ 0.8 0.8 0.8 0.05 50
 gamemode survival @a[tag=muerte.participant]
 tp @a[tag=muerte.participant] @s
 
+# Effet de résurrection pour ceux qui étaient morts (totem : particules + son)
+execute as @a[tag=muerte.dead] at @s run function muerte:end/resurrect
+
 # Pseudo du gagnant pour coins:winner + portraits des pièces
 function muerte:end/resolve_name
 execute unless data storage muerte:temp portrait run tellraw @a[tag=muerte.participant] {"text":"[Muerte] Impossible de lire le pseudo du gagnant — victoire coins non enregistree.","color":"red"}

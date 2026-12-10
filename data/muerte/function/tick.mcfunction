@@ -4,6 +4,10 @@ execute as @a unless score @s muerte.meta = $epoch muerte.meta run function muer
 # Réactiver les triggers pour les participants inscrits
 execute as @a[tag=muerte.participant] run scoreboard players enable @s invisible
 execute as @a[tag=muerte.participant] run scoreboard players enable @s reclaim
+execute as @a[tag=muerte.participant] run scoreboard players enable @s endtp
+
+# /trigger endtp : le dernier vivant se téléporte au point de fin
+execute as @a[tag=muerte.participant,scores={endtp=1..}] run function muerte:endpoint/from_trigger
 
 # /trigger invisible : bascule suivable / non suivable
 execute as @a[tag=muerte.participant,scores={invisible=1..}] run function muerte:invisible/toggle
