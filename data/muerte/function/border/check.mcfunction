@@ -15,6 +15,10 @@ scoreboard players operation #d muerte.fog = #dx muerte.fog
 scoreboard players operation #d muerte.fog > #dz muerte.fog
 scoreboard players operation #d muerte.fog -= $r muerte.fog
 
+# Hors de l'ile apres un retour du Colisee / d'un Esprit : exempte jusqu'a la premiere entree dans l'ile
+execute if entity @s[tag=muerte.hub] if score #d muerte.fog matches ..0 run tag @s remove muerte.hub
+execute if entity @s[tag=muerte.hub] run return 0
+
 # Horloge : 1 tick sur 20 pour les sons / messages
 execute store result score #t muerte.fog run time query gametime
 scoreboard players operation #t muerte.fog %= #20 muerte.fog

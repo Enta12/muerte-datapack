@@ -31,6 +31,7 @@ execute as @a[tag=muerte.participant] unless score @s muerte.id matches 1.. run 
 
 # Brume, Colisee, Pacte, Lieu de la Fin : remise a zero de la partie precedente
 tag @a remove muerte.armored
+tag @a remove muerte.hub
 tag @a remove muerte.spirit
 tag @a remove muerte.duelist
 tag @a remove muerte.pact

@@ -7,6 +7,7 @@ effect clear @s minecraft:blindness
 
 tag @s remove muerte.participant
 tag @s remove muerte.armored
+tag @s remove muerte.hub
 tag @s remove muerte.spirit
 tag @s remove muerte.duelist
 tag @s remove muerte.pact

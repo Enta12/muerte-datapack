@@ -136,7 +136,7 @@ Using the Pacte (match with 2+ players, you enrolled):
 
 1. A Pacte holder is one of the first two deaths with the Colisée on: they go to the arena, no Pacte offer is made and the item stays on the ground.
 2. A spirit walks outside the Brume square then kills their target outside it: back to normal player, the Brume applies from then (15 s).
-3. A duelist is killed by the Brume: not possible (exempt). A winner leaving the arena by the portal into the square is subject to the Brume as a normal alive player outside it? (The arena is outside the square: the winner has 15 s to enter the island, so keep the portal short.) ⚠ this is a design consequence worth validating on your layout.
+3. A Colisée winner (or a spirit who became normal) starts outside the square: they are exempt from the Brume until their first entry into the island, then subject to it like everyone. Verify they are not killed in the Hub and that leaving the island again afterwards does trigger it.
 4. Winning at the end place while a duel is running: both duelists get their 1 coin and the achievement payout also arrives.
 5. Two achievements in one match (e.g. Bienvenue + Survivant): coins are summed in a single `coins:give` call.
 6. `/reload` mid-match: nothing resets (scoreboards, cell states, config storages persist; markers stay).

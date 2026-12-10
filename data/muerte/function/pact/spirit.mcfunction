@@ -26,6 +26,7 @@ effect give @s minecraft:instant_health 1 10 true
 effect give @s minecraft:saturation 1 10 true
 execute if entity @s[tag=muerte.spirit] run gamemode adventure @s
 execute unless entity @s[tag=muerte.spirit] run gamemode survival @s
+execute unless entity @s[tag=muerte.spirit] run tag @s add muerte.hub
 execute if entity @s[tag=muerte.spirit] run item replace entity @s armor.head with minecraft:wither_skeleton_skull
 
 function muerte:cell/to_spawn with storage muerte:temp

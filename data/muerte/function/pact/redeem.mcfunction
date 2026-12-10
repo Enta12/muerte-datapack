@@ -1,5 +1,6 @@
 # @s = esprit qui vient de tuer sa cible : redevient joueur normal, tete retiree
 tag @s remove muerte.spirit
+tag @s add muerte.hub
 scoreboard players set @s muerte.target 0
 execute if items entity @s armor.head minecraft:wither_skeleton_skull run item replace entity @s armor.head with minecraft:air
 gamemode survival @s

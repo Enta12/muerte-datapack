@@ -3,6 +3,7 @@ scoreboard players set $phase muerte.coli 3
 tag @s remove muerte.duelist
 tag @s remove muerte.dead
 tag @s add muerte.alive
+tag @s add muerte.hub
 gamemode survival @s
 effect clear @s
 effect give @s minecraft:instant_health 1 10 true
