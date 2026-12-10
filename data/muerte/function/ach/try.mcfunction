@@ -1,5 +1,7 @@
 # @s = joueur — macro : id, name, coins. Une seule fois par joueur et par monde.
 # En partie : pieces mises en attente, versees apres la fin. Hors partie : versees tout de suite (tick).
+# Mode test : aucun Succes
+execute if score $dry muerte.state matches 1 run return fail
 $execute if score @s muerte.a_$(id) matches 1.. run return fail
 $scoreboard players set @s muerte.a_$(id) 1
 $scoreboard players add @s muerte.ach_coins $(coins)

@@ -145,3 +145,53 @@ Using the Pacte (match with 2+ players, you enrolled):
 ## 8. Cleanup
 
 1. `/function muerte:cleanup` during each of the scenarios above. Expected: no spirit stays in adventure, no skull on heads, no marker entities (`/execute if entity @e[type=marker,tag=muerte.endmark]` is empty), the boss bar is gone, `$phase muerte.coli` is 0. Configs remain: border (`$r muerte.fog`), end places, colisée points, cells, shop counters, achievements and pending coins.
+
+## 9. Commandes admin, aide bilingue et prime de série
+
+**Not run in a Minecraft server** (static lint only: every `function` resolves, objectives are declared, tellraw JSON parses). Sections marked ⚠ are the likeliest to need a tweak.
+
+Setup: 2 players (A, B) enrolled with `/function muerte:join/player {color:"FF8800"}`; A is op.
+
+### 9.1 Admin commands
+
+1. `/function muerte:admin/help`: French list (default). Click `[English]` → English list. Both mention start/test/pause/resume/reset/status/wins.
+2. `/function muerte:admin/status` before anything: "Partie : arretee".
+3. `/function muerte:admin/start`: same as `muerte:start` (countdown, bossbar). `admin/start` during a match is refused ("deja lancee").
+4. **Pause during the countdown**: `/function muerte:admin/pause` in the first 5 s. Expected: "Partie en pause", action bar PAUSE, countdown frozen. `admin/resume`: the countdown continues where it stopped.
+5. **Pause mid-match**: pause, check `/scoreboard players get $time muerte.time` twice 10 s apart: identical. Hit the other player: no damage (resistance + weakness), no kill counted. A second `admin/pause` is refused. `/function muerte:end` is refused while paused.
+6. ⚠ `admin/resume`: timer runs again, resistance/weakness removed, no phantom kill/death processed. Brume, Lieu de la Fin reveal and reclaim windows stay frozen while paused and continue after.
+7. `admin/status` while paused: "EN PAUSE".
+8. `admin/reset` (running, paused, and after a test): everything is back to idle, no leftover effects/action bar, bossbar gone. Config, Succès, pending coins and win streaks are kept.
+
+### 9.2 Test (dry-run) mode
+
+1. Give A a streak: `/function muerte:admin/wins_set {player:"<A>",value:2}`.
+2. `/function muerte:admin/test`. Expected: purple "[TEST]" bossbar title and a "Partie TEST" message; `admin/status` shows "Mode TEST".
+3. A kills B, then `execute as <A> run function muerte:end`. Expected: normal win flow (title, tp, recap) **but**: no coins in anyone's inventory, `/function coins:winners` has no new entry, no achievement message (e.g. "Survivant" / "Bienvenue"), `muerte.ach_coins` stays 0, Pact leases unchanged, streak of A still 2. `$dry muerte.state` is back to unset/0 afterwards.
+4. `admin/test` with nobody enrolled: refused, and `$dry` is not left on (`/scoreboard players get $dry muerte.state` → no score or 0).
+5. A real match afterwards pays normally.
+
+### 9.3 Bilingual help
+
+1. `/trigger help` as player: French help (no `/function` needed, works outside a match too). The streak at the bottom reads 0.
+2. Click `[English]` (= `/trigger help set 2`): English help. `/trigger help` again: still English (stored). Click `[Français]` (`set 3`): back to French.
+3. Another player keeps their own language. Reconnect / `/reload`: language kept. `admin/reset` / `cleanup` do not reset it.
+4. `/trigger help` can be used repeatedly (re-enabled every tick).
+
+### 9.4 Win-streak bounty
+
+Rule: after a win, the winner's streak is +1; every other participant of that match drops to 0; absentees keep theirs. Killing a player with streak `n` directly pays the killer `2^min(n,cap)` coins instead of 1 (1→2, 2→4, 3→8 … cap `#cap muerte.wins`, default 6 → 64), paid at the end with the usual kill coins.
+
+1. Match 1 (real, not test): A wins. Check `/scoreboard players get <A> muerte.wins` = 1, B = 0. A got the normal win coins.
+2. Match 2: at the start, chat announces "[Prime] A (serie : 1) vaut 2 pieces ! / is worth 2 coins!". B kills A: bounty message in both languages, killer title unchanged ("+1 kill"). End the match with B as winner: B receives 2 (bounty) netherite coins for that kill + the winner coins. Count them in the inventory (portrait = B's name). A = 0, B = 1.
+3. Streak 2 / 3: `admin/wins_set {player:"<A>",value:3}`, new match, B kills A: 8 coins for that kill. Value 10 with default cap: still 64.
+4. `admin/wins_cap {value:2}`: value 3 now pays 4 coins. Restore with `{value:6}`.
+5. Winner with streak ≥ 2 → chat "enchaine N victoires".
+6. Edge cases:
+   - Streaker dies of fall/lava/Brume and another player **reclaims** the point: **no bounty** (direct kills only; avoids farming via environment deaths).
+   - Streaker killed once, revived as Esprit and killed again in the same match: bounty paid once (`muerte.bountied`).
+   - Streaker does not take part in the next match: keeps the streak. Takes part and loses: 0 at the end of that match.
+   - Match cleaned with `admin/reset` mid-way: streaks unchanged (not awarded, not lost).
+   - Test match: streaks never change.
+   - Two kills on different streakers by the same player: both bonuses stack in the final payout.
+   - ⚠ The killer's total coins at the end = kills + bonus (`end/reward_one`); verify with 1 normal kill + 1 bounty kill = 1 + 2 = 3 coins.

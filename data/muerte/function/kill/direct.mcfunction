@@ -21,6 +21,14 @@ execute if entity @s[tag=muerte.spirit] if score @s muerte.target = @a[tag=muert
 # Succes « Alchimiste » (potion lancee dans les 10 s)
 execute if score @s muerte.potion_t matches 1.. run function muerte:ach/try {id:"potion",name:"Alchimiste",coins:2}
 
+# Prime : tuer un vainqueur en serie vaut 2^serie pieces (kills directs seulement)
+scoreboard players set #n muerte.wins 0
+execute as @a[tag=muerte._victim,limit=1] run scoreboard players operation #n muerte.wins = @s muerte.wins
+execute if score #n muerte.wins matches 1.. as @a[tag=muerte._victim,tag=!muerte.bountied,limit=1] run tag @s add muerte._bounty_ok
+execute if score #n muerte.wins matches 1.. if entity @a[tag=muerte._bounty_ok] run function muerte:bounty/award
+tag @a[tag=muerte._bounty_ok] add muerte.bountied
+tag @a[tag=muerte._bounty_ok] remove muerte._bounty_ok
+
 scoreboard players operation #msg muerte.kills = @s muerte.kills
 title @s times 10 60 20
 title @s title {"text":"+1","color":"green","bold":true}

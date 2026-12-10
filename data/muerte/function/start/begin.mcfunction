@@ -37,6 +37,9 @@ tag @a remove muerte.duelist
 tag @a remove muerte.pact
 tag @a remove muerte.pact_offer
 tag @a remove muerte.brume_death
+tag @a remove muerte.bountied
+scoreboard players set @a[tag=muerte.participant] muerte.bonus 0
+scoreboard players set $paused muerte.state 0
 scoreboard players set @a muerte.fog 0
 scoreboard players set @a muerte.killer 0
 scoreboard players set @a muerte.target 0

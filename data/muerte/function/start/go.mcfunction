@@ -10,6 +10,9 @@ function muerte:endplace/pick
 # Succes « Bienvenue sur l'ile »
 execute as @a[tag=muerte.participant] run function muerte:ach/try {id:"join",name:"Bienvenue sur l'île",coins:1}
 
+# Primes sur la tete des vainqueurs en serie
+function muerte:bounty/announce
+
 # Vivants au kick-off
 tag @a[tag=muerte.participant] add muerte.alive
 function muerte:death/count_alive

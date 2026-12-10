@@ -15,6 +15,13 @@ execute as @a[tag=muerte.participant,scores={invisible=1..}] run function muerte
 # /trigger reclaim : feedback meme hors partie
 execute as @a[tag=muerte.participant,scores={reclaim=1..}] run function muerte:reclaim/from_trigger
 
+# /trigger help : aide bilingue (disponible pour tout le monde, partie ou non)
+scoreboard players enable @a help
+execute as @a[scores={help=1..}] run function muerte:help/trigger
+
+# Pause admin : tout est gele (les autres blocs ne tournent que pour state 1 ou 2)
+execute if score $match muerte.state matches 3 run function muerte:admin/pause_tick
+
 # Décompte de start (coups pas encore comptés)
 execute if score $match muerte.state matches 1 if score $grace muerte.time matches 1.. run function muerte:start/grace_tick
 
@@ -78,7 +85,7 @@ execute as @a[scores={claim=1..}] run function muerte:ach/claim
 # Paiement des pieces (toutes les 5 s) : hors partie, ou pour les non-participants
 execute store result score #g muerte.coli run time query gametime
 scoreboard players operation #g muerte.coli %= #100 muerte.coli
-execute if score #g muerte.coli matches 0 as @a[scores={muerte.ach_coins=1..}] unless score $match muerte.state matches 1..2 run function muerte:ach/pay
+execute if score #g muerte.coli matches 0 as @a[scores={muerte.ach_coins=1..}] unless score $match muerte.state matches 1..3 run function muerte:ach/pay
 execute if score #g muerte.coli matches 0 as @a[tag=!muerte.participant,scores={muerte.ach_coins=1..}] run function muerte:ach/pay
 
 # ---------------- Pacte / Esprit / Boutique

@@ -1,6 +1,11 @@
 # Remet toute la partie à zéro (sans message)
 # Appelé par muerte:cleanup et muerte:end
 
+# Reset pendant une pause : retirer les effets de pause
+execute if score $match muerte.state matches 3 run effect clear @a[tag=muerte.participant] minecraft:resistance
+execute if score $match muerte.state matches 3 run effect clear @a[tag=muerte.participant] minecraft:weakness
+execute if score $match muerte.state matches 3 run title @a actionbar {"text":""}
+
 # Nouvelle génération : les joueurs déco gardent l'ancienne → purge à la reconnexion
 scoreboard players add $epoch muerte.meta 1
 
@@ -10,6 +15,7 @@ scoreboard players reset * muerte.participants
 scoreboard players reset * muerte.time
 scoreboard players reset * muerte.state
 scoreboard players reset * muerte.pk
+scoreboard players reset * muerte.bonus
 scoreboard players reset * muerte.deaths
 scoreboard players reset * muerte.id
 scoreboard players reset * muerte.follow
@@ -33,6 +39,7 @@ scoreboard players reset * muerte.lp
 scoreboard players reset * pact
 # Brume : jauge des joueurs connectes seulement (muerte.fog contient aussi la config)
 scoreboard players reset @a muerte.fog
+# Series de victoires (muerte.wins) et langue (muerte.lang) : jamais purgees
 # Succes : muerte.ach_coins et muerte.a_* ne sont jamais purges (pieces en attente, Succes a vie)
 
 # Couleurs hex d'inscription (chemin {} = racine du storage)
