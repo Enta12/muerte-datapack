@@ -26,6 +26,8 @@ scoreboard players set #n muerte.wins 0
 execute as @a[tag=muerte._victim,limit=1] run scoreboard players operation #n muerte.wins = @s muerte.wins
 execute if score #n muerte.wins matches 1.. as @a[tag=muerte._victim,tag=!muerte.bountied,limit=1] run tag @s add muerte._bounty_ok
 execute if score #n muerte.wins matches 1.. if entity @a[tag=muerte._bounty_ok] run function muerte:bounty/award
+# Prime encaissee : la serie de la victime est consommee tout de suite (plus de prime aux parties suivantes)
+execute if score #n muerte.wins matches 1.. run scoreboard players set @a[tag=muerte._bounty_ok] muerte.wins 0
 tag @a[tag=muerte._bounty_ok] add muerte.bountied
 tag @a[tag=muerte._bounty_ok] remove muerte._bounty_ok
 

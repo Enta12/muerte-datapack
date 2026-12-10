@@ -180,7 +180,7 @@ Setup: 2 players (A, B) enrolled with `/function muerte:join/player {color:"FF88
 
 ### 9.4 Win-streak bounty
 
-Rule: after a win, the winner's streak is +1; every other participant of that match drops to 0; absentees keep theirs. Killing a player with streak `n` directly pays the killer `2^min(n,cap)` coins instead of 1 (1→2, 2→4, 3→8 … cap `#cap muerte.wins`, default 6 → 64), paid at the end with the usual kill coins.
+Rule: after a win, the winner's streak is +1; every other participant of that match drops to 0; absentees keep theirs. Killing a player with streak `n` directly (which also resets their streak to 0 on the spot) pays the killer `2^min(n,cap)` coins instead of 1 (1→2, 2→4, 3→8 … cap `#cap muerte.wins`, default 6 → 64), paid at the end with the usual kill coins.
 
 1. Match 1 (real, not test): A wins. Check `/scoreboard players get <A> muerte.wins` = 1, B = 0. A got the normal win coins.
 2. Match 2: at the start, chat announces "[Prime] A (serie : 1) vaut 2 pieces ! / is worth 2 coins!". B kills A: bounty message in both languages, killer title unchanged ("+1 kill"). End the match with B as winner: B receives 2 (bounty) netherite coins for that kill + the winner coins. Count them in the inventory (portrait = B's name). A = 0, B = 1.
@@ -189,6 +189,7 @@ Rule: after a win, the winner's streak is +1; every other participant of that ma
 5. Winner with streak ≥ 2 → chat "enchaine N victoires".
 6. Edge cases:
    - Streaker dies of fall/lava/Brume and another player **reclaims** the point: **no bounty** (direct kills only; avoids farming via environment deaths).
+   - **Bounty is consumed:** after B kills A (streak 2), `/scoreboard players get <A> muerte.wins` is 0 immediately. In the next match, killing A pays a normal 1 coin and no "[Prime]" announcement is made for A at the start. A's streak starts again at 1 only if A wins a match.
    - Streaker killed once, revived as Esprit and killed again in the same match: bounty paid once (`muerte.bountied`).
    - Streaker does not take part in the next match: keeps the streak. Takes part and loses: 0 at the end of that match.
    - Match cleaned with `admin/reset` mid-way: streaks unchanged (not awarded, not lost).
