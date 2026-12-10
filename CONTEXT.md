@@ -44,7 +44,7 @@ Objet totem personnalisé lié à une Cellule. Actif uniquement en main (comme u
 _Avoid_: totem, spell
 
 **Cellule**:
-Pièce du Hub contenant l'équipement de farm d'un Esprit. Liée à un Pacte (bail de 4 parties) ou « à remplir ».
+Pièce du Hub contenant l'équipement de farm d'un Esprit. États : non définie, à remplir, prête (une tête de wither squelette de farm y est scellée), vendue (liée à un Pacte, bail de 4 parties).
 _Avoid_: cell (en jeu : « cellule »)
 
 **Bail**:
@@ -59,3 +59,7 @@ Succès réclamé par `/trigger claim` et validé par un op.
 
 **Mort réclamable**:
 Mort indirecte dont le point peut être pris par un participant (existant : `reclaim`).
+
+**Boutique**:
+Comptoir du Hub qui vend un Pacte par Cellule prête, contre des pièces netherite.
+_Avoid_: shop, vending machine

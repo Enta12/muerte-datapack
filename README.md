@@ -27,6 +27,20 @@ Le découpage du travail est dans le jalon [Partie](https://github.com/Enta12/mu
 7. Point de téléportation de fin : `/function muerte:endpoint/set` le définit à ta position (`/function muerte:endpoint/clear` le supprime). Quand il ne reste qu’un vivant, il reçoit un message cliquable pour s’y téléporter (particules et son d’enderman au départ et à l’arrivée).
 8. La commande de fin téléporte tout le monde sur le dernier vivant, le repasse en survie (effet de résurrection façon totem pour les ex-spectateurs), appelle `coins:winner` puis `coins:draw` (`count` = participants + kills du gagnant), affiche le récap, puis efface l’état de la partie. Les victoires déjà enregistrées dans `coin-datapack` restent.
 
+## Fonctions ajoutées (glossaire : [CONTEXT.md](CONTEXT.md), décisions : [docs/adr](docs/adr))
+
+Procédure de test complète : [docs/TESTING.md](docs/TESTING.md).
+
+| Fonction | Commandes admin | Joueur |
+|---|---|---|
+| **Brume** (bordure carrée lore) | `muerte:border/set {radius:N}` au centre de l'île, `border/clear` | 10 blocs d'avertissement, puis effets, mort réclamable après 15 s dehors |
+| **Lieu de la Fin** | `endplace/add`, `endplace/remove {index:N}`, `endplace/list`, `endplace/clear` | Tiré au sort au start, révélé à T-10 min, le premier vivant dedans à 0 gagne |
+| **Succès** | tag `muerte.admin` pour recevoir les demandes | Mort-née, Bienvenue sur l'île, Survivant, À poil, Piégeur, Alchimiste, Architecte (`/trigger claim`) |
+| **Colisée** | `coliseum/set_a`, `set_b`, `enable`, `disable` | Les 2 premiers morts (≥ 4 participants) s'affrontent, le gagnant revient |
+| **Pacte / Esprit** | `cell/set {id}`, `cell/seal {id}` (tête de wither squelette en main), `cell/list`, `cell/clear {id}`, `shop/create`, `shop/remove` | Acheter un Pacte (3 pièces netherite), le tenir en main, choisir Esprit à la mort |
+
+Configuration conservée entre les parties : Brume, Lieux de la Fin, points du Colisée, Cellules, comptoirs, Succès et pièces en attente. Modèle du Pacte : `/data modify storage muerte:config pact_model set value "muerte:pact"` quand le resource pack est prêt.
+
 ## Dépendance
 
 `coin-datapack` doit être chargé dans le même monde. Format de pack aligné sur celui des pièces : `min_format` 88, `max_format` 101.1.
