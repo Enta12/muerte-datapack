@@ -1,26 +1,62 @@
 name: Release
 
+# Every merge to main publishes a new patch release (v0.1.0, v0.1.1, ...).
+# Pushing a v* tag by hand still works and releases that exact tag.
+# Tags created by the release below are made with GITHUB_TOKEN, which does not
+# trigger new workflow runs, so there is no double release.
 on:
   push:
+    branches: [main]
     tags: ["v*"]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python3 scripts/validate.py
-      - name: Package datapack
-        run: python3 scripts/package.py --out "dist/muerte-datapack-${GITHUB_REF_NAME}.zip"
-      - name: Publish GitHub release
+      - name: Decide version
+        id: version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "dist/muerte-datapack-${GITHUB_REF_NAME}.zip" \
-            --title "$GITHUB_REF_NAME" --generate-notes
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            VERSION="$GITHUB_REF_NAME"
+          else
+            git fetch --tags --force
+            LATEST=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+            if [ -z "$LATEST" ]; then
+              VERSION="v0.1.0"
+            else
+              IFS=. read -r MAJOR MINOR PATCH <<< "${LATEST#v}"
+              VERSION="v${MAJOR}.${MINOR}.$((PATCH + 1))"
+            fi
+          fi
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists, skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Package datapack
+        if: steps.version.outputs.skip != 'true'
+        run: python3 scripts/package.py --out "dist/muerte-datapack-${{ steps.version.outputs.version }}.zip"
+      - name: Publish GitHub release
+        if: steps.version.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$VERSION" "dist/muerte-datapack-${VERSION}.zip" \
+            --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
