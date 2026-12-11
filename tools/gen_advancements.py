@@ -62,11 +62,76 @@ A = [
  ('odd_misc', 'Mort ridicule', 'Mourir foudroyé, dans le vide, étouffé ou de faim', 'minecraft:bone_meal', 2, True),
 ]
 
+# Lieux (détectés par muerte:place/tick, positions posées par commande)
+A += [
+ ('place_tower', 'Tout en haut', 'Atteindre la plus haute tour du château', 'minecraft:spyglass', 2, False),
+ ('place_temple', 'Temple de Dwayne', 'Trouver le Temple de Dwayne', 'minecraft:chiseled_sandstone', 2, True),
+ ('place_tomb', 'Tombeau de Baptiste', 'Trouver le Tombeau de Baptiste', 'minecraft:bone_block', 2, True),
+ ('place_catacomb', 'Sous le moulin', 'Trouver la catacombe du moulin', 'minecraft:deepslate_bricks', 3, True),
+]
+
+COLORS = [('white','blanche'),('orange','orange'),('magenta','magenta'),('light_blue','bleu clair'),('yellow','jaune'),('lime','vert clair'),
+          ('pink','rose'),('gray','grise'),('light_gray','gris clair'),('cyan','cyan'),('purple','violette'),('blue','bleue'),
+          ('brown','marron'),('green','verte'),('red','rouge'),('black','noire')]
+for c, fr in COLORS:
+    A.append(('place_station_' + c, 'Station ' + fr, 'Explorer la station de métro ' + fr, 'minecraft:%s_wool' % c, 1, False))
+
+A.append(('place_stations_all', 'Usager du métro', 'Explorer les 16 stations de métro', 'minecraft:rail', 3, False))
+
 DISCS = ['13','cat','blocks','chirp','far','mall','mellohi','stal','strad','ward','11','wait','otherside','5','pigstep','relic','creator','creator_music_box','precipice']
 for d in DISCS:
     A.append(('disc_' + d, 'Disque ' + d.replace('_', ' '), 'Jouer ce disque pendant une partie', 'minecraft:music_disc_' + d, 1, False))
 
+# Disques rares : cachés tant qu'ils ne sont pas joués
+RARE_DISCS = {'otherside', '5', 'pigstep', 'relic', 'creator', 'creator_music_box', 'precipice'}
+A = [(i, t, d, ic, tier, secret or i[5:] in RARE_DISCS if i.startswith('disc_') else secret)
+     for (i, t, d, ic, tier, secret) in A]
+
+# Catégories : noeuds sans pièces ni toast, accordés en silence par ach/gate/<enfant> au premier succès enfant.
+# (id, titre, description, icône, caché jusqu'au premier enfant)
+CATS = [
+ ('cat_weapons', 'Armurerie', 'Tuer avec toutes sortes d\'armes', 'minecraft:iron_sword', False),
+ ('cat_indirect', 'Morts indirectes', 'Profiter des morts indirectes', 'minecraft:tripwire_hook', False),
+ ('cat_music', 'Mélomane', 'Jouer des disques pendant une partie', 'minecraft:jukebox', False),
+ ('cat_places', 'Explorateur', 'Découvrir les lieux de l\'île', 'minecraft:compass', False),
+ ('cat_subway', 'Métro', 'Explorer les 16 stations de métro, une par couleur de laine', 'minecraft:minecart', False),
+ ('cat_odd', 'Morts ridicules', 'Mourir de façon pour le moins surprenante', 'minecraft:bone_meal', True),
+]
+
+# Arbre : parent de chaque succès (défaut : muerte:join). Un parent « catégorie » est accordé en silence ;
+# un parent « succès » (win, resurrect) doit déjà être obtenu, sinon ach/try refuse d'accorder l'enfant.
+ROOT_CHILDREN = {'join', 'house', 'guild', 'avatar'}
+PARENT = {}
+for (i, *_r) in A:
+    if i.startswith('w_') and i not in ('w_netherite', 'w_halfheart') or i == 'potion':
+        PARENT[i] = 'cat_weapons'
+    elif i in ('trap', 'w_tnt', 'w_wolf', 'publicenemy', 'own_trap'):
+        PARENT[i] = 'cat_indirect'
+    elif i.startswith('disc_'):
+        PARENT[i] = 'cat_music'
+    elif i.startswith('place_station'):
+        PARENT[i] = 'cat_subway'
+    elif i.startswith('place_'):
+        PARENT[i] = 'cat_places'
+    elif i.startswith('odd_'):
+        PARENT[i] = 'cat_odd'
+    elif i in ('naked', 'w_netherite', 'w_halfheart', 'speedrun', 'pacifist', 'exterminator'):
+        PARENT[i] = 'win'
+    elif i in ('vengeful', 'revenant'):
+        PARENT[i] = 'resurrect'
+    elif i in ROOT_CHILDREN:
+        PARENT[i] = 'root'
+    else:
+        PARENT[i] = 'join'
+# w_trap catégorie : trap passe sous cat_indirect ; w_wolf / w_tnt idem
+CAT_IDS = {c[0] for c in CATS}
+GATE = os.path.join(os.path.dirname(__file__), '..', 'data', 'muerte', 'function', 'ach', 'gate')
+
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(GATE, exist_ok=True)
+for f in os.listdir(GATE):
+    if f.endswith('.mcfunction'):
+        os.remove(os.path.join(GATE, f))
 for f in os.listdir(OUT):
     if f.endswith('.json'):
         os.remove(os.path.join(OUT, f))
@@ -83,9 +148,30 @@ root = {
 }
 json.dump(root, open(os.path.join(OUT, 'root.json'), 'w'), ensure_ascii=False, indent=2)
 
-for (i, title, desc, icon, tier, secret) in A:
+for (i, title, desc, icon, secret) in CATS:
     adv = {
         'parent': 'muerte:root',
+        'display': {
+            'icon': {'id': icon}, 'title': {'text': title}, 'description': {'text': desc},
+            'frame': 'task', 'show_toast': False, 'announce_to_chat': False, 'hidden': secret,
+        },
+        'criteria': {'done': {'trigger': 'minecraft:impossible'}},
+    }
+    json.dump(adv, open(os.path.join(OUT, i + '.json'), 'w'), ensure_ascii=False, indent=2)
+
+for (i, title, desc, icon, tier, secret) in A:
+    par = PARENT[i]
+    if par == 'root':
+        gate = '# Succes directement sous la racine : aucune condition\nreturn 1\n'
+    elif par in CAT_IDS:
+        gate = ('# @s = joueur — categorie %s accordee en silence au premier succes enfant\n'
+                'advancement grant @s only muerte:%s\nreturn 1\n' % (par, par))
+    else:
+        gate = ('# @s = joueur — exige le succes parent muerte:%s (sinon ach/try refuse)\n'
+                'execute unless entity @s[advancements={muerte:%s=true}] run return fail\nreturn 1\n' % (par, par))
+    open(os.path.join(GATE, i + '.mcfunction'), 'w', encoding='utf-8', newline='\n').write(gate)
+    adv = {
+        'parent': 'muerte:' + par,
         'display': {
             'icon': {'id': icon},
             'title': {'text': title},
@@ -99,4 +185,20 @@ for (i, title, desc, icon, tier, secret) in A:
         'rewards': {'function': 'muerte:ach/coins_%d' % tier},
     }
     json.dump(adv, open(os.path.join(OUT, i + '.json'), 'w'), ensure_ascii=False, indent=2)
-print(len(A), 'succès générés')
+PLACE = os.path.join(os.path.dirname(__file__), '..', 'data', 'muerte', 'function', 'place')
+os.makedirs(PLACE, exist_ok=True)
+for f in os.listdir(PLACE):
+    if f.startswith('at_'):
+        os.remove(os.path.join(PLACE, f))
+for (i, *_r) in A:
+    if i.startswith('place_') and i != 'place_stations_all':
+        pid = i[6:]
+        open(os.path.join(PLACE, 'at_%s.mcfunction' % pid), 'w', encoding='utf-8', newline='\n').write(
+            '# Enregistre ce lieu a ta position (et comme Lieu de la Fin) — @s = joueur, op\n'
+            'function muerte:place/set {id:"%s"}\n' % pid)
+cond = ','.join('muerte:place_station_%s=true' % c for c, _ in COLORS)
+open(os.path.join(PLACE, 'check_all.mcfunction'), 'w', encoding='utf-8', newline='\n').write(
+    '# Une fois par seconde (place/scan) : le joueur qui a les 16 succes de station gagne le succes final\n'
+    'execute as @a[tag=muerte.alive,tag=!muerte.spirit,advancements={%s}] run function muerte:ach/try {id:"place_stations_all"}\n'
+    % cond.replace('muerte:', 'muerte:'))
+print(len(A), 'succès +', len(CATS), 'catégories générés')

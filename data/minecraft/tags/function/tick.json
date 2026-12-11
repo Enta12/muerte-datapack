@@ -1,5 +1,6 @@
 {
   "values": [
-    "muerte:tick"
+    "muerte:tick",
+    "muerte:place/tick"
   ]
 }

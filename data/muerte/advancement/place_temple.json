@@ -1,0 +1,26 @@
+{
+  "parent": "muerte:cat_places",
+  "display": {
+    "icon": {
+      "id": "minecraft:chiseled_sandstone"
+    },
+    "title": {
+      "text": "Temple de Dwayne"
+    },
+    "description": {
+      "text": "Trouver le Temple de Dwayne"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "muerte:ach/coins_2"
+  }
+}

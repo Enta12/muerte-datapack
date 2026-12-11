@@ -34,8 +34,9 @@ Procédure de test complète : [docs/TESTING.md](docs/TESTING.md).
 | Fonction | Commandes admin | Joueur |
 |---|---|---|
 | **Brume** (bordure carrée lore) | `muerte:border/set {radius:N}` au centre de l'île, `border/clear` | 10 blocs d'avertissement, puis effets, mort réclamable après 15 s dehors |
+| **Lieux** (Temple de Dwayne, Tombeau de Baptiste, tour du château, catacombe du moulin, 16 stations de métro, + un succès final « toutes les stations ») | `place/at_temple`, `at_tomb`, `at_tower`, `at_catacomb`, `at_station_<couleur>` (à ta position), `place/remove {id}`, `place/list`, `place/clear` | Chaque lieu est aussi un Lieu de la Fin ; l'atteindre (8 blocs, en partie) donne son succès |
 | **Lieu de la Fin** | `endplace/add`, `endplace/remove {index:N}`, `endplace/list`, `endplace/clear` | Tiré au sort au start, révélé à T-10 min, le premier vivant dedans à 0 gagne |
-| **Succès** (62 advancements natifs, onglet « Île de la Muerte ») | tag `muerte.admin` pour recevoir les demandes ; `python3 tools/gen_advancements.py` régénère les fichiers | Armes, victoires, disques, morts ridicules, secrets ; Architecte / Avatar / Guilde à réclamer via `/trigger claim` |
+| **Succès** (83 advancements natifs en arbre : catégories et parents, onglet « Île de la Muerte ») | tag `muerte.admin` pour recevoir les demandes ; `python3 tools/gen_advancements.py` régénère les fichiers | Armes, victoires, disques, morts ridicules, secrets ; Architecte / Avatar / Guilde à réclamer via `/trigger claim` |
 | **Colisée** | `coliseum/set_a`, `set_b`, `enable`, `disable` | Les 2 premiers morts (≥ 4 participants) s'affrontent, le gagnant revient |
 | **Pacte / Esprit** | `cell/set {id}`, `cell/seal {id}` (tête de wither squelette en main), `cell/list`, `cell/clear {id}`, `shop/create`, `shop/remove` | Acheter un Pacte (3 pièces netherite), le tenir en main : à la mort il est détruit et le joueur revient en Esprit (mort directe, immédiat ; mort indirecte, dès qu'on réclame sa mort) |
 

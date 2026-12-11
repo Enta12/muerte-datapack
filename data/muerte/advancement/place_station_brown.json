@@ -1,0 +1,26 @@
+{
+  "parent": "muerte:cat_subway",
+  "display": {
+    "icon": {
+      "id": "minecraft:brown_wool"
+    },
+    "title": {
+      "text": "Station marron"
+    },
+    "description": {
+      "text": "Explorer la station de métro marron"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "muerte:ach/coins_1"
+  }
+}

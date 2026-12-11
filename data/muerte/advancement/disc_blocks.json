@@ -1,5 +1,5 @@
 {
-  "parent": "muerte:root",
+  "parent": "muerte:cat_music",
   "display": {
     "icon": {
       "id": "minecraft:music_disc_blocks"

@@ -1,5 +1,5 @@
 {
-  "parent": "muerte:root",
+  "parent": "muerte:resurrect",
   "display": {
     "icon": {
       "id": "minecraft:soul_lantern"

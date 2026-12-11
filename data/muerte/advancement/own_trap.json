@@ -1,5 +1,5 @@
 {
-  "parent": "muerte:root",
+  "parent": "muerte:cat_indirect",
   "display": {
     "icon": {
       "id": "minecraft:dispenser"
