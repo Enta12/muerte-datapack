@@ -87,6 +87,10 @@ RARE_DISCS = {'otherside', '5', 'pigstep', 'relic', 'creator', 'creator_music_bo
 A = [(i, t, d, ic, tier, secret or i[5:] in RARE_DISCS if i.startswith('disc_') else secret)
      for (i, t, d, ic, tier, secret) in A]
 
+# Visibilité : presque tout est secret (caché jusqu'à l'obtention). Seul le minimum reste visible.
+VISIBLE = {'join', 'win', 'cat_weapons', 'cat_music', 'cat_places', 'cat_subway'}
+A = [(i, t, d, ic, tier, i not in VISIBLE) for (i, t, d, ic, tier, secret) in A]
+
 # Catégories : noeuds sans pièces ni toast, accordés en silence par ach/gate/<enfant> au premier succès enfant.
 # (id, titre, description, icône, caché jusqu'au premier enfant)
 CATS = [
@@ -153,7 +157,7 @@ for (i, title, desc, icon, secret) in CATS:
         'parent': 'muerte:root',
         'display': {
             'icon': {'id': icon}, 'title': {'text': title}, 'description': {'text': desc},
-            'frame': 'task', 'show_toast': False, 'announce_to_chat': False, 'hidden': secret,
+            'frame': 'task', 'show_toast': False, 'announce_to_chat': False, 'hidden': i not in VISIBLE,
         },
         'criteria': {'done': {'trigger': 'minecraft:impossible'}},
     }

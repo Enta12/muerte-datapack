@@ -61,7 +61,7 @@ The achievements are real advancements in the tab **Île de la Muerte** (`L` key
 
 Rules: once per player per world (advancements are permanent); coins are netherite coins with the player's own portrait, put on hold during a match and paid right after it, or within 5 s outside a match. In test mode (`muerte:admin/test`, section 9.2) no Succès is granted at all (`ach/try` returns early). To retry a test: `/advancement revoke <you> only muerte:<id>`; to see them all: `/advancement grant <you> everything` is **not** recommended (it pays everything).
 
-⚠ First check at `/reload`: the log must contain no error about `data/muerte/advancement/*.json`. Likeliest issues: the icon item ids (e.g. `minecraft:iron_spear`, `minecraft:music_disc_creator_music_box`, `music_disc_precipice`) if your version doesn't have them; only that advancement fails to load, the rest still works. Open the advancement screen and check there is a tab with a root and ~62 children, secret ones missing until unlocked.
+⚠ First check at `/reload`: the log must contain no error about `data/muerte/advancement/*.json`. Likeliest issues: the icon item ids (e.g. `minecraft:iron_spear`, `minecraft:music_disc_creator_music_box`, `music_disc_precipice`) if your version doesn't have them; only that advancement fails to load, the rest still works. Open the advancement screen and check there is a tab with the root and only 6 visible nodes (Bienvenue, Survivant, Armurerie, Mélomane, Explorateur, Métro); every other Succès is secret (`hidden`) and appears only once earned.
 
 For every test check: toast, chat announcement, `+N piece(s) netherite` line, and the coins in your inventory afterwards.
 
