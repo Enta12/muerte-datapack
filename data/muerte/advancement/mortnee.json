@@ -1,0 +1,26 @@
+{
+  "parent": "muerte:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "text": "Mort-née"
+    },
+    "description": {
+      "text": "Mourir dans les 3 premières minutes"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "muerte:ach/coins_1"
+  }
+}

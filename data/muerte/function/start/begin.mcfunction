@@ -29,6 +29,31 @@ effect clear @a[tag=muerte.participant] minecraft:blindness
 kill @e[type=marker,tag=muerte.lock]
 execute as @a[tag=muerte.participant] unless score @s muerte.id matches 1.. run function muerte:death/assign_id
 
+# Brume, Colisee, Pacte, Lieu de la Fin : remise a zero de la partie precedente
+tag @a remove muerte.armored
+tag @a remove muerte.revenant
+scoreboard players set @a muerte.claims 0
+scoreboard players set @a muerte.fw_t 0
+scoreboard players set @a muerte.tnt_t 0
+tag @a remove muerte.hub
+tag @a remove muerte.spirit
+tag @a remove muerte.duelist
+tag @a remove muerte.pact
+tag @a remove muerte.pact_wait
+tag @a remove muerte.brume_death
+tag @a remove muerte.bountied
+scoreboard players set @a[tag=muerte.participant] muerte.bonus 0
+scoreboard players set $paused muerte.state 0
+scoreboard players set @a muerte.fog 0
+scoreboard players set @a muerte.killer 0
+scoreboard players set @a muerte.target 0
+scoreboard players set @a muerte.potion_t 0
+scoreboard players set $phase muerte.coli 0
+scoreboard players set $n muerte.coli 0
+scoreboard players reset $revealed muerte.state
+scoreboard players reset $endopen muerte.state
+kill @e[type=minecraft:marker,tag=muerte.endmark]
+
 # Nombre de participants enregistré (recompte des inscrits connectés)
 scoreboard players set $count muerte.participants 0
 execute as @a[tag=muerte.participant] run scoreboard players add $count muerte.participants 1

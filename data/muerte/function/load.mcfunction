@@ -45,3 +45,47 @@ execute unless score $next muerte.slot matches 0.. run scoreboard players set $n
 # Epoch de cleanup : synchroniser les joueurs déjà connectés (évite une purge au /reload)
 execute unless score $epoch muerte.meta matches 1.. run scoreboard players set $epoch muerte.meta 1
 execute as @a unless score @s muerte.meta = $epoch muerte.meta run scoreboard players operation @s muerte.meta = $epoch muerte.meta
+
+# ---- Brume (bordure lore), Lieu de la Fin, Colisee, Succes, Pacte / Cellules / Boutique
+scoreboard objectives add muerte.fog dummy
+scoreboard objectives add muerte.coli dummy
+scoreboard objectives add muerte.cell dummy
+scoreboard objectives add muerte.lease dummy
+scoreboard objectives add muerte.gen dummy
+scoreboard objectives add muerte.killer dummy
+scoreboard objectives add muerte.target dummy
+scoreboard objectives add muerte.pact_cell dummy
+scoreboard objectives add muerte.potion_t dummy
+scoreboard objectives add muerte.sp minecraft.used:minecraft.splash_potion
+scoreboard objectives add muerte.lp minecraft.used:minecraft.lingering_potion
+scoreboard objectives add muerte.ach_coins dummy
+scoreboard objectives add claim trigger
+
+# ---- Aide, langue, series de victoires (prime), mode test
+scoreboard objectives add help trigger
+scoreboard objectives add muerte.lang dummy
+scoreboard objectives add muerte.wins dummy
+scoreboard objectives add muerte.bonus dummy
+# Plafond de l'exposant de la prime : 2^6 = 64 pieces max (modifiable, ne pas ecraser)
+execute unless score #cap muerte.wins matches 1.. run scoreboard players set #cap muerte.wins 6
+
+# Constantes
+scoreboard players set #m1 muerte.fog -1
+scoreboard players set #20 muerte.fog 20
+scoreboard players set #20 muerte.coli 20
+scoreboard players set #40 muerte.coli 40
+scoreboard players set #100 muerte.coli 100
+
+# Etat du Colisee (ne pas ecraser mid-partie) ; prix du Pacte ; modele du Pacte
+execute unless score $phase muerte.coli matches 0.. run scoreboard players set $phase muerte.coli 0
+execute unless score $n muerte.coli matches 0.. run scoreboard players set $n muerte.coli 0
+execute unless score #price muerte.cell matches 1.. run scoreboard players set #price muerte.cell 3
+execute unless data storage muerte:config pact_model run data modify storage muerte:config pact_model set value "minecraft:totem_of_undying"
+
+# Succes natifs (advancements muerte:*) : compteurs et detections
+scoreboard objectives add muerte.claims dummy
+scoreboard objectives add muerte.wolf dummy
+scoreboard objectives add muerte.tnt_t dummy
+scoreboard objectives add muerte.odd dummy
+scoreboard objectives add muerte.fw_t dummy
+scoreboard objectives add muerte.rec minecraft.custom:minecraft.play_record

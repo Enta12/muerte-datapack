@@ -1,0 +1,11 @@
+tellraw @s {"text":"════ Ile de la Muerte — Aide ════","color":"gold","bold":true}
+tellraw @s {"text":"Hunger games sur une ile : elimine les autres, sois le dernier vivant (ou le premier au Lieu de la Fin quand le chrono tombe a zero).","color":"gray"}
+tellraw @s [{"text":" • ","color":"gray"},{"text":"/trigger invisible","color":"white","click_event":{"action":"suggest_command","command":"/trigger invisible"}},{"text":" : te rendre (non) suivable par les spectateurs.","color":"gray"}]
+tellraw @s [{"text":" • ","color":"gray"},{"text":"/trigger reclaim","color":"white","click_event":{"action":"suggest_command","command":"/trigger reclaim"}},{"text":" : reclamer le point d'une mort accidentelle (chute, lave, feu, brume...). Le premier arrive l'a, 5 min max.","color":"gray"}]
+tellraw @s [{"text":" • ","color":"gray"},{"text":"/trigger endtp","color":"white","click_event":{"action":"suggest_command","command":"/trigger endtp"}},{"text":" : dernier vivant, se teleporter au point final.","color":"gray"}]
+tellraw @s [{"text":" • ","color":"gray"},{"text":"/trigger pact","color":"white"},{"text":" : choisir Esprit a ta mort si tu tiens un Pacte (boutique du Hub, pieces netherite).","color":"gray"}]
+tellraw @s [{"text":" • ","color":"gray"},{"text":"/trigger claim","color":"white","click_event":{"action":"suggest_command","command":"/trigger claim"}},{"text":" : reclamer le Succes « Architecte » (valide par un admin).","color":"gray"}]
+tellraw @s {"text":"Brume : reste dans l'ile. Passe la bordure et tu meurs en 15 s.","color":"gray"}
+tellraw @s {"text":"Pieces : 1 piece netherite par kill, versee en fin de partie. Le gagnant en gagne une par participant.","color":"gray"}
+tellraw @s [{"text":"Prime : tuer le vainqueur de la partie precedente rapporte 2^victoires pieces (1 -> 2, 2 -> 4, 3 -> 8...). Une victoire consecutive de plus a chaque partie gagnee ; la serie tombe a 0 si tu joues sans gagner. Ta serie : ","color":"gold"},{"score":{"name":"@s","objective":"muerte.wins"},"color":"white","bold":true}]
+tellraw @s [{"text":"Language: ","color":"gray"},{"text":"[English]","color":"aqua","bold":true,"click_event":{"action":"run_command","command":"/trigger help set 2"}}]
