@@ -27,6 +27,9 @@ tag @s remove muerte.reclaimable
 tag @s remove muerte.force_indirect
 tag @s remove muerte.invisible
 tag @s remove muerte.winner
+tag @s remove muerte.bountied
+tag @s remove muerte._bounty_ok
+tag @s remove muerte._bountier
 tag @s remove muerte._victim
 tag @s remove muerte._killer
 tag @s remove muerte._claimer
