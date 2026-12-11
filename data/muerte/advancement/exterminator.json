@@ -1,0 +1,26 @@
+{
+  "parent": "muerte:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "text": "Exterminateur"
+    },
+    "description": {
+      "text": "Gagner en ayant tué tous les autres participants"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "muerte:ach/coins_4"
+  }
+}

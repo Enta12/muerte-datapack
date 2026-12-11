@@ -15,6 +15,13 @@ execute as @a[tag=muerte.participant,scores={invisible=1..}] run function muerte
 # /trigger reclaim : feedback meme hors partie
 execute as @a[tag=muerte.participant,scores={reclaim=1..}] run function muerte:reclaim/from_trigger
 
+# /trigger help : aide bilingue (disponible pour tout le monde, partie ou non)
+scoreboard players enable @a help
+execute as @a[scores={help=1..}] run function muerte:help/trigger
+
+# Pause admin : tout est gele (les autres blocs ne tournent que pour state 1 ou 2)
+execute if score $match muerte.state matches 3 run function muerte:admin/pause_tick
+
 # Décompte de start (coups pas encore comptés)
 execute if score $match muerte.state matches 1 if score $grace muerte.time matches 1.. run function muerte:start/grace_tick
 
@@ -30,17 +37,17 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run fu
 
 # Kills directs d'abord : si Minecraft crédite un tueur (pk), c'est un kill
 # (arme flamme / Fire Aspect inclus — pas de reclaim)
-execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.pk=1..}] run function muerte:kill/direct
+execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,tag=!muerte.duelist,scores={muerte.pk=1..}] run function muerte:kill/direct
 
 # Sans tueur crédité : mort environnementale → reclaim (cause 1–3, 5)
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now,tag=!muerte.kill_taken] if score @s muerte.cause matches 1..3 run tag @s add muerte.force_indirect
-execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now,tag=!muerte.kill_taken] if score @s muerte.cause matches 5 run tag @s add muerte.force_indirect
+execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now,tag=!muerte.kill_taken] if score @s muerte.cause matches 5..7 run tag @s add muerte.force_indirect
 
 # Mort : son + passage spectateur (directe ou indirecte)
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run function muerte:death/handle
 
 # Spectateurs verrouillés sur un vivant
-execute if score $match muerte.state matches 2 as @a[tag=muerte.dead] run function muerte:death/spectator_tick
+execute if score $match muerte.state matches 2 as @a[tag=muerte.dead,tag=!muerte.duelist] run function muerte:death/spectator_tick
 
 # Fenêtres de reclaim : 5 min puis point perdu
 execute if score $match muerte.state matches 2 as @a[tag=muerte.reclaimable] run function muerte:reclaim/tick_one
@@ -51,3 +58,45 @@ execute if score $match muerte.state matches 2 if score $time muerte.time matche
 # Barre de boss synchronisée pendant toute la partie
 execute if score $match muerte.state matches 1.. store result bossbar muerte:timer value run scoreboard players get $time muerte.time
 execute if score $match muerte.state matches 1.. run bossbar set muerte:timer players @a[tag=muerte.participant]
+
+# ---------------- Brume : participants vivants hors Colisee / esprits
+execute if score $match muerte.state matches 2 if score $r muerte.fog matches 1.. as @a[tag=muerte.alive,tag=!muerte.spirit] at @s run function muerte:border/check
+
+# ---------------- Lieu de la Fin : revele a T-10 min, ouvert a 0, premier arrive gagne
+execute if score $match muerte.state matches 2 if score $time muerte.time matches ..12000 unless score $revealed muerte.state matches 1 run function muerte:endplace/reveal
+execute if score $match muerte.state matches 2 if score $time muerte.time matches 0 unless score $endopen muerte.state matches 1 run function muerte:endplace/open
+execute if score $revealed muerte.state matches 1 as @e[type=minecraft:marker,tag=muerte.endmark] at @s run function muerte:endplace/fx
+execute if score $match muerte.state matches 2 if score $endopen muerte.state matches 1 as @e[type=minecraft:marker,tag=muerte.endmark,limit=1] at @s as @a[tag=muerte.alive,tag=!muerte.spirit,distance=..4,limit=1,sort=nearest] run function muerte:endplace/win
+
+# ---------------- Colisee
+execute if score $match muerte.state matches 2 if score $phase muerte.coli matches 1.. run function muerte:coliseum/tick
+execute if score $phase muerte.coli matches 3.. as @a[tag=muerte.duelist] run function muerte:coliseum/release
+
+# ---------------- Succes
+# Armure portee pendant la partie (Succes « A poil »)
+execute if score $match muerte.state matches 1..2 as @a[tag=muerte.participant,tag=!muerte.armored] if items entity @s armor.* * run tag @s add muerte.armored
+# Potions lancees (Succes « Alchimiste », heuristique : kill dans les 10 s)
+execute as @a[tag=muerte.participant,scores={muerte.sp=1..}] run function muerte:ach/potion_thrown
+execute as @a[tag=muerte.participant,scores={muerte.lp=1..}] run function muerte:ach/potion_thrown
+execute as @a[scores={muerte.potion_t=1..}] run scoreboard players remove @s muerte.potion_t 1
+# /trigger claim : Succes manuel
+scoreboard players enable @a claim
+execute as @a[scores={claim=1..}] run function muerte:ach/claim
+# Paiement des pieces (toutes les 5 s) : hors partie, ou pour les non-participants
+execute store result score #g muerte.coli run time query gametime
+scoreboard players operation #g muerte.coli %= #100 muerte.coli
+execute if score #g muerte.coli matches 0 as @a[scores={muerte.ach_coins=1..}] unless score $match muerte.state matches 1..3 run function muerte:ach/pay
+execute if score #g muerte.coli matches 0 as @a[tag=!muerte.participant,scores={muerte.ach_coins=1..}] run function muerte:ach/pay
+
+# ---------------- Pacte / Esprit / Boutique
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,tag=!muerte.spirit] run function muerte:pact/scan
+execute as @e[type=minecraft:interaction,tag=muerte.shop] at @s if data entity @s interaction run function muerte:shop/click
+
+# ---------------- Succes natifs : suivis par tick
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] run function muerte:ach/fw_scan
+execute as @a[scores={muerte.fw_t=1..}] run scoreboard players remove @s muerte.fw_t 1
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] at @s if entity @e[type=minecraft:tnt,distance=..10] run scoreboard players set @s muerte.tnt_t 4
+execute as @a[scores={muerte.tnt_t=1..}] run scoreboard players remove @s muerte.tnt_t 1
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] if items entity @s weapon.mainhand #minecraft:music_discs run function muerte:ach/disc_hold
+execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.rec=1..}] run function muerte:ach/disc_play
+execute unless score $match muerte.state matches 2 as @a[scores={muerte.rec=1..}] run scoreboard players set @s muerte.rec 0

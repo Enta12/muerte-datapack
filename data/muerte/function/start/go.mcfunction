@@ -4,6 +4,15 @@ title @a[tag=muerte.participant] title {"text":"C'est parti !","color":"gold","b
 title @a[tag=muerte.participant] subtitle {"text":""}
 execute as @a[tag=muerte.participant] at @s run playsound minecraft:entity.ender_dragon.growl master @s ~ ~ ~ 0.5 1
 
+# Lieu de la Fin tire au sort (secret jusqu'a T-10 min)
+function muerte:endplace/pick
+
+# Succes « Bienvenue sur l'ile »
+execute as @a[tag=muerte.participant] run function muerte:ach/try {id:"join"}
+
+# Primes sur la tete des vainqueurs en serie
+function muerte:bounty/announce
+
 # Vivants au kick-off
 tag @a[tag=muerte.participant] add muerte.alive
 function muerte:death/count_alive
