@@ -76,6 +76,8 @@ COLORS = [('white','blanche'),('orange','orange'),('magenta','magenta'),('light_
 for c, fr in COLORS:
     A.append(('place_station_' + c, 'Station ' + fr, 'Explorer la station de métro ' + fr, 'minecraft:%s_wool' % c, 1, False))
 
+A.append(('place_stations_all', 'Usager du métro', 'Explorer les 16 stations de métro', 'minecraft:rail', 3, False))
+
 DISCS = ['13','cat','blocks','chirp','far','mall','mellohi','stal','strad','ward','11','wait','otherside','5','pigstep','relic','creator','creator_music_box','precipice']
 for d in DISCS:
     A.append(('disc_' + d, 'Disque ' + d.replace('_', ' '), 'Jouer ce disque pendant une partie', 'minecraft:music_disc_' + d, 1, False))
@@ -107,7 +109,7 @@ for (i, *_r) in A:
         PARENT[i] = 'cat_indirect'
     elif i.startswith('disc_'):
         PARENT[i] = 'cat_music'
-    elif i.startswith('place_station_'):
+    elif i.startswith('place_station'):
         PARENT[i] = 'cat_subway'
     elif i.startswith('place_'):
         PARENT[i] = 'cat_places'
@@ -189,9 +191,14 @@ for f in os.listdir(PLACE):
     if f.startswith('at_'):
         os.remove(os.path.join(PLACE, f))
 for (i, *_r) in A:
-    if i.startswith('place_'):
+    if i.startswith('place_') and i != 'place_stations_all':
         pid = i[6:]
         open(os.path.join(PLACE, 'at_%s.mcfunction' % pid), 'w', encoding='utf-8', newline='\n').write(
             '# Enregistre ce lieu a ta position (et comme Lieu de la Fin) — @s = joueur, op\n'
             'function muerte:place/set {id:"%s"}\n' % pid)
+cond = ','.join('muerte:place_station_%s=true' % c for c, _ in COLORS)
+open(os.path.join(PLACE, 'check_all.mcfunction'), 'w', encoding='utf-8', newline='\n').write(
+    '# Une fois par seconde (place/scan) : le joueur qui a les 16 succes de station gagne le succes final\n'
+    'execute as @a[tag=muerte.alive,tag=!muerte.spirit,advancements={%s}] run function muerte:ach/try {id:"place_stations_all"}\n'
+    % cond.replace('muerte:', 'muerte:'))
 print(len(A), 'succès +', len(CATS), 'catégories générés')

@@ -1,0 +1,26 @@
+{
+  "parent": "muerte:cat_subway",
+  "display": {
+    "icon": {
+      "id": "minecraft:rail"
+    },
+    "title": {
+      "text": "Usager du métro"
+    },
+    "description": {
+      "text": "Explorer les 16 stations de métro"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "muerte:ach/coins_3"
+  }
+}
