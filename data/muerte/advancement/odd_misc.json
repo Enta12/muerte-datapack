@@ -1,5 +1,5 @@
 {
-  "parent": "muerte:root",
+  "parent": "muerte:cat_odd",
   "display": {
     "icon": {
       "id": "minecraft:bone_meal"

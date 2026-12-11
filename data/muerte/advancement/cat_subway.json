@@ -1,0 +1,23 @@
+{
+  "parent": "muerte:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:minecart"
+    },
+    "title": {
+      "text": "Métro"
+    },
+    "description": {
+      "text": "Explorer les 16 stations de métro, une par couleur de laine"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

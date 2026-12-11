@@ -1,0 +1,26 @@
+{
+  "parent": "muerte:cat_places",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone_block"
+    },
+    "title": {
+      "text": "Tombeau de Baptiste"
+    },
+    "description": {
+      "text": "Trouver le Tombeau de Baptiste"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "muerte:ach/coins_2"
+  }
+}

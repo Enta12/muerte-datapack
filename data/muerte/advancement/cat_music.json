@@ -1,0 +1,23 @@
+{
+  "parent": "muerte:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:jukebox"
+    },
+    "title": {
+      "text": "Mélomane"
+    },
+    "description": {
+      "text": "Jouer des disques pendant une partie"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

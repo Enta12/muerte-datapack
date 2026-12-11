@@ -1,5 +1,5 @@
 {
-  "parent": "muerte:root",
+  "parent": "muerte:win",
   "display": {
     "icon": {
       "id": "minecraft:leather_chestplate"

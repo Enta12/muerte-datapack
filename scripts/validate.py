@@ -65,7 +65,7 @@ for p in sorted((ROOT / "data").rglob("*.mcfunction")):
             ref = m.group(1)
             ns = ref.split(":")[0]
             # Only verify namespaces this pack owns; others (e.g. coins) are external dependencies.
-            if ns in namespaces and ref not in functions and "$(" not in ref:
+            if ns in namespaces and ref not in functions and "$(" not in ref and not line[m.end(1):].startswith("$("):
                 err(p, f"calls missing function {ref}", n)
 
 # --- function tags ---

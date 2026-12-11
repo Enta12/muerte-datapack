@@ -1,5 +1,5 @@
 {
-  "parent": "muerte:root",
+  "parent": "muerte:join",
   "display": {
     "icon": {
       "id": "minecraft:ender_eye"
