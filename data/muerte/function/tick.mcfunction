@@ -100,3 +100,7 @@ execute as @a[scores={muerte.tnt_t=1..}] run scoreboard players remove @s muerte
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] if items entity @s weapon.mainhand #muerte:music_discs run function muerte:ach/disc_hold
 execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.rec=1..}] run function muerte:ach/disc_play
 execute unless score $match muerte.state matches 2 as @a[scores={muerte.rec=1..}] run scoreboard players set @s muerte.rec 0
+
+# ---------------- Lieu de la Fin : /trigger where (distance + direction)
+execute if score $revealed muerte.state matches 1 run scoreboard players enable @a[tag=muerte.participant] where
+execute as @a[tag=muerte.participant,scores={where=1..}] run function muerte:endplace/where

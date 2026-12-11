@@ -55,6 +55,15 @@ Setup: stand at two different spots and run `/function muerte:endplace/add` at e
    - Match cleaned mid-way (`/function muerte:cleanup`): the marker and particles disappear and the next match starts fresh.
    - ⚠ The marker lives in a chunk; if no player is within render distance of it, nothing ticks. Confirm the win triggers when you arrive after a long walk.
 
+### 3.1 Place names, "Où est-ce ?" hint and waypoint
+Setup: register places with `/function muerte:place/at_temple` etc. (names are set automatically: Le Temple / The Temple, Station rouge / Red Station…), or `/function muerte:endplace/add_named {name_fr:"Ruines du nord",name_en:"Northern ruins"}`. A plain `endplace/add` is named "Lieu mysterieux / Mystery place". `/function muerte:endplace/list` shows the French names then the raw data.
+1. At T-10 min (`/scoreboard players set $time muerte.time 12001`): the **title** shows "Lieu de la Fin : <nom FR>" with the English name and "10 min restantes / 10 min left" below. The **chat** shows both names, the coordinates, the dimension, and a clickable **[Où est-ce ? / Where?]**.
+2. Click it (or `/trigger where`). Expected: "environ N blocs / blocks, direction" with the compass point in French and English (N, NE, E, SE, S, SO/SW, O/W, NO/NW), and a chime. Test from several positions around the place, including exactly diagonal and a position within 6 blocks ("Tu es juste là !"). Check the direction is right on the map: +X is east, +Z is south.
+3. From the Nether or another dimension: the message says the place is in another dimension, no distance.
+4. Before the reveal, `/trigger where` is not available; after the match it's reset.
+5. ⚠ **Waypoint (locator bar):** at the reveal a **purple dot** (`C77DFF`) should appear on every participant's locator bar toward the place, from anywhere on the map. This relies on an invisible armor stand with the `waypoint_transmit_range` attribute, which I could not test. If nothing appears, tell me: the fallback is a different carrier entity. The armor stand and the chunk are removed at cleanup (`/forceload query` should not list the place afterwards).
+6. ⚠ The chunk of the place is force-loaded from the reveal on so the waypoint, particles and win detection work even if nobody is near. Check `/forceload query` during the match and that it's released at cleanup, and that other force-loaded chunks of the server are untouched.
+
 ## 4. Succès (native advancements)
 
 The achievements are real advancements in the tab **Île de la Muerte** (`L` key): toast, chat announcement, secret ones hidden until unlocked. They are regenerated from `tools/gen_advancements.py` (`python3 tools/gen_advancements.py`).

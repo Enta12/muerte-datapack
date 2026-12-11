@@ -52,7 +52,8 @@ scoreboard players set $phase muerte.coli 0
 scoreboard players set $n muerte.coli 0
 scoreboard players reset $revealed muerte.state
 scoreboard players reset $endopen muerte.state
-kill @e[type=minecraft:marker,tag=muerte.endmark]
+execute if data storage muerte:match endplace.dim run function muerte:endplace/unforce with storage muerte:match endplace
+kill @e[tag=muerte.endmark]
 
 # Nombre de participants enregistré (recompte des inscrits connectés)
 scoreboard players set $count muerte.participants 0

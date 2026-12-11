@@ -15,6 +15,7 @@ data modify storage muerte:temp pl.dim set from entity @s Dimension
 data modify storage muerte:temp pl.x set from entity @s Pos[0]
 data modify storage muerte:temp pl.y set from entity @s Pos[1]
 data modify storage muerte:temp pl.z set from entity @s Pos[2]
+function muerte:place/name
 data modify storage muerte:places list append from storage muerte:temp pl
 data modify storage muerte:endplaces list append from storage muerte:temp pl
 $tellraw @s [{"text":"[Muerte] Lieu enregistre : ","color":"green"},{"text":"$(id)","color":"white"},{"text":" (aussi Lieu de la Fin).","color":"green"}]
