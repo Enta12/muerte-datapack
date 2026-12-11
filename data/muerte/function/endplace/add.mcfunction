@@ -11,6 +11,8 @@ data modify storage muerte:temp ep.dim set from entity @s Dimension
 data modify storage muerte:temp ep.x set from entity @s Pos[0]
 data modify storage muerte:temp ep.y set from entity @s Pos[1]
 data modify storage muerte:temp ep.z set from entity @s Pos[2]
+data modify storage muerte:temp ep.name_fr set value "Lieu mysterieux"
+data modify storage muerte:temp ep.name_en set value "Mystery place"
 data modify storage muerte:endplaces list append from storage muerte:temp ep
 execute store result score #n muerte.time run data get storage muerte:endplaces list
 tellraw @s [{"text":"[Muerte] Lieu de la Fin ajoute (","color":"green"},{"score":{"name":"#n","objective":"muerte.time"},"color":"white"},{"text":" enregistre(s)).","color":"green"}]
