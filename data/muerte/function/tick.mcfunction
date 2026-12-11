@@ -97,6 +97,6 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] run funct
 execute as @a[scores={muerte.fw_t=1..}] run scoreboard players remove @s muerte.fw_t 1
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] at @s if entity @e[type=minecraft:tnt,distance=..10] run scoreboard players set @s muerte.tnt_t 4
 execute as @a[scores={muerte.tnt_t=1..}] run scoreboard players remove @s muerte.tnt_t 1
-execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] if items entity @s weapon.mainhand #minecraft:music_discs run function muerte:ach/disc_hold
+execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] if items entity @s weapon.mainhand #muerte:music_discs run function muerte:ach/disc_hold
 execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.rec=1..}] run function muerte:ach/disc_play
 execute unless score $match muerte.state matches 2 as @a[scores={muerte.rec=1..}] run scoreboard players set @s muerte.rec 0

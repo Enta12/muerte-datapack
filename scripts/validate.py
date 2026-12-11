@@ -48,6 +48,11 @@ for p in (ROOT / "data").rglob("*.mcfunction"):
         functions.add(f"{parts[0]}:{'/'.join(parts[2:])[:-len('.mcfunction')]}")
 namespaces = {f.split(":")[0] for f in functions}
 
+own_item_tags = {p.stem for p in (ROOT / "data").rglob("tags/item/*.json")}
+own_block_tags = {p.stem for p in (ROOT / "data").rglob("tags/block/*.json")}
+# Vanilla tags known to be missing on the target server version (log: "Unknown item tag").
+BAD_VANILLA_TAGS = {"minecraft:music_discs"}
+
 ref_re = re.compile(r"\b(?:function|schedule function)\s+([a-z0-9_.-]+:[a-z0-9_./-]+)")
 for p in sorted((ROOT / "data").rglob("*.mcfunction")):
     raw = p.read_bytes()
@@ -61,6 +66,17 @@ for p in sorted((ROOT / "data").rglob("*.mcfunction")):
             err(p, "leading whitespace in command", n)
         if line.endswith((" ", "\t")):
             err(p, "trailing whitespace", n)
+        if not line.startswith("#"):
+            if re.search(r"\bmatches\s+-?\d*\.{0,2}-?\d*,", line):
+                err(p, "score range 'matches a,b' is invalid; use 'a..b' or separate commands", n)
+            if re.search(r"\[[a-z_:]+~\[", line):
+                err(p, "component predicate '~[...]' is a list; expected a map, e.g. ~{...}", n)
+            for tm in re.finditer(r"(?<![\w\"'])#([a-z0-9_.-]+):([a-z0-9_./-]+)", line):
+                ns, name = tm.groups()
+                if ns == "muerte" and name not in own_item_tags and name not in own_block_tags:
+                    err(p, f"unknown pack tag #{ns}:{name}", n)
+                if f"{ns}:{name}" in BAD_VANILLA_TAGS:
+                    err(p, f"#{ns}:{name} does not exist in current Minecraft", n)
         for m in ref_re.finditer(line):
             ref = m.group(1)
             ns = ref.split(":")[0]
