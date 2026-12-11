@@ -61,6 +61,14 @@ scoreboard objectives add muerte.lp minecraft.used:minecraft.lingering_potion
 scoreboard objectives add muerte.ach_coins dummy
 scoreboard objectives add claim trigger
 
+# ---- Aide, langue, series de victoires (prime), mode test
+scoreboard objectives add help trigger
+scoreboard objectives add muerte.lang dummy
+scoreboard objectives add muerte.wins dummy
+scoreboard objectives add muerte.bonus dummy
+# Plafond de l'exposant de la prime : 2^6 = 64 pieces max (modifiable, ne pas ecraser)
+execute unless score #cap muerte.wins matches 1.. run scoreboard players set #cap muerte.wins 6
+
 # Constantes
 scoreboard players set #m1 muerte.fog -1
 scoreboard players set #20 muerte.fog 20

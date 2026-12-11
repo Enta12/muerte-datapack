@@ -69,3 +69,13 @@ Mort indirecte dont le point peut être pris par un participant (existant : `rec
 **Boutique**:
 Comptoir du Hub qui vend un Pacte par Cellule prête, contre des pièces netherite.
 _Avoid_: shop, vending machine
+
+**Série (de victoires)**:
+Nombre de parties gagnées d'affilée par un joueur (`muerte.wins`). +1 au gagnant ; les autres participants repartent à 0 ; un absent garde la sienne. Conservée entre les parties.
+_Avoid_: streak (en jeu : « série »)
+
+**Prime**:
+Valeur en pièces netherite d'un kill direct sur un joueur en série de `n` victoires : `2^min(n, plafond)` au lieu de 1. Non applicable aux points réclamés (morts indirectes). Une fois encaissée, la série de la victime retombe à 0.
+
+**Mode test**:
+Partie lancée par `muerte:admin/test` : fonctionne comme une vraie partie mais ne verse ni pièces ni Succès, n'enregistre ni victoire ni série et ne consomme aucun bail.

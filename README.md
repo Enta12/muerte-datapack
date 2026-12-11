@@ -39,6 +39,14 @@ Procédure de test complète : [docs/TESTING.md](docs/TESTING.md).
 | **Colisée** | `coliseum/set_a`, `set_b`, `enable`, `disable` | Les 2 premiers morts (≥ 4 participants) s'affrontent, le gagnant revient |
 | **Pacte / Esprit** | `cell/set {id}`, `cell/seal {id}` (tête de wither squelette en main), `cell/list`, `cell/clear {id}`, `shop/create`, `shop/remove` | Acheter un Pacte (3 pièces netherite), le tenir en main : à la mort il est détruit et le joueur revient en Esprit (mort directe, immédiat ; mort indirecte, dès qu'on réclame sa mort) |
 
+### Admin, aide, prime de série
+
+| Fonction | Commandes |
+|---|---|
+| **Admin** | `muerte:admin/help`, `start`, `test` (dry-run : ni pièces, ni Succès, ni victoire/série enregistrée, ni bail consommé), `pause`, `resume`, `reset`, `status`, `wins_set {player,value}`, `wins_reset`, `wins_cap {value}` |
+| **Aide joueur** | `/trigger help` (français par défaut), boutons `[English]` / `[Français]` (`/trigger help set 2` / `set 3`, mémorisé) |
+| **Prime de série** | Le vainqueur d'une partie gagne +1 victoire consécutive, les autres participants retombent à 0. Tuer (kill direct) un joueur à `n` victoires rapporte `2^n` pièces au lieu de 1 (plafond `2^6`, réglable). La prime est consommée : le joueur tué repasse à 0 immédiatement. Annoncée au début de la partie. |
+
 Configuration conservée entre les parties : Brume, Lieux de la Fin, points du Colisée, Cellules, comptoirs, Succès et pièces en attente. Modèle du Pacte : `/data modify storage muerte:config pact_model set value "muerte:pact"` quand le resource pack est prêt.
 
 ## Dépendance
