@@ -12,7 +12,8 @@ execute if score @s muerte.fog matches 100.. run effect give @s minecraft:wither
 execute if score @s muerte.fog matches 40.. run effect give @s minecraft:nausea 4 0 true
 
 particle minecraft:soul ~ ~1 ~ 0.6 0.9 0.6 0.03 3
-execute if score #t muerte.fog matches 0,10 run playsound minecraft:entity.warden.heartbeat master @s ~ ~ ~ 1 1
+execute if score #t muerte.fog matches 0 run playsound minecraft:entity.warden.heartbeat master @s ~ ~ ~ 1 1
+execute if score #t muerte.fog matches 10 run playsound minecraft:entity.warden.heartbeat master @s ~ ~ ~ 1 1
 execute if score #t muerte.fog matches 0 run playsound minecraft:ambient.soul_sand_valley.additions master @s ~ ~ ~ 0.8 0.6
 
 # Secondes restantes dans l'actionbar
