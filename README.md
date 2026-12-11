@@ -44,3 +44,8 @@ Configuration conservée entre les parties : Brume, Lieux de la Fin, points du C
 ## Dépendance
 
 `coin-datapack` doit être chargé dans le même monde. Format de pack aligné sur celui des pièces : `min_format` 88, `max_format` 101.1.
+
+## CI/CD
+
+- `CI` (`.github/workflows/ci.yml`) tourne sur chaque PR et chaque push sur `main` : `python3 scripts/validate.py` vérifie `pack.mcmeta`, les JSON, les fichiers `.mcfunction` (fins de ligne, espaces) et que chaque `function muerte:…` et chaque tag pointent vers une fonction existante. Il vérifie aussi que le zip se construit.
+- `Release` (`.github/workflows/release.yml`) : pousser un tag `vX.Y.Z` valide, construit `muerte-datapack-vX.Y.Z.zip` (`scripts/package.py`) et l'attache à une release GitHub.
