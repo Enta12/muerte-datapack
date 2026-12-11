@@ -55,7 +55,6 @@ scoreboard players set $n muerte.coli 0
 scoreboard players set $t muerte.coli 0
 execute if data storage muerte:match endplace.dim run function muerte:endplace/unforce with storage muerte:match endplace
 kill @e[tag=muerte.endmark]
-scoreboard players reset * where
 data remove storage muerte:match endplace
 
 # Faux joueurs d'état

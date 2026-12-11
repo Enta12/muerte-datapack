@@ -89,6 +89,3 @@ scoreboard objectives add muerte.tnt_t dummy
 scoreboard objectives add muerte.odd dummy
 scoreboard objectives add muerte.fw_t dummy
 scoreboard objectives add muerte.rec minecraft.custom:minecraft.play_record
-
-# Lieu de la Fin : bouton « Ou est-ce ? »
-scoreboard objectives add where trigger
