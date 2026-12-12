@@ -26,5 +26,6 @@ function muerte:endpoint/tp with storage muerte:endpoint
 execute at @s run particle minecraft:portal ~ ~1 ~ 0.3 0.6 0.3 0.8 80
 execute at @s run playsound minecraft:entity.enderman.teleport master @a ~ ~ ~ 1 1
 
-# Gagnant du Lieu de la Fin : fin de partie (resurrection, pieces netherite, fermeture)
-execute if entity @s[tag=muerte.endwinner] run function muerte:end/go
+# Fin de partie pour le gagnant (dernier survivant ou Lieu de la Fin) : tout le monde le rejoint
+# au point final (spectateurs resuscites compris), pieces netherite, fermeture.
+function muerte:end/go
