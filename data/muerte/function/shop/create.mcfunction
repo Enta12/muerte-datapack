@@ -4,7 +4,9 @@
 execute unless entity @s[type=player] run return fail
 tag @s add muerte._maker
 summon minecraft:interaction ~ ~ ~ {Tags:["muerte.shop"],width:1.2f,height:2.2f,response:true}
-summon minecraft:villager ~ ~ ~ {Tags:["muerte.shop_villager"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,CustomName:{text:"Pretre des Esprits",color:"light_purple",bold:true},CustomNameVisible:1b,VillagerData:{type:"minecraft:desert",profession:"minecraft:cleric",level:5},Offers:{Recipes:[]}}
-execute as @e[type=minecraft:villager,tag=muerte.shop_villager,distance=..0.5] run rotate @s facing entity @a[tag=muerte._maker,limit=1] eyes
+summon minecraft:villager ~ ~ ~ {Tags:["muerte.shop_villager"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,VillagerData:{type:"minecraft:desert",profession:"minecraft:cleric",level:5},Offers:{Recipes:[]}}
+# Face au createur, regard droit devant (copie du lacet, tete a plat) : "facing" l'aurait fait lever les yeux
+execute as @e[type=minecraft:villager,tag=muerte.shop_villager,distance=..0.5] run rotate @s as @a[tag=muerte._maker,limit=1]
+execute as @e[type=minecraft:villager,tag=muerte.shop_villager,distance=..0.5] run rotate @s ~180 0
 tag @s remove muerte._maker
-tellraw @s {"text":"[Muerte] Comptoir cree : le Pretre des Esprits vend le Pacte (clic droit).","color":"green"}
+tellraw @s {"text":"[Muerte] Comptoir cree : le pretre vend le Pacte (clic droit).","color":"green"}

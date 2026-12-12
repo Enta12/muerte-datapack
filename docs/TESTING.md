@@ -172,7 +172,7 @@ Setup: stand at the two arena spawn spots and run `/function muerte:coliseum/set
 Setup:
 1. Stand in each cell's arrival spot: `/function muerte:cell/set {id:1}` and `{id:2}`. Each cell chest is stocked with farmed gear. `/function muerte:cell/list` shows state 1 ("à remplir") for both.
 2. Hold a farmed **wither skeleton skull** in the main hand and run `/function muerte:cell/seal {id:1}`. Expected: the skull is consumed, state 2 (prête). Without a skull: refused. On a cell already ready: refused.
-3. Stand where the counter should be and run `/function muerte:shop/create`. A **desert priest** (cleric villager in the desert outfit, named "Pretre des Esprits") appears, facing you: it must not move, take damage or open a trade screen. `/function muerte:shop/remove` within 4 blocks removes it (and any old floating label).
+3. Stand where the counter should be and run `/function muerte:shop/create`. A **desert priest** (cleric villager in the desert outfit, **no name label**) appears, facing you with his head level (not looking at the sky): it must not move, take damage or open a trade screen. `/function muerte:shop/remove` within 4 blocks removes it (and any old floating label).
 4. Optional: `/scoreboard players set #price muerte.cell 3` (default 3), `/data modify storage muerte:config pact_model set value "muerte:pact"` once the resource pack model exists.
 
 Buying:
