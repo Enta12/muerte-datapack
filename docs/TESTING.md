@@ -150,7 +150,7 @@ Places: stand at each spot and run `/function muerte:place/at_temple`, `at_tomb`
 Setup: stand at the two arena spawn spots and run `/function muerte:coliseum/set_a` and `/function muerte:coliseum/set_b`; `/function muerte:coliseum/enable`. Fill the arena chests with farmed gear.
 
 1. With fewer than 4 participants nothing happens on death (the feature stays out of the way). Check this with 2-3 players first.
-2. With 4 participants (use the `$count` cheat if you have fewer): the first death gets "Tu es le premier duelliste", still a spectator. The second death teleports both to the arena.
+2. With 4 participants (with fewer real players, set the cheat **after** `/function muerte:start/begin`: `/scoreboard players set $count muerte.participants 4`; `start/begin` recounts the registered players and overwrites any value set before): the first death gets "Tu es le premier duelliste", still a spectator. The second death teleports both to the arena.
 3. Both: adventure mode, full health, Resistance for 30 s, title "Colisée", boss countdown in the action bar. They can open the chests and equip. Hitting each other during the first 30 s does no damage.
 4. After 30 s: "COMBAT !", dragon growl, PvP on.
 5. Winner: totem effect, adventure → survival, "gagne le duel et revient dans la partie", tagged alive again (`/tag <winner> list`), counted in the alive total. They walk back through the nether portal. Their kill counts in the recap.
