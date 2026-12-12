@@ -274,3 +274,6 @@ Put on any mob head or skull (zombie, creeper, skeleton, piglin, dragon, player 
 
 ### Cost check (Pacte refresh)
 Every second each player costs one inventory check unless they carry a Pacte; only carriers run the 16-cell loop (about 100 commands). A chest/barrel open costs one ray (<= 60 steps) plus 27 slot checks, once per opening. With 10 players this is well under 1 ms per tick: check `/tick query` (or spark) during a match with several players and Pactes in inventories; the mean tick time must not move noticeably.
+
+### Reclaim: never your own death
+With an indirect death (e.g. `/kill` yourself) and another player alive: click "[Reclamer le point]" or `/trigger reclaim` as the dead player. Expected: "Tu ne peux pas reclamer ta propre mort", no kill point, no Esprit return (even with a Pacte waiting). With two indirect deaths A (older) and B, A clicking claims B's death (never A's own), and vice versa.

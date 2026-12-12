@@ -1,5 +1,7 @@
 # @s = victime reclaimable ; claimer = tag muerte._claimer
 
+# Garde-fou : jamais sa propre mort (le reclamant porte tag _claimer)
+execute if entity @s[tag=muerte._claimer] run return run function muerte:reclaim/self_refuse
 execute unless entity @s[tag=muerte.reclaimable] run tag @a[tag=muerte._claimer] remove muerte._claimer
 execute unless entity @s[tag=muerte.reclaimable] run tag @s remove muerte._claim_tgt
 execute unless entity @s[tag=muerte.reclaimable] run return fail

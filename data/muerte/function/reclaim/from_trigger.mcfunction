@@ -10,7 +10,7 @@ execute unless score $match muerte.state matches 2 run return fail
 tag @s add muerte._claimer
 
 # Valeur > 1 : slot exact (si un jour un bouton l'utilise). Valeur 1 : plus ancienne.
-execute if score #req muerte.slot matches 2.. as @a[tag=muerte.reclaimable] if score @s muerte.slot = #req muerte.slot run tag @s add muerte._claim_tgt
+execute if score #req muerte.slot matches 2.. as @a[tag=muerte.reclaimable,tag=!muerte._claimer] if score @s muerte.slot = #req muerte.slot run tag @s add muerte._claim_tgt
 execute unless entity @a[tag=muerte._claim_tgt] run function muerte:reclaim/pick_oldest
 
 execute unless entity @a[tag=muerte._claim_tgt] run tellraw @s {"text":"Aucune mort a reclamer.","color":"red"}
