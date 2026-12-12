@@ -81,6 +81,8 @@ execute unless score $phase muerte.coli matches 0.. run scoreboard players set $
 execute unless score $n muerte.coli matches 0.. run scoreboard players set $n muerte.coli 0
 execute unless score #price muerte.cell matches 1.. run scoreboard players set #price muerte.cell 3
 execute unless data storage muerte:config pact_model run data modify storage muerte:config pact_model set value "minecraft:totem_of_undying"
+# Un modele par etat du sceau (4 neuf, 3 fissure, 2 effrite, 1 mourant) ; totem tant que le resource pack manque
+execute unless data storage muerte:config pact_models run data modify storage muerte:config pact_models set value {s4:"minecraft:totem_of_undying",s3:"minecraft:totem_of_undying",s2:"minecraft:totem_of_undying",s1:"minecraft:totem_of_undying"}
 
 # Succes natifs (advancements muerte:*) : compteurs et detections
 scoreboard objectives add muerte.claims dummy

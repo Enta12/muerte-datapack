@@ -1,2 +1,0 @@
-# macro : n — message RP sur la duree de vie du sceau (bail de 4 parties)
-$tellraw @s [{"text":"[Pacte de Balca] ","color":"light_purple","bold":true},{"text":"Le sceau s'effrite : Balca t'oubliera dans ","color":"gray","italic":true},{"score":{"name":"#c$(n)","objective":"muerte.lease"},"color":"gold"},{"text":" partie(s) sur 4. Chaque partie l'use, puis il se brise.","color":"gray","italic":true}]

@@ -25,7 +25,7 @@ function muerte:shop/pay with storage muerte:temp sale
 # Vente : Cellule liee au Pacte, bail de 4 parties, nouveau numero de serie
 execute store result storage muerte:temp sale.n int 1 run scoreboard players get #found muerte.cell
 function muerte:shop/mark_sold with storage muerte:temp sale
-data modify storage muerte:temp sale.model set from storage muerte:config pact_model
+function muerte:pact/fill_state with storage muerte:temp sale
 function muerte:shop/give with storage muerte:temp sale
 
 title @s actionbar {"text":"Pacte de Balca acquis. Tiens-le en main quand tu meurs.","color":"light_purple"}
