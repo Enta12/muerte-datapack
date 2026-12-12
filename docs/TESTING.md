@@ -9,7 +9,7 @@ Everything here is checked in game: a datapack has no unit tests. Run these in o
 1. Put `coin-datapack` and `muerte-datapack` (this branch) in the world's `datapacks/`. Resource pack optional.
 2. `/reload`. Expected: no red error in the server log. `/datapack list` shows both enabled.
 3. `/scoreboard objectives list` includes: `muerte.fog`, `muerte.coli`, `muerte.cell`, `muerte.lease`, `muerte.gen`, `muerte.ach_coins`, `muerte.odd`, `muerte.rec`, `muerte.wins`, `muerte.lang`, `muerte.bonus`, and the triggers `claim`, `help`, `invisible`, `reclaim`, `endtp`.
-4. Make yourself an admin for chat buttons: `/tag <you> add muerte.admin`. Make yourself op.
+4. Make yourself an admin for chat buttons: `/function muerte:admin/me` (or `/tag <you> add muerte.admin`; `admin/not_me` removes it). Make yourself op.
 5. You need at least 2 players for most tests, and **4** for the Colisée. Solo shortcuts exist (they are called out below). Handy cheats:
    - Enrol yourself: `/function muerte:join/player {color:"FF8800"}`
    - Skip the clock: `/scoreboard players set $time muerte.time 12100` (10 min left is 12000), `... 100` (almost over), `... 68500` (inside the first 3 minutes).
@@ -277,3 +277,6 @@ Every second each player costs one inventory check unless they carry a Pacte; on
 
 ### Reclaim: never your own death
 With an indirect death (e.g. `/kill` yourself) and another player alive: click "[Reclamer le point]" or `/trigger reclaim` as the dead player. Expected: "Tu ne peux pas reclamer ta propre mort", no kill point, no Esprit return (even with a Pacte waiting). With two indirect deaths A (older) and B, A clicking claims B's death (never A's own), and vice versa.
+
+### Help text and admin message
+`/trigger help` no longer lists a `/trigger pact` (it never existed: the Pacte works from the item held in hand). It describes the Pact of Balca and lists all claimable achievements. With nobody tagged admin, `/trigger claim` now says how to become one: `/function muerte:admin/me` (op) or `/tag <name> add muerte.admin`.
