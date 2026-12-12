@@ -176,12 +176,12 @@ Setup:
 4. Optional: `/scoreboard players set #price muerte.cell 3` (default 3), `/data modify storage muerte:config pact_model set value "muerte:pact"` once the resource pack model exists.
 
 Buying:
-1. Right-click the priest with fewer than 3 netherite coins: "Il faut 3 piece(s) netherite", villager "no". With 3 coins: coins are consumed and a **Pacte de l'Esprit** (totem look, enchant glint, lore "Cellule 1") is given. `/function muerte:cell/list` shows cell 1 in state 3 with a lease of 4.
+1. Right-click the priest with fewer than 3 netherite coins: "Il faut 3 piece(s) netherite", villager "no". With 3 coins: coins are consumed and a **Pacte de Balca** (totem look, enchant glint, role-play lore about the oath of Balca and four veillées, "Cellule 1") is given. `/function muerte:cell/list` shows cell 1 in state 3 with a lease of 4.
 2. Buy again with a Pacte in the inventory or in the offhand: refused. With no cell ready: "Rupture de stock".
 
 Using the Pacte (match with 2+ players, you enrolled). The Pacte must be **in a hand** (main or offhand) when you die. It is always destroyed on death, and the return is automatic (no menu):
 
-1. **Killed directly by a player who is still alive:** you die normally (thunder, kill credited), the Pacte disappears from the ground, and you reappear **at once** in your cell as an **Esprit**: adventure mode, wither skull on your head, everybody else gets Darkness + a wither sound + "Un esprit est revenu d'entre les morts…". The cell is now state 1 (à remplir). Achievements: `resurrect` (and `revenant` if you later win).
+1. **Killed directly by a player who is still alive:** you die normally (thunder, kill credited), the Pacte disappears from the ground, and, **after you click Respawn** (not before: you must not end up at your bed/world spawn), you are teleported to **your cell** as an **Esprit**: adventure mode, wither skull on your head, everybody else gets Darkness + a wither sound + "Un esprit est revenu d'entre les morts…". The cell is now state 1 (à remplir). Achievements: `resurrect` (and `revenant` if you later win).
 2. In adventure mode check you can open the cell chest, take the gear, cannot break blocks. Leave through the portal to the island; the Brume doesn't affect you until you first enter the island. Spectators can follow you.
 3. Kill your killer: totem effect, "Vengeance !", survival mode, skull removed, `vengeful` unlocked, the kill is counted.
 4. **Indirect death** (fall, lava, Brume, explosion): the Pacte is destroyed and you stay a spectator, with the message "Si un joueur reclame ta mort, tu reviendras". Another player clicks "Reclamer le point": you come back **at once** as an Esprit whose target is **the claimer**. If nobody claims within 5 min: "Personne n'a reclame ta mort : le Pacte est perdu", and the cell goes back to state 2 (prête; its gear is untouched).
@@ -189,6 +189,8 @@ Using the Pacte (match with 2+ players, you enrolled). The Pacte must be **in a 
 6. More variations:
    - Pacte in the inventory only (not in a hand): the death is a normal one, the Pacte drops on the ground like any item (stealable, still valid if someone holds it when they die).
    - Pacte in the offhand: works.
+   - **Only two participants** (`$count` 2): dying with the Pacte gives "Balca se detourne : a deux, nul esprit ne revient", no Esprit, and the Pacte is **not** consumed.
+   - Holding the Pacte at match start prints "[Pacte de Balca] Le sceau veille encore N nuit(s) sur 4" (4 on a new one, 3 after one match...).
    - The spirit dies again: skull destroyed (no drop), becomes a normal spectator.
    - Two Pacte holders dying on the same tick: each uses their own cell.
    - Last normal player + a spirit alive: the normal player is considered the last survivor and `muerte:end` accepts them; the spirit doesn't block the end, and can't win at the end place.

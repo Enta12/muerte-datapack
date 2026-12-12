@@ -40,6 +40,7 @@ tag @a remove muerte.spirit
 tag @a remove muerte.duelist
 tag @a remove muerte.pact
 tag @a remove muerte.pact_wait
+tag @a remove muerte.pact_tp
 tag @a remove muerte.brume_death
 tag @a remove muerte.bountied
 scoreboard players set @a[tag=muerte.participant] muerte.bonus 0

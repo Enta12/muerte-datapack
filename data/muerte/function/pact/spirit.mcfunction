@@ -24,9 +24,11 @@ effect give @s minecraft:saturation 1 10 true
 execute if entity @s[tag=muerte.spirit] run gamemode adventure @s
 execute unless entity @s[tag=muerte.spirit] run gamemode survival @s
 execute unless entity @s[tag=muerte.spirit] run tag @s add muerte.hub
-execute if entity @s[tag=muerte.spirit] run item replace entity @s armor.head with minecraft:wither_skeleton_skull
 
-function muerte:cell/to_spawn with storage muerte:temp
+# Retour en Cellule : seulement une fois respawn (sur l'ecran de mort le tp est perdu et le joueur
+# reapparait a son lit). Le tick appelle pact/late_check ; la Cellule est memorisee sur le joueur.
+scoreboard players operation @s muerte.cell = @s muerte.pact_cell
+tag @s add muerte.pact_tp
 function muerte:death/count_alive
 
 # Annonce : tenebres + son pour tous les autres participants

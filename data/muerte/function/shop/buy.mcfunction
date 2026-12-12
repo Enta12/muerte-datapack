@@ -28,6 +28,6 @@ function muerte:shop/mark_sold with storage muerte:temp sale
 data modify storage muerte:temp sale.model set from storage muerte:config pact_model
 function muerte:shop/give with storage muerte:temp sale
 
-title @s actionbar {"text":"Pacte acquis. Tiens-le en main quand tu meurs.","color":"light_purple"}
+title @s actionbar {"text":"Pacte de Balca acquis. Tiens-le en main quand tu meurs.","color":"light_purple"}
 execute at @s run playsound minecraft:block.enchantment_table.use master @s ~ ~ ~ 1 0.8
 execute at @s run particle minecraft:enchant ~ ~1 ~ 0.5 0.8 0.5 0.5 40
