@@ -2,6 +2,7 @@
 # Comme avant : un message cliquable propose de se teleporter au point de fin ; le clic
 # (endpoint/from_trigger) lance la fin de partie (resurrection, pieces netherite, fermeture).
 scoreboard players set $endopen muerte.state 0
+scoreboard players set $endwon muerte.state 1
 function muerte:ach/try {id:"endplace_win"}
 tellraw @a[tag=muerte.participant] [{"selector":"@s","color":"gold","bold":true},{"text":" a atteint le Lieu de la Fin !","color":"light_purple"}]
 tag @s add muerte.endwinner
