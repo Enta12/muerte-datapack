@@ -24,7 +24,7 @@ Everything here is checked in game: a datapack has no unit tests. Run these in o
 3. `/trigger invisible` toggles being followable. `/trigger reclaim` works as before.
 4. B dies by lava / fall (a 2nd death on a fresh match): the "Reclamer le point" button shows; clicking it gives A a kill; letting 5 min pass loses it.
 5. With one player left, run `execute as <winner> run function muerte:end`. Expected: winner title, everyone teleported to them and back to survival, kill recap, netherite coins for the winner and kills, state cleaned.
-6. PR #18 content still works: `/function muerte:endpoint/set`, last survivor gets the teleport button, enderman particles, totem effect on revived spectators at the end.
+6. `/function muerte:endpoint/set`; the last survivor gets the teleport button. Clicking it (`/trigger endtp`) teleports the survivor with enderman particles, then ends the game: all spectators are brought to the end point and resurrected with the totem effect, netherite coins are paid and the match closes (no need for a command block).
 
 ## 2. Brume (island border)
 
