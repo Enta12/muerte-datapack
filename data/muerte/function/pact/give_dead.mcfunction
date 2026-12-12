@@ -1,0 +1,2 @@
+# macro : dead — donne `dead` sceaux brises (objet inerte : plus de muerte_pact, ne marche pas)
+$give @s minecraft:echo_shard[minecraft:custom_data={muerte_dead:1b},minecraft:item_name={text:"Sceau brisé",color:"dark_gray",italic:false},minecraft:lore=[{text:"Le serment de Balca est rompu.",color:"gray",italic:false},{text:"Ce sceau ne répond plus.",color:"dark_gray",italic:true}],minecraft:item_model="minecraft:echo_shard",minecraft:max_stack_size=64] $(dead)
