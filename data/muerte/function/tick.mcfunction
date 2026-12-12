@@ -104,3 +104,8 @@ execute as @a[tag=muerte.pact_tp] run function muerte:pact/late_check
 
 # Pseudo cache sous une tete / un crane
 execute as @a[tag=muerte.participant,scores={muerte.id=1..}] run function muerte:nametag/update
+
+# Pactes de Balca : etat du sceau mis a jour dans les inventaires (toutes les secondes)
+execute store result score #g muerte.coli run time query gametime
+scoreboard players operation #g muerte.coli %= #20 muerte.coli
+execute if score #g muerte.coli matches 0 as @a run function muerte:pact/refresh

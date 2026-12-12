@@ -1,0 +1,3 @@
+# macro : n (Cellule du Pacte), i (emplacement) — valide si la Cellule est vendue sous la meme serie
+$execute if score #c$(n) muerte.cell matches 3 if score #c$(n) muerte.gen = #sx muerte.cell run return 0
+$item replace block ~ ~ ~ container.$(i) with minecraft:echo_shard[minecraft:custom_data={muerte_dead:1b},minecraft:item_name={text:"Sceau brisé",color:"dark_gray",italic:false},minecraft:lore=[{text:"Le serment de Balca est rompu.",color:"gray",italic:false},{text:"Ce sceau ne répond plus.",color:"dark_gray",italic:true}],minecraft:item_model="minecraft:echo_shard",minecraft:max_stack_size=64] 1

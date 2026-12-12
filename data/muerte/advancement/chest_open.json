@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:any_block_use",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": ["minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel"]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "muerte:pact/chest_open"
+  }
+}
