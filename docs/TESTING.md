@@ -271,3 +271,6 @@ Reach the end place (radius 3 blocks; the win message must appear only once) whi
 
 ## Nametag under a head
 Put on any mob head or skull (zombie, creeper, skeleton, piglin, dragon, player head) in the helmet slot as a participant: the floating nametag above you must disappear for other players. Remove it: the nametag comes back. An **Esprit** (wither skeleton skull) has no visible nametag either. The tab list entry (colored "*" prefix) is unaffected. If the nametag stays visible, check that the player is in team `muerte.i<id>` (`/team list`) and that `#minecraft:skulls` contains your head.
+
+### Cost check (Pacte refresh)
+Every second each player costs one inventory check unless they carry a Pacte; only carriers run the 16-cell loop (about 100 commands). A chest/barrel open costs one ray (<= 60 steps) plus 27 slot checks, once per opening. With 10 players this is well under 1 ms per tick: check `/tick query` (or spark) during a match with several players and Pactes in inventories; the mean tick time must not move noticeably.
