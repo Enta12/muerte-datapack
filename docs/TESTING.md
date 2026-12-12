@@ -190,6 +190,7 @@ Using the Pacte (match with 2+ players, you enrolled). The Pacte must be **in a 
    - Pacte in the inventory only (not in a hand): the death is a normal one, the Pacte drops on the ground like any item (stealable, still valid if someone holds it when they die).
    - Pacte in the offhand: works.
    - **Only two participants** (`$count` 2): dying with the Pacte gives "Balca se detourne : a deux, nul esprit ne revient", no Esprit, and the Pacte is **not** consumed.
+   - **Refresh outside matches / outside the hand:** after a match ends, any Pacte in a player's inventory (not only in hand) switches to the new seal state within 2 s (lore line and model). A Pacte left in a chest keeps its old state until a player takes it back into their inventory; the cell's lease still drops by itself at each real match end, so a forgotten Pacte never locks a cell for more than 4 matches.
    - Holding the Pacte at match start prints a short role-play line and updates the item's state line/model: new → "Sceau neuf" (4 matches left), then "Sceau fissuré", "Sceau effrité", "Sceau mourant" ("c'est sa derniere partie") after each match. Models come from `muerte:config pact_models` (totem by default; `/function muerte:pact/use_pack` switches to the placeholder textures in `resourcepack/`, to be merged into the coins texture pack).
    - The spirit dies again: skull destroyed (no drop), becomes a normal spectator.
    - Two Pacte holders dying on the same tick: each uses their own cell.
