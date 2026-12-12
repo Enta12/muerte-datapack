@@ -267,3 +267,6 @@ Rule (direct kills only, cap 64 coins): after a win, the winner's streak is +1; 
 
 ### Lieu de la Fin: win flow
 Reach the end place (radius 3 blocks; the win message must appear only once) while alive after 0: the winner gets a clickable **[Se teleporter au point final]** message (if `endpoint/set` was done; otherwise the game ends immediately). Clicking teleports them, then resurrects everyone, pays the netherite coins and closes the game, as with the last-survivor flow.
+
+## Nametag under a head
+Put on any mob head or skull (zombie, creeper, skeleton, piglin, dragon, player head) in the helmet slot as a participant: the floating nametag above you must disappear for other players. Remove it: the nametag comes back. An **Esprit** (wither skeleton skull) has no visible nametag either. The tab list entry (colored "*" prefix) is unaffected. If the nametag stays visible, check that the player is in team `muerte.i<id>` (`/team list`) and that `#minecraft:skulls` contains your head.

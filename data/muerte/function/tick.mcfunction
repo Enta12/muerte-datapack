@@ -101,3 +101,6 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] if items 
 execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,scores={muerte.rec=1..}] run function muerte:ach/disc_play
 execute unless score $match muerte.state matches 2 as @a[scores={muerte.rec=1..}] run scoreboard players set @s muerte.rec 0
 execute as @a[tag=muerte.pact_tp] run function muerte:pact/late_check
+
+# Pseudo cache sous une tete / un crane
+execute as @a[tag=muerte.participant,scores={muerte.id=1..}] run function muerte:nametag/update
