@@ -52,6 +52,7 @@ scoreboard players set $phase muerte.coli 0
 scoreboard players set $n muerte.coli 0
 scoreboard players reset $revealed muerte.state
 scoreboard players reset $endopen muerte.state
+scoreboard players reset $endwon muerte.state
 execute if data storage muerte:match endplace.dim run function muerte:endplace/unforce with storage muerte:match endplace
 kill @e[tag=muerte.endmark]
 
