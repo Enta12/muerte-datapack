@@ -6,5 +6,6 @@ execute unless data storage muerte:match endplace run return 0
 execute unless score $revealed muerte.state matches 1 run function muerte:endplace/reveal
 title @a[tag=muerte.participant] times 10 70 20
 title @a[tag=muerte.participant] title {"text":"Temps ecoule !","color":"red","bold":true}
-title @a[tag=muerte.participant] subtitle [{"text":"Premier au Lieu de la Fin : ","color":"light_purple"},{"nbt":"endplace.name_fr","storage":"muerte:match","color":"white"}]
+title @a[tag=muerte.participant] subtitle {"text":"Premier au Lieu de la Fin !","color":"light_purple"}
+tellraw @a[tag=muerte.participant] [{"text":"[Muerte] Lieu de la Fin / End place : ","color":"light_purple"},{"nbt":"endplace.name_fr","storage":"muerte:match","color":"white"},{"text":" / ","color":"gray"},{"nbt":"endplace.name_en","storage":"muerte:match","color":"white"}]
 execute as @a[tag=muerte.participant] at @s run playsound minecraft:entity.ender_dragon.growl master @s ~ ~ ~ 0.8 0.8
