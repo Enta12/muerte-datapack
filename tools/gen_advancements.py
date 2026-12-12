@@ -88,7 +88,8 @@ A = [(i, t, d, ic, tier, secret or i[5:] in RARE_DISCS if i.startswith('disc_') 
      for (i, t, d, ic, tier, secret) in A]
 
 # Visibilité : presque tout est secret (caché jusqu'à l'obtention). Seul le minimum reste visible.
-VISIBLE = {'join', 'win', 'cat_weapons', 'cat_music', 'cat_places', 'cat_subway'}
+# Les Succès « à réclamer » (house, avatar, guild) restent toujours visibles.
+VISIBLE = {'join', 'win', 'cat_weapons', 'cat_music', 'cat_places', 'cat_subway', 'house', 'avatar', 'guild'}
 A = [(i, t, d, ic, tier, i not in VISIBLE) for (i, t, d, ic, tier, secret) in A]
 
 # Catégories : noeuds sans pièces ni toast, accordés en silence par ach/gate/<enfant> au premier succès enfant.

@@ -8,9 +8,10 @@ execute if score @s muerte.sneak matches 1.. unless score @s muerte.sneak_was ma
 execute if score @s muerte.sneak matches 1.. run scoreboard players set @s muerte.sneak_was 1
 execute if score @s muerte.sneak matches 0 run scoreboard players set @s muerte.sneak_was 0
 
-# Délai après un cycle / pendant Shift : sinon la caméra reste libre au niveau du joueur
-execute if score @s muerte.attach_cd matches 1.. run scoreboard players remove @s muerte.attach_cd 1
-execute if score @s muerte.sneak matches 0 unless score @s muerte.attach_cd matches 1.. run function muerte:death/attach
+# Verrou : on recolle a chaque tick, meme Shift tenu (Shift ne fait que changer de cible
+# ci-dessus), pour que le spectateur ne puisse jamais quitter la vue du joueur suivi.
+scoreboard players set @s muerte.attach_cd 0
+function muerte:death/attach
 
 scoreboard players set @s muerte.sneak 0
 

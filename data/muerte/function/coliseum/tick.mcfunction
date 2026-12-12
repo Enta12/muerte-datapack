@@ -11,6 +11,11 @@ execute unless score $phase muerte.coli matches 1..2 run return 0
 execute as @a[tag=muerte.duelist,scores={muerte.deaths=1..}] run function muerte:coliseum/died
 execute unless score $phase muerte.coli matches 1..2 run return 0
 
+# Duelliste pas encore respawn : on le teleporte des qu'il revit, le decompte attend
+execute as @a[tag=muerte.coli_wait] run function muerte:coliseum/late_check
+execute if entity @a[tag=muerte.coli_wait] run scoreboard players set $t muerte.coli 600
+execute if entity @a[tag=muerte.coli_wait] run return 0
+
 scoreboard players remove $t muerte.coli 1
 
 # Phase loot : compte a rebours dans l'actionbar
