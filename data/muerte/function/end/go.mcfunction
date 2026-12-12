@@ -60,4 +60,5 @@ tellraw @a[tag=muerte.participant] [{"text":"Participants : ","color":"gray"},{"
 # 7. Nettoyage (inscrits, spectateurs, invisibilité, bossbar, actionbar, reclaim, kills)
 title @a[tag=muerte.participant] actionbar {"text":""}
 tag @s remove muerte.winner
+tag @s remove muerte.endwinner
 function muerte:cleanup/run
