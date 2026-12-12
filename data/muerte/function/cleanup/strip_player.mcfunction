@@ -11,6 +11,8 @@ tag @s remove muerte.revenant
 tag @s remove muerte.hub
 tag @s remove muerte.spirit
 tag @s remove muerte.duelist
+tag @s remove muerte.coli_wait
+tag @s remove muerte.coli_a
 tag @s remove muerte.pact
 tag @s remove muerte.pact_wait
 tag @s remove muerte.brume_death
