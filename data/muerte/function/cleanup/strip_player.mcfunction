@@ -15,6 +15,8 @@ tag @s remove muerte.coli_wait
 tag @s remove muerte.coli_a
 tag @s remove muerte.pact
 tag @s remove muerte.pact_wait
+tag @s remove muerte.pact_tp
+tag @s remove muerte.nohead
 tag @s remove muerte.brume_death
 tag @s remove muerte._loser
 tag @s remove muerte._a

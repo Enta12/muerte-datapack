@@ -19,3 +19,6 @@ function muerte:death/count_alive
 
 # État : en cours
 scoreboard players set $match muerte.state 2
+
+# Pacte de Balca tenu en main : rappel de la duree restante du sceau
+execute as @a[tag=muerte.participant] run function muerte:pact/status

@@ -6,3 +6,5 @@ $team add muerte.i$(id)
 $team modify muerte.i$(id) color white
 $team modify muerte.i$(id) prefix {text:"* ",color:"\u0023$(color)"}
 $team join muerte.i$(id) @s
+# La team vient d'etre recreee (pseudo visible) : nametag/update reappliquera le masquage
+tag @s remove muerte.nohead
