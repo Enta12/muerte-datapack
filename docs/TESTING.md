@@ -176,7 +176,7 @@ Setup:
 4. Optional: `/scoreboard players set #price muerte.cell 3` (default 3), `/data modify storage muerte:config pact_model set value "muerte:pact"` once the resource pack model exists.
 
 Buying:
-1. Right-click the priest with fewer than 3 netherite coins: "Il faut 3 piece(s) netherite", villager "no". With 3 coins: coins are consumed and a **Pacte de Balca** (totem look, enchant glint, role-play lore about the oath of Balca and four veillées, "Cellule 1") is given. `/function muerte:cell/list` shows cell 1 in state 3 with a lease of 4.
+1. Right-click the priest with fewer than 3 netherite coins: "Il faut 3 piece(s) netherite", villager "no". With 3 coins: coins are consumed and a **Pacte de Balca** (totem look, enchant glint, role-play lore about the oath of Balca, who forgets you after four parties, "Cellule 1") is given. `/function muerte:cell/list` shows cell 1 in state 3 with a lease of 4.
 2. Buy again with a Pacte in the inventory or in the offhand: refused. With no cell ready: "Rupture de stock".
 
 Using the Pacte (match with 2+ players, you enrolled). The Pacte must be **in a hand** (main or offhand) when you die. It is always destroyed on death, and the return is automatic (no menu):
@@ -190,7 +190,7 @@ Using the Pacte (match with 2+ players, you enrolled). The Pacte must be **in a 
    - Pacte in the inventory only (not in a hand): the death is a normal one, the Pacte drops on the ground like any item (stealable, still valid if someone holds it when they die).
    - Pacte in the offhand: works.
    - **Only two participants** (`$count` 2): dying with the Pacte gives "Balca se detourne : a deux, nul esprit ne revient", no Esprit, and the Pacte is **not** consumed.
-   - Holding the Pacte at match start prints "[Pacte de Balca] Le sceau veille encore N nuit(s) sur 4" (4 on a new one, 3 after one match...).
+   - Holding the Pacte at match start prints "[Pacte de Balca] Le sceau s'effrite : Balca t'oubliera dans N partie(s) sur 4..." (4 on a new one, 3 after one match...).
    - The spirit dies again: skull destroyed (no drop), becomes a normal spectator.
    - Two Pacte holders dying on the same tick: each uses their own cell.
    - Last normal player + a spirit alive: the normal player is considered the last survivor and `muerte:end` accepts them; the spirit doesn't block the end, and can't win at the end place.
