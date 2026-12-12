@@ -277,3 +277,7 @@ Every second each player costs one inventory check unless they carry a Pacte; on
 
 ### Reclaim: never your own death
 With an indirect death (e.g. `/kill` yourself) and another player alive: click "[Reclamer le point]" or `/trigger reclaim` as the dead player. Expected: "Tu ne peux pas reclamer ta propre mort", no kill point, no Esprit return (even with a Pacte waiting). With two indirect deaths A (older) and B, A clicking claims B's death (never A's own), and vice versa.
+
+### Trap wording and claim-only trap achievements
+- Indirect deaths with no recognised cause (the old default, wrongly shown as "piege") now print just "<player> est mort." with no reason in brackets; falls, lava, fire, drowning, Brume and explosion still print theirs.
+- **Piège maison** and **Piégeur** are no longer granted automatically (not on death, not when a trap death is claimed). They are claimable like Architecte/Avatar/Guilde: `/trigger claim` menu now has [Piege maison] and [Piegeur]; an admin validates. Both are visible in the advancement tab (category "Morts indirectes" is now visible too). Check: die with nothing around, nobody gets "Piège maison"; claim it and validate: it is granted.

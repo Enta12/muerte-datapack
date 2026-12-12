@@ -13,10 +13,8 @@ gamemode spectator @s
 # Esprit qui meurt a nouveau : tete detruite
 execute if entity @s[tag=muerte.spirit] run function muerte:pact/spirit_died
 
-# Morts ridicules et « Piege maison » (cause piege/explosion sans aucun autre vivant a 40 blocs)
+# Morts ridicules (« Piege maison » et « Piegeur » ne sont plus automatiques : a reclamer)
 execute if score @s muerte.odd matches 1.. run function muerte:ach/odd
-execute if score @s muerte.cause matches 4 at @s unless entity @a[tag=muerte.alive,distance=..40] run function muerte:ach/try {id:"own_trap"}
-execute if score @s muerte.cause matches 7 at @s unless entity @a[tag=muerte.alive,distance=..40] run function muerte:ach/try {id:"own_trap"}
 
 # Succes « Mort-nee » : mort dans les 3 premieres minutes (72000 - 3600 = 68400)
 execute if score $time muerte.time matches 68400.. run function muerte:ach/try {id:"mortnee"}

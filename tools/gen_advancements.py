@@ -16,7 +16,7 @@ A = [
  ('mortnee', 'Mort-née', 'Mourir dans les 3 premières minutes', 'minecraft:skeleton_skull', 1, False),
  ('join', "Bienvenue sur l'île", 'Participer à une partie', 'minecraft:oak_boat', 1, False),
  ('win', 'Survivant', 'Gagner une partie', 'minecraft:golden_apple', 3, False),
- ('trap', 'Piégeur', 'Prendre un point sur une mort-piège', 'minecraft:tripwire_hook', 2, False),
+ ('trap', 'Piégeur', 'Prendre un point sur une mort-piège (à réclamer)', 'minecraft:tripwire_hook', 2, False),
  ('potion', 'Alchimiste', 'Tuer un joueur avec une potion', 'minecraft:splash_potion', 2, False),
  ('house', 'Architecte', 'Construire une maison (à réclamer)', 'minecraft:oak_door', 2, False),
  ('naked', 'À poil', 'Gagner sans jamais porter d\'armure', 'minecraft:leather_chestplate', 4, False),
@@ -53,7 +53,7 @@ A = [
  ('pacifist', 'Pacifiste', 'Gagner sans aucun kill', 'minecraft:white_tulip', 4, True),
  ('brumeux', 'Brumeux', 'Revenir sur l\'île après plus de 10 s dans la Brume', 'minecraft:soul_sand', 2, True),
  ('lastlaugh', 'Le dernier rire', 'Tuer un joueur avec ton dernier demi-cœur', 'minecraft:poppy', 3, True),
- ('own_trap', 'Piège maison', 'Mourir dans ton propre piège', 'minecraft:dispenser', 2, True),
+ ('own_trap', 'Piège maison', 'Mourir dans ton propre piège (à réclamer)', 'minecraft:dispenser', 2, True),
  ('odd_cactus', 'Câlin', 'Mourir piqué par un cactus', 'minecraft:cactus', 1, True),
  ('odd_berry', 'Baies amères', 'Mourir dans un buisson de baies', 'minecraft:sweet_berries', 1, True),
  ('odd_magma', 'Le sol est de la lave', 'Mourir sur un bloc de magma', 'minecraft:magma_block', 1, True),
@@ -88,8 +88,8 @@ A = [(i, t, d, ic, tier, secret or i[5:] in RARE_DISCS if i.startswith('disc_') 
      for (i, t, d, ic, tier, secret) in A]
 
 # Visibilité : presque tout est secret (caché jusqu'à l'obtention). Seul le minimum reste visible.
-# Les Succès « à réclamer » (house, avatar, guild) restent toujours visibles.
-VISIBLE = {'join', 'win', 'cat_weapons', 'cat_music', 'cat_places', 'cat_subway', 'house', 'avatar', 'guild'}
+# Les Succès « à réclamer » (house, avatar, guild, trap, own_trap) restent toujours visibles.
+VISIBLE = {'join', 'win', 'cat_weapons', 'cat_music', 'cat_places', 'cat_subway', 'house', 'avatar', 'guild', 'trap', 'own_trap', 'cat_indirect'}
 A = [(i, t, d, ic, tier, i not in VISIBLE) for (i, t, d, ic, tier, secret) in A]
 
 # Catégories : noeuds sans pièces ni toast, accordés en silence par ach/gate/<enfant> au premier succès enfant.
@@ -137,8 +137,9 @@ os.makedirs(GATE, exist_ok=True)
 for f in os.listdir(GATE):
     if f.endswith('.mcfunction'):
         os.remove(os.path.join(GATE, f))
+HANDWRITTEN = {'chest_open.json'}  # advancements ecrits a la main : ne pas supprimer
 for f in os.listdir(OUT):
-    if f.endswith('.json'):
+    if f.endswith('.json') and f not in HANDWRITTEN:
         os.remove(os.path.join(OUT, f))
 
 root = {

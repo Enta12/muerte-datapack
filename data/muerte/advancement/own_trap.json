@@ -8,12 +8,12 @@
       "text": "Piège maison"
     },
     "description": {
-      "text": "Mourir dans ton propre piège"
+      "text": "Mourir dans ton propre piège (à réclamer)"
     },
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "done": {

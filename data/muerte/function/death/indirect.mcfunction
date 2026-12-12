@@ -11,11 +11,12 @@ function muerte:color/to_temp
 execute if score @s muerte.cause matches 1 run data modify storage muerte:temp cause set value "chute"
 execute if score @s muerte.cause matches 2 run data modify storage muerte:temp cause set value "lave"
 execute if score @s muerte.cause matches 3 run data modify storage muerte:temp cause set value "feu"
-execute if score @s muerte.cause matches 4 run data modify storage muerte:temp cause set value "piege"
 execute if score @s muerte.cause matches 5 run data modify storage muerte:temp cause set value "noyade"
 execute if score @s muerte.cause matches 6 run data modify storage muerte:temp cause set value "brume"
 execute if score @s muerte.cause matches 7 run data modify storage muerte:temp cause set value "explosion"
-function muerte:death/announce_line with storage muerte:temp
+# Cause 4 = « inconnue » (valeur par defaut, pas un vrai piege) : aucun motif affiche
+execute unless score @s muerte.cause matches 4 run function muerte:death/announce_line with storage muerte:temp
+execute if score @s muerte.cause matches 4 run function muerte:death/announce_plain with storage muerte:temp
 
 function muerte:death/announce_button
 
