@@ -67,7 +67,7 @@ Alliance spéciale entre joueurs ; en former une est un Succès manuel.
 Mort indirecte dont le point peut être pris par un participant (existant : `reclaim`).
 
 **Boutique**:
-Comptoir du Hub qui vend un Pacte par Cellule prête, contre des pièces netherite.
+Comptoir du Hub (un prêtre du désert, villageois clerc) qui vend un Pacte par Cellule prête, contre des pièces netherite.
 _Avoid_: shop, vending machine
 
 **Série (de victoires)**:

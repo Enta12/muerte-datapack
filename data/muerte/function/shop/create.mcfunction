@@ -1,6 +1,10 @@
-# Cree le comptoir de la Boutique des Esprits a la position du joueur (interaction + etiquette).
+# Cree le comptoir de la Boutique des Esprits a la position du joueur : un pretre du desert
+# (villageois clerc, biome desert) immobile et invulnerable, avec une zone d'interaction pour le clic.
 # Prix : score #price muerte.cell (defaut 3 pieces netherite) — /scoreboard players set #price muerte.cell N
 execute unless entity @s[type=player] run return fail
-summon minecraft:interaction ~ ~ ~ {Tags:["muerte.shop"],width:1.0f,height:1.5f,response:true}
-summon minecraft:text_display ~ ~1.7 ~ {Tags:["muerte.shop_label"],billboard:"center",text:[{text:"Pacte de l'Esprit\n",color:"light_purple",bold:true},{text:"Clic droit : acheter\n",color:"gray"},{text:"Paiement : pieces netherite",color:"dark_gray"}]}
-tellraw @s {"text":"[Muerte] Comptoir cree.","color":"green"}
+tag @s add muerte._maker
+summon minecraft:interaction ~ ~ ~ {Tags:["muerte.shop"],width:1.2f,height:2.2f,response:true}
+summon minecraft:villager ~ ~ ~ {Tags:["muerte.shop_villager"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,CustomName:{text:"Pretre des Esprits",color:"light_purple",bold:true},CustomNameVisible:1b,VillagerData:{type:"minecraft:desert",profession:"minecraft:cleric",level:5},Offers:{Recipes:[]}}
+execute as @e[type=minecraft:villager,tag=muerte.shop_villager,distance=..0.5] run rotate @s facing entity @a[tag=muerte._maker,limit=1] eyes
+tag @s remove muerte._maker
+tellraw @s {"text":"[Muerte] Comptoir cree : le Pretre des Esprits vend le Pacte (clic droit).","color":"green"}
