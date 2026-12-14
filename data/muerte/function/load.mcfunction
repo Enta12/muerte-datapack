@@ -103,7 +103,7 @@ execute unless score #base muerte.zskin matches 0.. run scoreboard players set #
 scoreboard players set #1000 muerte.zskin 1000
 scoreboard players set #4 muerte.zskin 4
 # Registered skins: id, player (name), weight, optional health and equipment. Texture: coins-texture (ETF)
-execute unless data storage muerte:config zombie_skins run data modify storage muerte:config zombie_skins set value [{id:"enta12",player:"Enta12",weight:1},{id:"yasuu19",player:"Yasuu19",weight:1},{id:"yasuu_lad",player:"Yasuu19",weight:1},{id:"l0knar",player:"L0knar",weight:1},{id:"nicoliche",player:"nicoliche",weight:1}]
+execute unless data storage muerte:config zombie_skins run data modify storage muerte:config zombie_skins set value [{id:"enta12",player:"Enta12",weight:1},{id:"yasuu19",player:"Yasuu19",weight:1},{id:"l0knar",player:"L0knar",weight:1},{id:"nicoliche",player:"nicoliche",weight:1}]
 # One-time migration: skins used to carry a health field (100); now health is an optional override
 execute unless data storage muerte:config zskin_v2 run data remove storage muerte:config zombie_skins[].health
 data modify storage muerte:config zskin_v2 set value 1b
