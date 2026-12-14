@@ -94,6 +94,8 @@ execute if score #g muerte.coli matches 0 as @a[tag=!muerte.participant,scores={
 # ---------------- Pacte / Esprit / Boutique
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,tag=!muerte.spirit] run function muerte:pact/scan
 execute as @e[type=minecraft:interaction,tag=muerte.shop] at @s if data entity @s interaction run function muerte:shop/click
+# Pretre de la boutique : skin Balca (mannequin) pose une fois, aussi sur les comptoirs deja crees
+execute as @e[type=minecraft:villager,tag=muerte.shop_villager,tag=!muerte.shop_skinned] at @s run function muerte:shop/skin
 
 # ---------------- Succes natifs : suivis par tick
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] run function muerte:ach/fw_scan
