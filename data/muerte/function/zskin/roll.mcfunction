@@ -1,5 +1,5 @@
-# @s = zombie jamais tire (execute at @s). Tire au sort s'il devient un zombie a skin.
-# Une seule fois par zombie : le tag est pose d'abord.
+# @s = zombie that has never been rolled (at @s). Rolls once whether it becomes a skin zombie.
+# Runs at any time (in or out of a game). The tag is set first so each zombie rolls only once.
 tag @s add muerte.zrolled
 execute if entity @s[nbt={IsBaby:1b}] run return 0
 execute on vehicle run return 0

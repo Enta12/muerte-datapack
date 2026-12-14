@@ -94,8 +94,8 @@ execute if score #g muerte.coli matches 0 as @a[tag=!muerte.participant,scores={
 # ---------------- Pacte / Esprit / Boutique
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,tag=!muerte.spirit] run function muerte:pact/scan
 execute as @e[type=minecraft:interaction,tag=muerte.shop] at @s if data entity @s interaction run function muerte:shop/click
-# Pretre de la boutique : skin Balca (equipe lue par ETF) pose une fois, aussi sur les comptoirs deja crees
-execute as @e[type=minecraft:villager,tag=muerte.shop_villager,tag=!muerte.shop_skinned] at @s run function muerte:shop/skin
+# Shop priest: Balca skin team (read by ETF) set once, also on counters created earlier
+execute as @e[type=minecraft:villager,tag=muerte.shop_villager,tag=!muerte.shop_skin2] at @s run function muerte:shop/skin
 
 # ---------------- Succes natifs : suivis par tick
 execute if score $match muerte.state matches 2 as @a[tag=muerte.alive] run function muerte:ach/fw_scan
@@ -115,9 +115,9 @@ execute store result score #g muerte.coli run time query gametime
 scoreboard players operation #g muerte.coli %= #20 muerte.coli
 execute if score #g muerte.coli matches 0 as @a run function muerte:pact/refresh
 
-# ---------------- Zombies a skin (equipe muerte.zs_<id> lue par ETF cote client)
-execute if score $match muerte.state matches 2 as @e[type=minecraft:zombie,tag=!muerte.zrolled] at @s run function muerte:zskin/roll
+# ---------------- Skin zombies (team muerte.zs_<id> read by the ETF client mod); rolled at any time
+execute as @e[type=minecraft:zombie,tag=!muerte.zrolled] at @s run function muerte:zskin/roll
 
-# ---------------- Avatars : comptoir (achat, puis envoi au Lieu de la Fin), transformation animee
+# ---------------- Avatars: shop counter (buy, then send to an end place), transformation animation
 execute as @e[type=minecraft:zombie,tag=muerte.av_anim] at @s run function muerte:avatar/anim
 execute as @e[type=minecraft:interaction,tag=muerte.shop_avatar] at @s if data entity @s interaction run function muerte:avatar/click

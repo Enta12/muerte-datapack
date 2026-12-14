@@ -1,4 +1,4 @@
-# @s = avatar en cours de transformation (at @s), chaque tick : il tremble, particules, puis le skin arrive
+# @s = avatar being transformed (at @s), every tick: shakes, particles, then the skin arrives
 scoreboard players remove @s muerte.avtimer 1
 execute if score @s muerte.avtimer matches 1.. run particle minecraft:witch ~ ~1 ~ 0.3 0.7 0.3 0.1 4
 scoreboard players operation #m muerte.zskin = @s muerte.avtimer

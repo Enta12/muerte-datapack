@@ -1,5 +1,5 @@
-# @s = avatar (at @s) : il se teleporte a un Lieu de la Fin tire au hasard, comme un enderman,
-# et devient un zombie normal (IA, vulnerable). muerte:zskin arg.i = index tire par avatar/send.
+# @s = avatar (at @s): teleports to a random end place like an enderman and becomes a normal
+# zombie (AI, vulnerable). muerte:zskin arg.i = index drawn by avatar/send.
 particle minecraft:portal ~ ~1 ~ 0.4 0.8 0.4 0.5 60
 playsound minecraft:entity.enderman.teleport hostile @a ~ ~ ~ 1 1
 tag @s add muerte.avatar_out

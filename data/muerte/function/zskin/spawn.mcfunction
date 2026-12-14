@@ -1,6 +1,7 @@
-# @s = zombie choisi, a sa position. muerte:zskin v = variante tiree par zskin/pick.
-# Le zombie reste un vrai zombie visible. Sa variante est marquee par l'equipe muerte.zs_<id> :
-# le mod client ETF (Entity Texture Features) lit cette equipe et applique le skin (coins-texture,
-# optifine/random/entity/zombie/zombie.properties). Sans ETF : zombie vanilla.
+# @s = chosen zombie. muerte:zskin v = the variant drawn by zskin/pick.
+# The zombie stays a real, visible zombie. Its variant is marked by the team muerte.zs_<id>:
+# the ETF client mod (Entity Texture Features) reads that team and applies the skin from the
+# resource pack (coins-texture, optifine/random/entity/zombie/zombie.properties).
+# Without ETF players just see a vanilla zombie.
 tag @s add muerte.skin
 function muerte:zskin/spawn_m with storage muerte:zskin v

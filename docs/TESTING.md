@@ -281,17 +281,16 @@ With an indirect death (e.g. `/kill` yourself) and another player alive: click "
 ### Help text and admin message
 `/trigger help` no longer lists a `/trigger pact` (it never existed: the Pacte works from the item held in hand). It describes the Pact of Balca and lists all claimable achievements. With nobody tagged admin, `/trigger claim` now says how to become one: `/function muerte:admin/me` (op) or `/tag <name> add muerte.admin`.
 
-### Zombies à skin (non testé en jeu)
-Prérequis : serveur 1.21.9+ (mannequin) et `coins-texture` chargé avec `assets/muerte/textures/entity/zombie/enta12.png`.
-1. `/function muerte:admin/zombie_chance {value:1000}` (100 %), lancer une partie (`admin/test`), faire apparaître un zombie (`/summon zombie`). Attendu : un zombie invisible avec un mannequin au skin Enta12 qui le suit (position, orientation), sans nom ni « NPC » affiché.
-2. Les coups touchent bien le zombie (hitbox ×1,1) ; il a 100 PV. Il porte armure et objets (ils s'affichent par-dessus le mannequin). Il brûle au soleil sans casque.
-3. Le tuer, `/kill`, ou le laisser despawn : le mannequin disparaît au tick suivant. Aucun mannequin orphelin (`/execute as @e[type=mannequin] run say`).
-4. `zombie_chance {value:0}` : plus aucun zombie à skin. Zombie bébé et jockey : jamais de skin.
-5. Hors partie (état 0) : aucun tirage. Le tirage se fait une seule fois par zombie (tag `muerte.zrolled`).
-6. Points à vérifier : animation de marche du mannequin (téléporté chaque tick), tête qui suit, zombie converti en noyé (le mannequin disparaît, le noyé reste invisible), `/reload` en cours de partie.
-7. Autre skin : `/function muerte:zskin/add {id:"x",player:"X",weight:1,texture:"muerte:entity/zombie/x",model:"slim",health:60}`.
-8. Poids : chaque variante pèse `weight` + morts sur l'île du joueur `player` (`/scoreboard players get Enta12 muerte.zdeaths`, cumulé entre les parties, pas en mode test). Mettre 3 variantes, `zdeaths` à 0/10/100, générer ~200 zombies : la répartition suit les poids.
-9. Boss / équipement : un champ optionnel `equipment:{head:{id:"iron_helmet",count:1},mainhand:{id:"iron_sword",count:1}}` dans la variante s'applique au zombie ; `health` est propre à chaque variante. Sans `equipment`, le zombie garde son équipement naturel.
+### Skin zombies (not tested in game)
+Skins are shown by the **Entity Texture Features (ETF)** client mod (Fabric/NeoForge 26.3) plus the `coins-texture` resource pack. Without ETF players see a vanilla zombie (the intended fallback). The datapack only puts the zombie in the team `muerte.zs_<id>`; ETF matches it with `teams.N` in `assets/minecraft/optifine/random/entity/zombie/zombie.properties` (textures are numbered: `textures.1=2` means `zombie2.png`).
+1. `/function muerte:admin/zombie_chance {value:1000}` (100 %), then `/summon zombie` in or out of a game. Expected: `/team list` shows the zombie in `muerte.zs_enta12`; with ETF it has the Enta12 skin, without ETF it is vanilla; 100 health, normal hitbox and behaviour.
+2. It wears armor and items, despawns and dies like a normal zombie. Nothing invisible, no mannequin.
+3. `zombie_chance {value:0}`: no more skin zombies. Baby zombies and jockeys never get a skin. Rolling happens once per zombie, in or out of a game.
+4. If the skin does not show with ETF: check the ETF log and that the rule `teams.1=muerte.zs_enta12` loaded. Plan B: a `name` rule on the entity name.
+5. Several skins per player: `zskin/add {id:"enta12b",player:"Enta12",weight:1,health:100}` after adding the texture with `tools/add_zombie_skin.py enta12b <png>` in coins-texture. A player's odds are proportional to `#base + deaths` (`/scoreboard players get Enta12 muerte.zdeaths`, kept across games, not counted in test mode), split between their skins by `weight`. Register 3 players with deaths 0/10/100 and spawn ~200 zombies: the split follows the deaths.
+6. Boss / gear: `health` per skin; optional `equipment:{head:{id:"iron_helmet",count:1},mainhand:{id:"iron_sword",count:1}}` in the stored entry.
+7. `zskin/remove {id}`, `zskin/list`, `zskin/clear`, `admin/zombie_base {value:N}` (base weight, default 1).
+8. Pacte shop priest: desert cleric, team `muerte.shop_balca`; with ETF he has the Balca skin (`villager.properties`), without ETF he is a vanilla desert cleric. The Avatar shop villager is a plains cleric.
 
 ### Avatars (non testé en jeu)
 1. Admin : `/function muerte:shop/create_avatar` (bibliothécaire neige), `shop/remove` le retire. Prix : `/scoreboard players set #aprice muerte.cell N`. Au moins un `endplace/add`.

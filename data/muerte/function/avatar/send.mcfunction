@@ -1,5 +1,5 @@
-# @s = proprietaire. Son avatar est tag muerte._mine. Envoi a un Lieu de la Fin tire au hasard
-# parmi ceux enregistres (muerte:endplaces). L'avatar y reste, y compris pour les parties suivantes.
+# @s = owner. Their avatar carries the tag muerte._mine. Sends it to a random end place
+# among the registered ones (muerte:endplaces). The avatar stays there, including for later games.
 execute if entity @e[type=minecraft:zombie,tag=muerte._mine,tag=muerte.avatar_out] run title @s actionbar {"text":"Ton Avatar est deja parti.","color":"yellow"}
 execute if entity @e[type=minecraft:zombie,tag=muerte._mine,tag=muerte.avatar_out] run return 0
 execute if entity @e[type=minecraft:zombie,tag=muerte._mine,tag=muerte.av_anim] run title @s actionbar {"text":"Ton Avatar est en train de se transformer...","color":"yellow"}
