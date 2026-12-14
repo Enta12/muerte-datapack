@@ -4,8 +4,11 @@
       "trigger": "minecraft:any_block_use",
       "conditions": {
         "location": {
-          "block": {
-            "blocks": ["minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel"]
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": ["minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel"]
+            }
           }
         }
       }
