@@ -1,8 +1,10 @@
-# @s = pretre de la boutique (villageois), at @s. Le villageois reste le vrai PNJ (invisible), un mannequin
-# vanilla a la skin du resource pack (assets/muerte/textures/entity/shop/balca.png, 64x64) se place sur lui.
-# Meme principe que les zombies a skin (zskin). Le clic passe toujours par l'interaction (plus large que le mannequin).
+# @s = pretre de la boutique (villageois), at @s. Il reste un vrai villageois visible ; l'equipe
+# muerte.shop_balca est lue par ETF (coins-texture, optifine/random/entity/villager/villager.properties)
+# pour lui donner le skin Balca. Sans ETF : villageois vanilla.
+# Profession none + biome plaine : aucune couche de profession/biome ne se dessine par-dessus le skin.
 tag @s add muerte.shop_skinned
-effect give @s minecraft:invisibility infinite 0 true
-summon minecraft:mannequin ~ ~ ~ {Tags:["muerte.shop_skin","muerte.shop_skin_new"],profile:{texture:"muerte:entity/shop/balca",model:"wide"},hide_description:1b,immovable:1b,Invulnerable:1b,NoGravity:1b,Silent:1b}
-execute as @e[type=minecraft:mannequin,tag=muerte.shop_skin_new,distance=..0.5] run tp @s ~ ~ ~ ~ ~
-tag @e[type=minecraft:mannequin,tag=muerte.shop_skin_new] remove muerte.shop_skin_new
+team join muerte.shop_balca @s
+data modify entity @s VillagerData merge value {type:"minecraft:plains",profession:"minecraft:none"}
+# Migration de l'ancienne version (mannequin + villageois invisible)
+effect clear @s minecraft:invisibility
+kill @e[type=minecraft:mannequin,tag=muerte.shop_skin,distance=..2]
