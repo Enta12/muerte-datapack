@@ -110,3 +110,7 @@ scoreboard objectives add muerte.avtimer dummy
 scoreboard players set #4 muerte.zskin 4
 execute unless score $nextav muerte.zskin matches 0.. run scoreboard players set $nextav muerte.zskin 0
 execute unless score #aprice muerte.cell matches 1.. run scoreboard players set #aprice muerte.cell 3
+
+# Equipe sans collision : le zombie a skin et son mannequin ne se poussent pas (sinon deplacement saccade)
+team add muerte.zskin
+team modify muerte.zskin collisionRule never
