@@ -1,5 +1,5 @@
 # Weighted random draw of a variant. A player's chance is proportional to
-# (#base + that player's deaths on the island; default base 0 = strictly proportional), split between their skins by each skin's weight.
+# (#base + that player's score on the scoreboard Deaths; default base 0 = strictly proportional), split between their skins by each skin's weight.
 # Result: muerte:zskin v (unset when the list is empty).
 data remove storage muerte:zskin v
 data modify storage muerte:zskin rest set from storage muerte:config zombie_skins

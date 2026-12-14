@@ -94,8 +94,8 @@ scoreboard objectives add muerte.rec minecraft.custom:minecraft.play_record
 
 # ---- Skin zombies (one team per skin, read by the ETF client mod)
 scoreboard objectives add muerte.zskin dummy
-# Deaths on the island per player name, kept across games (never reset)
-scoreboard objectives add muerte.zdeaths dummy
+# Skin odds use the vanilla scoreboard "Deaths" (deathCount criterion), created here if the world has none
+scoreboard objectives add Deaths deathCount
 # Chance in per mille that a spawned zombie gets a skin, in or out of a game (do not overwrite)
 execute unless score #chance muerte.zskin matches 0.. run scoreboard players set #chance muerte.zskin 20
 # Base weight added to each player's deaths when drawing a skin (do not overwrite). Default 0:

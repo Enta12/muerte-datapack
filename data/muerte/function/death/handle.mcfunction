@@ -8,8 +8,6 @@ tag @s remove muerte.brume_death
 tag @s remove muerte.alive
 tag @s add muerte.dead
 scoreboard players set @s muerte.deaths 0
-# Compteur de morts sur l'ile (poids des zombies a skin), hors mode test
-execute unless score $dry muerte.state matches 1 run scoreboard players add @s muerte.zdeaths 1
 gamemode spectator @s
 
 # Esprit qui meurt a nouveau : tete detruite

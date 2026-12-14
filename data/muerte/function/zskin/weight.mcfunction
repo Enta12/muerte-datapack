@@ -2,7 +2,7 @@
 #   #w = (#base + deaths of the player; 1 for everyone while nobody has a death) * 1000 * weight / (sum of the weights of that player's skins)
 # so a player with several skins is no more likely than one with a single skin.
 scoreboard players set #d muerte.zskin 0
-$execute if score $(player) muerte.zdeaths matches 0.. run scoreboard players operation #d muerte.zskin = $(player) muerte.zdeaths
+$execute if score $(player) Deaths matches 0.. run scoreboard players operation #d muerte.zskin = $(player) Deaths
 scoreboard players operation #share muerte.zskin = #base muerte.zskin
 scoreboard players operation #share muerte.zskin += #d muerte.zskin
 # Nobody has any death yet: every player counts the same
