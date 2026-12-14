@@ -1,5 +1,4 @@
-# @s = zombie choisi, a sa position. Macro : $(i) = index dans muerte:config zombie_skins.
-$data modify storage muerte:zskin v set from storage muerte:config zombie_skins[$(i)]
+# @s = zombie choisi, a sa position. muerte:zskin v = variante tiree par zskin/pick.
 scoreboard players add $next muerte.zskin 1
 scoreboard players operation @s muerte.zskin = $next muerte.zskin
 tag @s add muerte.skin

@@ -289,4 +289,6 @@ Prérequis : serveur 1.21.9+ (mannequin) et `coins-texture` chargé avec `assets
 4. `zombie_chance {value:0}` : plus aucun zombie à skin. Zombie bébé et jockey : jamais de skin.
 5. Hors partie (état 0) : aucun tirage. Le tirage se fait une seule fois par zombie (tag `muerte.zrolled`).
 6. Points à vérifier : animation de marche du mannequin (téléporté chaque tick), tête qui suit, zombie converti en noyé (le mannequin disparaît, le noyé reste invisible), `/reload` en cours de partie.
-7. Autre skin : `/function muerte:zskin/add {id:"x",texture:"muerte:entity/zombie/x",model:"slim",health:60}`.
+7. Autre skin : `/function muerte:zskin/add {id:"x",player:"X",weight:1,texture:"muerte:entity/zombie/x",model:"slim",health:60}`.
+8. Poids : chaque variante pèse `weight` + morts sur l'île du joueur `player` (`/scoreboard players get Enta12 muerte.zdeaths`, cumulé entre les parties, pas en mode test). Mettre 3 variantes, `zdeaths` à 0/10/100, générer ~200 zombies : la répartition suit les poids.
+9. Boss / équipement : un champ optionnel `equipment:{head:{id:"iron_helmet",count:1},mainhand:{id:"iron_sword",count:1}}` dans la variante s'applique au zombie ; `health` est propre à chaque variante. Sans `equipment`, le zombie garde son équipement naturel.

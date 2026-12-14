@@ -7,7 +7,6 @@ execute store result score #r muerte.zskin run random value 0..999
 execute unless score #r muerte.zskin < #chance muerte.zskin run return 0
 execute store result score #n muerte.zskin run data get storage muerte:config zombie_skins
 execute unless score #n muerte.zskin matches 1.. run return 0
-execute store result score #i muerte.zskin run random value 0..1000000
-scoreboard players operation #i muerte.zskin %= #n muerte.zskin
-execute store result storage muerte:zskin arg.i int 1 run scoreboard players get #i muerte.zskin
-function muerte:zskin/spawn with storage muerte:zskin arg
+function muerte:zskin/pick
+execute unless data storage muerte:zskin v run return 0
+function muerte:zskin/spawn
