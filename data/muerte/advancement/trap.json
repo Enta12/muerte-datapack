@@ -8,12 +8,12 @@
       "text": "Piégeur"
     },
     "description": {
-      "text": "Prendre un point sur une mort-piège"
+      "text": "Prendre un point sur une mort-piège (à réclamer)"
     },
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "done": {

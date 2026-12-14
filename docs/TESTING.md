@@ -300,4 +300,8 @@ Prérequis : serveur 1.21.9+ (mannequin) et `coins-texture` chargé avec `assets
 4. Reclic : l'avatar se téléporte à un Lieu de la Fin tiré au hasard (particules/son), devient normal (IA, vulnérable), garde son équipement. Reclic : « déjà parti ». Il ne despawn pas.
 5. L'avatar survit à `admin/reset`, fin de partie, redémarrage de partie (identifiant `muerte.avatar` du joueur jamais remis à zéro). ⚠ Vérifier qu'il reste en place si son chunk est déchargé.
 6. Un participant tué par un Avatar (≤ 6 blocs, aucun joueur tueur ce tick) : kill + prime pour le propriétaire s'il participe, Succès secret « Avatar » pour la victime, sauf si la victime est le propriétaire. ⚠ Le zombie attaque aussi son propriétaire : à tester.
-7. `/trigger claim` n'a plus d'entrée Avatar (menu : Architecte, Guilde). Mode test : aucun Succès.
+7. `/trigger claim` n'a plus d'entrée Avatar (menu : Architecte, Guilde, Piege maison, Piegeur). Mode test : aucun Succès.
+
+### Trap wording and claim-only trap achievements
+- Indirect deaths with no recognised cause (the old default, wrongly shown as "piege") now print just "<player> est mort." with no reason in brackets; falls, lava, fire, drowning, Brume and explosion still print theirs.
+- **Piège maison** and **Piégeur** are no longer granted automatically (not on death, not when a trap death is claimed). They are claimable like Architecte/Avatar/Guilde: `/trigger claim` menu now has [Piege maison] and [Piegeur]; an admin validates. Both are visible in the advancement tab (category "Morts indirectes" is now visible too). Check: die with nothing around, nobody gets "Piège maison"; claim it and validate: it is granted.
