@@ -98,8 +98,9 @@ scoreboard objectives add muerte.zskin dummy
 scoreboard objectives add muerte.zdeaths dummy
 # Chance in per mille that a spawned zombie gets a skin, in or out of a game (do not overwrite)
 execute unless score #chance muerte.zskin matches 0.. run scoreboard players set #chance muerte.zskin 20
-# Base weight added to each player's deaths when drawing a skin (do not overwrite)
-execute unless score #base muerte.zskin matches 0.. run scoreboard players set #base muerte.zskin 1
+# Base weight added to each player's deaths when drawing a skin (do not overwrite). Default 0:
+# odds are strictly proportional to deaths (200 deaths vs 1 death = 200 times more likely)
+execute unless score #base muerte.zskin matches 0.. run scoreboard players set #base muerte.zskin 0
 scoreboard players set #1000 muerte.zskin 1000
 scoreboard players set #4 muerte.zskin 4
 # Registered skins: id, player (name), weight, optional health and equipment. Texture: coins-texture (ETF)
@@ -107,6 +108,9 @@ execute unless data storage muerte:config zombie_skins run data modify storage m
 # One-time migration: skins used to carry a health field (100); now health is an optional override
 execute unless data storage muerte:config zskin_v2 run data remove storage muerte:config zombie_skins[].health
 data modify storage muerte:config zskin_v2 set value 1b
+# One-time migration: the old default base weight 1 flattened the odds; strict proportionality is the default now
+execute unless data storage muerte:config zskin_v3 run scoreboard players set #base muerte.zskin 0
+data modify storage muerte:config zskin_v3 set value 1b
 function muerte:zskin/init_teams
 # Pacte shop priest team (ETF skin in coins-texture)
 team add muerte.shop_balca
