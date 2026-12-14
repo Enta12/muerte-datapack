@@ -103,10 +103,13 @@ execute unless score #base muerte.zskin matches 0.. run scoreboard players set #
 scoreboard players set #1000 muerte.zskin 1000
 scoreboard players set #4 muerte.zskin 4
 # Registered skins: id, player (name), weight, health, optional equipment. Texture: coins-texture (ETF)
-execute unless data storage muerte:config zombie_skins run data modify storage muerte:config zombie_skins set value [{id:"enta12",player:"Enta12",weight:1,health:100}]
+execute unless data storage muerte:config zombie_skins run data modify storage muerte:config zombie_skins set value [{id:"enta12",player:"Enta12",weight:1,health:100},{id:"yasuu19",player:"Yasuu19",weight:1,health:100},{id:"yasuu_lad",player:"Yasuu19",weight:1,health:100},{id:"l0knar",player:"L0knar",weight:1,health:100},{id:"nicoliche",player:"nicoliche",weight:1,health:100}]
 function muerte:zskin/init_teams
 # Pacte shop priest team (ETF skin in coins-texture)
 team add muerte.shop_balca
+# Avatar shop villager team (ETF skin in coins-texture); also covers counters created earlier
+team add muerte.shop_avatar
+team join muerte.shop_avatar @e[type=minecraft:villager,tag=muerte.shop_avatar_villager]
 
 # ---- Avatars (a zombie bought by a player at the Avatar shop); owner = muerte.avatar id; price in netherite coins
 scoreboard objectives add muerte.owner dummy
