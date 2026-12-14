@@ -101,3 +101,7 @@ execute unless score #chance muerte.zskin matches 0.. run scoreboard players set
 execute unless score $next muerte.zskin matches 0.. run scoreboard players set $next muerte.zskin 0
 # Variantes : texture = assets/<ns>/textures/<chemin>.png du resource pack (coins-texture)
 execute unless data storage muerte:config zombie_skins run data modify storage muerte:config zombie_skins set value [{id:"enta12",player:"Enta12",weight:1,texture:"muerte:entity/zombie/enta12",model:"wide",health:100}]
+
+# ---- Avatars (zombie transforme par un joueur) : proprietaire = muerte.id ; prix en pieces netherite
+scoreboard objectives add muerte.owner dummy
+execute unless score #aprice muerte.cell matches 1.. run scoreboard players set #aprice muerte.cell 3

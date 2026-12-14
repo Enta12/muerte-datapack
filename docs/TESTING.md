@@ -126,7 +126,7 @@ Test: during a running match, put a disc in a jukebox (survival, from the main h
 Each is a **heuristic** from the death position and state; the "cause" shown to players is unchanged (still claimable). Verify there are no false positives: a normal fall or a PvP death must not unlock any of them.
 
 ### 4.6 Manual claims
-`/trigger claim` shows a menu: **Architecte** (`house`, 2), **Avatar** (`avatar`, 3, killed by the special zombie), **Guilde** (`guild`, 3, formed an alliance). Each claim pings the admins (`/tag <admin> add muerte.admin`) with [Valider] [Refuser].
+`/trigger claim` shows a menu: **Architecte** (`house`, 2), **Guilde** (`guild`, 3, formed an alliance). Each claim pings the admins (`/tag <admin> add muerte.admin`) with [Valider] [Refuser].
 1. No admin online: "Aucun admin en ligne".
 2. Claim, then claim the same again: "demande deja en attente".
 3. Admin clicks Valider: the advancement is granted, the player gets the toast and coins. Refuser: refusal message, can claim again.
@@ -292,3 +292,11 @@ Prérequis : serveur 1.21.9+ (mannequin) et `coins-texture` chargé avec `assets
 7. Autre skin : `/function muerte:zskin/add {id:"x",player:"X",weight:1,texture:"muerte:entity/zombie/x",model:"slim",health:60}`.
 8. Poids : chaque variante pèse `weight` + morts sur l'île du joueur `player` (`/scoreboard players get Enta12 muerte.zdeaths`, cumulé entre les parties, pas en mode test). Mettre 3 variantes, `zdeaths` à 0/10/100, générer ~200 zombies : la répartition suit les poids.
 9. Boss / équipement : un champ optionnel `equipment:{head:{id:"iron_helmet",count:1},mainhand:{id:"iron_sword",count:1}}` dans la variante s'applique au zombie ; `health` est propre à chaque variante. Sans `equipment`, le zombie garde son équipement naturel.
+
+### Avatars (non testé en jeu)
+1. Admin : `/function muerte:shop/create_avatar` (bibliothécaire neige), `shop/remove` le retire. Prix : `/scoreboard players set #aprice muerte.cell N`.
+2. En partie, vivant, avec des pièces netherite : clic droit avec un zombie à ≤ 8 blocs → il devient « Avatar de <nom> » (skin du joueur, nom visible, particules et son d'enderman, pièces débitées). Refus (rien débité) : hors partie, mort, aucun zombie proche, nom du joueur absent de `zombie_skins`, pas assez de pièces.
+3. Acheter sur un zombie déjà à skin : l'ancien mannequin disparaît, le nouveau le remplace. Un Avatar ne peut pas être racheté.
+4. L'Avatar ne despawn pas. À > 32 blocs de son propriétaire, il se téléporte à lui (particules). `admin/reset` ou fin de partie : tous les Avatars disparaissent.
+5. Un participant tué par un Avatar (≤ 6 blocs, aucun joueur tueur ce tick) : kill + prime pour le propriétaire (chat, `muerte.kills`), Succès secret « Avatar » pour la victime, sauf si la victime est le propriétaire lui-même. ⚠ Le zombie attaque aussi son propriétaire (pas de moyen vanilla de l'en empêcher) : à tester.
+6. `/trigger claim` n'a plus d'entrée Avatar (menu : Architecte, Guilde). Mode test : aucun Succès.

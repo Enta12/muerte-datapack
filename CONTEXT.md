@@ -58,7 +58,7 @@ _Avoid_: achievement
 Succès qui ne se détecte pas (Architecte, Avatar, Guilde) : réclamé par `/trigger claim`, validé par un admin.
 
 **Avatar**:
-Zombie spécial ; se faire tuer par un avatar est un Succès manuel.
+Zombie transformé par un joueur à la Boutique des Avatars (skin de zombie du joueur, nom « Avatar de X », ne despawn pas). Ses kills reviennent à son propriétaire ; il se téléporte près de lui s'il s'éloigne. Se faire tuer par l'avatar d'un autre est un Succès secret, automatique.
 
 **Guilde**:
 Alliance spéciale entre joueurs ; en former une est un Succès manuel.

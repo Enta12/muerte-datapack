@@ -44,7 +44,7 @@ A = [
  ('resurrect', 'Résurrection', 'Revenir en Esprit grâce à un Pacte', 'minecraft:totem_of_undying', 2, False),
  ('publicenemy', 'Ennemi public', 'Prendre 3 points de morts indirectes dans une partie', 'minecraft:crossbow', 2, False),
  # Manuels
- ('avatar', 'Avatar', "Se faire tuer par un avatar (à réclamer)", 'minecraft:zombie_head', 3, False),
+ ('avatar', 'Avatar', "Se faire tuer par l'avatar d'un autre joueur", 'minecraft:zombie_head', 3, False),
  ('guild', 'Guilde', 'Former une guilde (à réclamer)', 'minecraft:white_banner', 3, False),
  # Secrets
  ('revenant', 'Revenant vainqueur', 'Gagner après être revenu en Esprit', 'minecraft:soul_lantern', 4, True),
@@ -88,8 +88,8 @@ A = [(i, t, d, ic, tier, secret or i[5:] in RARE_DISCS if i.startswith('disc_') 
      for (i, t, d, ic, tier, secret) in A]
 
 # Visibilité : presque tout est secret (caché jusqu'à l'obtention). Seul le minimum reste visible.
-# Les Succès « à réclamer » (house, avatar, guild) restent toujours visibles.
-VISIBLE = {'join', 'win', 'cat_weapons', 'cat_music', 'cat_places', 'cat_subway', 'house', 'avatar', 'guild'}
+# Les Succès « à réclamer » (house, guild) restent toujours visibles ; avatar est secret et automatique.
+VISIBLE = {'join', 'win', 'cat_weapons', 'cat_music', 'cat_places', 'cat_subway', 'house', 'guild'}
 A = [(i, t, d, ic, tier, i not in VISIBLE) for (i, t, d, ic, tier, secret) in A]
 
 # Catégories : noeuds sans pièces ni toast, accordés en silence par ach/gate/<enfant> au premier succès enfant.

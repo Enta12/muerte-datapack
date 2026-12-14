@@ -40,6 +40,7 @@ Procédure de test complète : [docs/TESTING.md](docs/TESTING.md).
 | **Colisée** | `coliseum/set_a`, `set_b`, `set_return` (retour du gagnant, optionnel), `enable`, `disable` | Les 2 premiers morts (≥ 4 participants) s'affrontent, le gagnant revient |
 | **Pacte / Esprit** | `cell/set {id}`, `cell/seal {id}` (tête de wither squelette en main), `cell/list`, `cell/clear {id}`, `shop/create`, `shop/remove` | Acheter un Pacte (3 pièces netherite), le tenir en main : à la mort il est détruit et le joueur revient en Esprit (mort directe, immédiat ; mort indirecte, dès qu'on réclame sa mort) |
 | **Zombies à skin** | `admin/zombie_chance {value:N}` (pour mille, défaut 20 = 2 %), `zskin/add {id,texture,model,health}`, `zskin/list`, `zskin/clear` | Pendant la partie, un zombie qui apparaît peut avoir un skin custom (mannequin 1.21.9+ collé sur un zombie invisible) : même comportement, équipement, beaucoup de vie. Skins dans `coins-texture` (`assets/muerte/textures/entity/zombie/`) |
+| **Avatars** | `shop/create_avatar` (comptoir, prix `#aprice muerte.cell`, défaut 3 pièces netherite), `shop/remove` | En partie, clic droit : le zombie le plus proche (≤ 8 blocs) devient ton Avatar, avec le skin de zombie portant ton nom. Impossible sans zombie proche ou sans skin. Ses kills te reviennent ; Succès secret « Avatar » automatique (plus de `/trigger claim`) |
 
 ### Admin, aide, prime de série
 
