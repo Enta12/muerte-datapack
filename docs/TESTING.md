@@ -287,9 +287,9 @@ Skins are shown by the **Entity Texture Features (ETF)** client mod (Fabric/NeoF
 2. It wears armor and items, despawns and dies like a normal zombie. Nothing invisible, no mannequin.
 3. `zombie_chance {value:0}`: no more skin zombies. Baby zombies and jockeys never get a skin. Rolling happens once per zombie, in or out of a game.
 4. If the skin does not show with ETF: check the ETF log and that the rule `teams.1=muerte.zs_enta12` loaded. Plan B: a `name` rule on the entity name.
-5. Several skins per player: `zskin/add {id:"enta12b",player:"Enta12"}` after adding the texture with `tools/add_zombie_skin.py enta12b <png>` in coins-texture. A player's odds are proportional to `#base + deaths` (`/scoreboard players get Enta12 muerte.zdeaths`, kept across games, not counted in test mode), split between their skins by `weight`. Register 3 players with deaths 0/10/100 and spawn ~200 zombies: the split follows the deaths.
+5. Several skins per player: `zskin/add {id:"enta12b",player:"Enta12"}` after adding the texture with `tools/add_zombie_skin.py enta12b <png>` in coins-texture. A player's odds are proportional to `#base + deaths` (`#base` defaults to 0: strictly proportional; while nobody has any death every player counts the same) (`/scoreboard players get Enta12 Deaths`: the vanilla `Deaths` scoreboard, deathCount criterion), split between their skins by `weight`. Register 3 players with deaths 0/10/100 and spawn ~200 zombies: the split follows the deaths.
 6. Boss / gear: normal health by default; `zskin/set_health {id:"enta12",health:100}` makes a boss, `zskin/reset_health` undoes it; optional `equipment:{head:{id:"iron_helmet",count:1},mainhand:{id:"iron_sword",count:1}}` in the stored entry.
-7. `zskin/remove {id}`, `zskin/list`, `zskin/clear`, `admin/zombie_base {value:N}` (base weight, default 1).
+7. `zskin/remove {id}`, `zskin/list`, `zskin/clear`, `admin/zombie_base {value:N}` (base weight, default 0).
 8. Pacte shop priest: desert cleric, team `muerte.shop_balca`; with ETF he has the Balca skin (`villager.properties`), without ETF he is a vanilla desert cleric. The Avatar shop villager is a plains cleric.
 
 ### Avatars (non testé en jeu)
