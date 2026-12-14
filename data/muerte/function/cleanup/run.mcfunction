@@ -76,5 +76,3 @@ kill @e[type=marker,tag=muerte.lock]
 # Barre de boss
 bossbar remove muerte:timer
 
-# Avatars : retires a la fin de la partie (le mannequin disparait avec eux)
-execute as @e[type=minecraft:zombie,tag=muerte.avatar] at @s run tp @s ~ -300 ~

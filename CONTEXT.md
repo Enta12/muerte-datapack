@@ -58,7 +58,7 @@ _Avoid_: achievement
 Succès qui ne se détecte pas (Architecte, Avatar, Guilde) : réclamé par `/trigger claim`, validé par un admin.
 
 **Avatar**:
-Zombie acheté à la Boutique des Avatars (un par joueur), à skin de zombie du joueur, nommé « Avatar de X ». Immobile dans le Hub, il ramasse l'équipement jeté devant lui ; renvoyé au prêtre, il est téléporté au Lieu de la Fin (révélé à T-10 min) et devient un zombie normal. Ses kills reviennent à son propriétaire. Se faire tuer par l'avatar d'un autre est un Succès secret, automatique.
+Zombie acheté avant la partie à la Boutique des Avatars (un par joueur), à skin de zombie du joueur, nommé « Avatar de X ». Immobile dans le Hub, il ramasse l'équipement jeté devant lui ; renvoyé au prêtre, il est téléporté à un Lieu de la Fin tiré au hasard et devient un zombie normal. Il survit aux parties suivantes. Ses kills reviennent à son propriétaire. Se faire tuer par l'avatar d'un autre est un Succès secret, automatique.
 
 **Guilde**:
 Alliance spéciale entre joueurs ; en former une est un Succès manuel.

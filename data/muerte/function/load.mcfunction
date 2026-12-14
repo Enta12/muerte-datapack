@@ -104,4 +104,7 @@ execute unless data storage muerte:config zombie_skins run data modify storage m
 
 # ---- Avatars (zombie transforme par un joueur) : proprietaire = muerte.id ; prix en pieces netherite
 scoreboard objectives add muerte.owner dummy
+# Id d'avatar du joueur (persistant, jamais reset) ; $nextav = compteur
+scoreboard objectives add muerte.avatar dummy
+execute unless score $nextav muerte.zskin matches 0.. run scoreboard players set $nextav muerte.zskin 0
 execute unless score #aprice muerte.cell matches 1.. run scoreboard players set #aprice muerte.cell 3

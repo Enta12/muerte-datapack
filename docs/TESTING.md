@@ -294,10 +294,10 @@ Prérequis : serveur 1.21.9+ (mannequin) et `coins-texture` chargé avec `assets
 9. Boss / équipement : un champ optionnel `equipment:{head:{id:"iron_helmet",count:1},mainhand:{id:"iron_sword",count:1}}` dans la variante s'applique au zombie ; `health` est propre à chaque variante. Sans `equipment`, le zombie garde son équipement naturel.
 
 ### Avatars (non testé en jeu)
-1. Admin : `/function muerte:shop/create_avatar` (bibliothécaire neige), `shop/remove` le retire. Prix : `/scoreboard players set #aprice muerte.cell N`.
-2. Participant vivant, partie en décompte ou en cours, avec des pièces netherite : clic droit sur le comptoir → un zombie « Avatar de <nom> » apparaît à tes pieds (skin de zombie, particules, son d'enderman), immobile et invulnérable. Refus sans débit : pas participant, hors partie, mort, nom absent de `zombie_skins`, pas assez de pièces. Un second achat est impossible : le clic renvoie l'avatar existant.
+1. Admin : `/function muerte:shop/create_avatar` (bibliothécaire neige), `shop/remove` le retire. Prix : `/scoreboard players set #aprice muerte.cell N`. Au moins un `endplace/add`.
+2. Avant la partie (état 0), avec des pièces netherite : clic droit → un zombie « Avatar de <nom> » apparaît à tes pieds (skin, particules, son d'enderman), immobile et invulnérable. Refus sans débit : partie en décompte/en cours/en pause, nom absent de `zombie_skins`, pas assez de pièces. Un second clic n'achète pas : il envoie l'avatar existant.
 3. Jeter casque, armure, arme à ses pieds : il les ramasse et les équipe (⚠ à vérifier : le ramassage avec `NoAI` ; sinon retirer `NoAI` et gérer l'immobilité autrement).
-4. Reclic avant T-10 min : « Lieu de la Fin pas encore révélé ». Après la révélation : l'avatar se téléporte au marqueur avec particules/son, devient normal (IA, vulnérable) et est « parti » (reclic : message). Il ne despawn pas.
-5. Fin de partie / `admin/reset` : tous les Avatars disparaissent (envoyés dans le vide), mannequin compris.
-6. Un participant tué par un Avatar (≤ 6 blocs, aucun joueur tueur ce tick) : kill + prime pour le propriétaire, Succès secret « Avatar » pour la victime, sauf si la victime est le propriétaire. ⚠ Le zombie attaque aussi son propriétaire : à tester.
+4. Reclic : l'avatar se téléporte à un Lieu de la Fin tiré au hasard (particules/son), devient normal (IA, vulnérable), garde son équipement. Reclic : « déjà parti ». Il ne despawn pas.
+5. L'avatar survit à `admin/reset`, fin de partie, redémarrage de partie (identifiant `muerte.avatar` du joueur jamais remis à zéro). ⚠ Vérifier qu'il reste en place si son chunk est déchargé.
+6. Un participant tué par un Avatar (≤ 6 blocs, aucun joueur tueur ce tick) : kill + prime pour le propriétaire s'il participe, Succès secret « Avatar » pour la victime, sauf si la victime est le propriétaire. ⚠ Le zombie attaque aussi son propriétaire : à tester.
 7. `/trigger claim` n'a plus d'entrée Avatar (menu : Architecte, Guilde). Mode test : aucun Succès.

@@ -1,17 +1,16 @@
-# @s = joueur qui clique le comptoir des Avatars (at le comptoir).
-# 1er clic : achat de SON avatar (un seul par joueur), pose pres du comptoir, immobile, il ramasse les objets jetes.
-# Clic suivant : l'avatar est envoye au Lieu de la Fin (une fois qu'il est revele).
-execute unless entity @s[tag=muerte.participant] run title @s actionbar {"text":"Reserve aux participants.","color":"red"}
-execute unless entity @s[tag=muerte.participant] run return fail
-execute unless score $match muerte.state matches 1..2 run title @s actionbar {"text":"Les Avatars ne s'achetent qu'en partie.","color":"red"}
-execute unless score $match muerte.state matches 1..2 run return fail
-execute unless entity @s[tag=muerte.alive] run title @s actionbar {"text":"Il faut etre en vie.","color":"red"}
-execute unless entity @s[tag=muerte.alive] run return fail
+# @s = joueur qui clique le comptoir des Avatars (at le comptoir), avant la partie.
+# 1er clic : achat de SON avatar (un seul par joueur, conserve entre les parties), pose pres du comptoir,
+# immobile ; il ramasse l'equipement jete. Clic suivant : il est envoye a un Lieu de la Fin tire au hasard.
+execute unless entity @s[type=player] run return fail
+execute if score $match muerte.state matches 1..3 run title @s actionbar {"text":"Les Avatars se gerent avant la partie.","color":"red"}
+execute if score $match muerte.state matches 1..3 run return fail
 
-# A-t-il deja un avatar ?
-scoreboard players operation #owner muerte.zskin = @s muerte.id
-execute as @e[type=minecraft:zombie,tag=muerte.avatar] if score @s muerte.owner = #owner muerte.zskin run tag @s add muerte._mine
+# Identifiant d'avatar persistant du joueur (muerte.avatar, jamais remis a zero)
+execute unless score @s muerte.avatar matches 1.. run scoreboard players add $nextav muerte.zskin 1
+execute unless score @s muerte.avatar matches 1.. run scoreboard players operation @s muerte.avatar = $nextav muerte.zskin
+scoreboard players operation #owner muerte.zskin = @s muerte.avatar
 scoreboard players set #sent muerte.zskin 0
+execute as @e[type=minecraft:zombie,tag=muerte.avatar] if score @s muerte.owner = #owner muerte.zskin run tag @s add muerte._mine
 execute if entity @e[type=minecraft:zombie,tag=muerte._mine] run scoreboard players set #sent muerte.zskin 1
 execute if score #sent muerte.zskin matches 1 run function muerte:avatar/send
 tag @e[type=minecraft:zombie,tag=muerte._mine] remove muerte._mine
@@ -33,4 +32,4 @@ execute store result storage muerte:temp sale.price int 1 run scoreboard players
 function muerte:shop/pay with storage muerte:temp sale
 
 execute at @s run function muerte:avatar/create with storage muerte:zskin av
-title @s actionbar {"text":"Ton Avatar est la. Jette-lui de l'equipement, reparle au pretre pour l'envoyer au Lieu de la Fin.","color":"light_purple"}
+title @s actionbar {"text":"Ton Avatar est la. Jette-lui de l'equipement, reparle au pretre pour l'envoyer sur l'ile.","color":"light_purple"}
