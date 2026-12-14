@@ -118,5 +118,6 @@ execute if score $match muerte.state matches 2 as @e[type=minecraft:zombie,tag=!
 execute as @e[type=minecraft:zombie,tag=muerte.skin] at @s run function muerte:zskin/follow
 execute as @e[type=minecraft:mannequin,tag=muerte.zskin_m] run function muerte:zskin/check
 
-# ---------------- Avatars : comptoir (achat, puis envoi au Lieu de la Fin)
+# ---------------- Avatars : comptoir (achat, puis envoi au Lieu de la Fin), transformation animee
+execute as @e[type=minecraft:zombie,tag=muerte.av_anim] at @s run function muerte:avatar/anim
 execute as @e[type=minecraft:interaction,tag=muerte.shop_avatar] at @s if data entity @s interaction run function muerte:avatar/click

@@ -106,5 +106,7 @@ execute unless data storage muerte:config zombie_skins run data modify storage m
 scoreboard objectives add muerte.owner dummy
 # Id d'avatar du joueur (persistant, jamais reset) ; $nextav = compteur
 scoreboard objectives add muerte.avatar dummy
+scoreboard objectives add muerte.avtimer dummy
+scoreboard players set #4 muerte.zskin 4
 execute unless score $nextav muerte.zskin matches 0.. run scoreboard players set $nextav muerte.zskin 0
 execute unless score #aprice muerte.cell matches 1.. run scoreboard players set #aprice muerte.cell 3

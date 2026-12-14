@@ -295,7 +295,7 @@ Prérequis : serveur 1.21.9+ (mannequin) et `coins-texture` chargé avec `assets
 
 ### Avatars (non testé en jeu)
 1. Admin : `/function muerte:shop/create_avatar` (bibliothécaire neige), `shop/remove` le retire. Prix : `/scoreboard players set #aprice muerte.cell N`. Au moins un `endplace/add`.
-2. Avant la partie (état 0), avec des pièces netherite : clic droit → un zombie « Avatar de <nom> » apparaît à tes pieds (skin, particules, son d'enderman), immobile et invulnérable. Refus sans débit : partie en décompte/en cours/en pause, nom absent de `zombie_skins`, pas assez de pièces. Un second clic n'achète pas : il envoie l'avatar existant.
+2. Avant la partie (état 0), avec des pièces netherite : clic droit → un zombie « Avatar de <nom> » apparaît à tes pieds, immobile et invulnérable. Il se transforme pendant 3 s façon zombie villageois guéri (tremble, particules de sorcière, sons de guérison), puis son skin apparaît (totem, son de fin de guérison). Pendant ce temps, le renvoyer au prêtre dit d'attendre. Refus sans débit : partie en décompte/en cours/en pause, nom absent de `zombie_skins`, pas assez de pièces. Un second clic n'achète pas : il envoie l'avatar existant.
 3. Jeter casque, armure, arme à ses pieds : il les ramasse et les équipe (⚠ à vérifier : le ramassage avec `NoAI` ; sinon retirer `NoAI` et gérer l'immobilité autrement).
 4. Reclic : l'avatar se téléporte à un Lieu de la Fin tiré au hasard (particules/son), devient normal (IA, vulnérable), garde son équipement. Reclic : « déjà parti ». Il ne despawn pas.
 5. L'avatar survit à `admin/reset`, fin de partie, redémarrage de partie (identifiant `muerte.avatar` du joueur jamais remis à zéro). ⚠ Vérifier qu'il reste en place si son chunk est déchargé.
