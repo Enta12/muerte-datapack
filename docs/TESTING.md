@@ -280,3 +280,13 @@ With an indirect death (e.g. `/kill` yourself) and another player alive: click "
 
 ### Help text and admin message
 `/trigger help` no longer lists a `/trigger pact` (it never existed: the Pacte works from the item held in hand). It describes the Pact of Balca and lists all claimable achievements. With nobody tagged admin, `/trigger claim` now says how to become one: `/function muerte:admin/me` (op) or `/tag <name> add muerte.admin`.
+
+### Zombies à skin (non testé en jeu)
+Prérequis : serveur 1.21.9+ (mannequin) et `coins-texture` chargé avec `assets/muerte/textures/entity/zombie/enta12.png`.
+1. `/function muerte:admin/zombie_chance {value:1000}` (100 %), lancer une partie (`admin/test`), faire apparaître un zombie (`/summon zombie`). Attendu : un zombie invisible avec un mannequin au skin Enta12 qui le suit (position, orientation), sans nom ni « NPC » affiché.
+2. Les coups touchent bien le zombie (hitbox ×1,1) ; il a 100 PV. Il porte armure et objets (ils s'affichent par-dessus le mannequin). Il brûle au soleil sans casque.
+3. Le tuer, `/kill`, ou le laisser despawn : le mannequin disparaît au tick suivant. Aucun mannequin orphelin (`/execute as @e[type=mannequin] run say`).
+4. `zombie_chance {value:0}` : plus aucun zombie à skin. Zombie bébé et jockey : jamais de skin.
+5. Hors partie (état 0) : aucun tirage. Le tirage se fait une seule fois par zombie (tag `muerte.zrolled`).
+6. Points à vérifier : animation de marche du mannequin (téléporté chaque tick), tête qui suit, zombie converti en noyé (le mannequin disparaît, le noyé reste invisible), `/reload` en cours de partie.
+7. Autre skin : `/function muerte:zskin/add {id:"x",texture:"muerte:entity/zombie/x",model:"slim",health:60}`.

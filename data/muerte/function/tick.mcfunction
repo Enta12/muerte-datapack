@@ -109,3 +109,8 @@ execute as @a[tag=muerte.participant,scores={muerte.id=1..}] run function muerte
 execute store result score #g muerte.coli run time query gametime
 scoreboard players operation #g muerte.coli %= #20 muerte.coli
 execute if score #g muerte.coli matches 0 as @a run function muerte:pact/refresh
+
+# ---------------- Zombies a skin (mannequin attache a un zombie invisible)
+execute if score $match muerte.state matches 2 as @e[type=minecraft:zombie,tag=!muerte.zrolled] at @s run function muerte:zskin/roll
+execute as @e[type=minecraft:zombie,tag=muerte.skin] at @s run function muerte:zskin/follow
+execute as @e[type=minecraft:mannequin,tag=muerte.zskin_m] run function muerte:zskin/check

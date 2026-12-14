@@ -91,3 +91,11 @@ scoreboard objectives add muerte.tnt_t dummy
 scoreboard objectives add muerte.odd dummy
 scoreboard objectives add muerte.fw_t dummy
 scoreboard objectives add muerte.rec minecraft.custom:minecraft.play_record
+
+# ---- Zombies a skin (mannequin 1.21.9+ attache a un zombie invisible)
+scoreboard objectives add muerte.zskin dummy
+# Probabilite en pour mille, par zombie qui apparait en partie (ne pas ecraser)
+execute unless score #chance muerte.zskin matches 0.. run scoreboard players set #chance muerte.zskin 20
+execute unless score $next muerte.zskin matches 0.. run scoreboard players set $next muerte.zskin 0
+# Variantes : texture = assets/<ns>/textures/<chemin>.png du resource pack (coins-texture)
+execute unless data storage muerte:config zombie_skins run data modify storage muerte:config zombie_skins set value [{id:"enta12",texture:"muerte:entity/zombie/enta12",model:"wide",health:100}]
