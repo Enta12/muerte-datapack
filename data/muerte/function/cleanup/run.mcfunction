@@ -75,3 +75,4 @@ kill @e[type=marker,tag=muerte.lock]
 
 # Barre de boss
 bossbar remove muerte:timer
+

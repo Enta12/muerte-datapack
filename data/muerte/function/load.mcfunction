@@ -91,3 +91,22 @@ scoreboard objectives add muerte.tnt_t dummy
 scoreboard objectives add muerte.odd dummy
 scoreboard objectives add muerte.fw_t dummy
 scoreboard objectives add muerte.rec minecraft.custom:minecraft.play_record
+
+# ---- Zombies a skin (mannequin 1.21.9+ attache a un zombie invisible)
+scoreboard objectives add muerte.zskin dummy
+# Morts sur l'ile par joueur (nom), cumulees entre les parties : ne pas reset
+scoreboard objectives add muerte.zdeaths dummy
+# Probabilite en pour mille, par zombie qui apparait en partie (ne pas ecraser)
+execute unless score #chance muerte.zskin matches 0.. run scoreboard players set #chance muerte.zskin 20
+execute unless score $next muerte.zskin matches 0.. run scoreboard players set $next muerte.zskin 0
+# Variantes : texture = assets/<ns>/textures/<chemin>.png du resource pack (coins-texture)
+execute unless data storage muerte:config zombie_skins run data modify storage muerte:config zombie_skins set value [{id:"enta12",player:"Enta12",weight:1,texture:"muerte:entity/zombie/enta12",model:"wide",health:100}]
+
+# ---- Avatars (zombie transforme par un joueur) : proprietaire = muerte.id ; prix en pieces netherite
+scoreboard objectives add muerte.owner dummy
+# Id d'avatar du joueur (persistant, jamais reset) ; $nextav = compteur
+scoreboard objectives add muerte.avatar dummy
+scoreboard objectives add muerte.avtimer dummy
+scoreboard players set #4 muerte.zskin 4
+execute unless score $nextav muerte.zskin matches 0.. run scoreboard players set $nextav muerte.zskin 0
+execute unless score #aprice muerte.cell matches 1.. run scoreboard players set #aprice muerte.cell 3

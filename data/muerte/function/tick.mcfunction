@@ -35,6 +35,9 @@ execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,scores={mu
 # Cause (chute / lave / feu / …) pour le message de reclaim uniquement
 execute if score $match muerte.state matches 2 as @a[tag=muerte.died_now] run function muerte:death/detect_cause
 
+# Mort causee par un Avatar : kill pour son proprietaire, Succes secret pour la victime
+execute if score $match muerte.state matches 2 unless entity @a[scores={muerte.pk=1..}] as @a[tag=muerte.died_now,tag=!muerte.kill_taken] at @s run function muerte:avatar/credit
+
 # Kills directs d'abord : si Minecraft crédite un tueur (pk), c'est un kill
 # (arme flamme / Fire Aspect inclus — pas de reclaim)
 execute if score $match muerte.state matches 2 as @a[tag=muerte.participant,tag=!muerte.duelist,scores={muerte.pk=1..}] run function muerte:kill/direct
@@ -109,3 +112,12 @@ execute as @a[tag=muerte.participant,scores={muerte.id=1..}] run function muerte
 execute store result score #g muerte.coli run time query gametime
 scoreboard players operation #g muerte.coli %= #20 muerte.coli
 execute if score #g muerte.coli matches 0 as @a run function muerte:pact/refresh
+
+# ---------------- Zombies a skin (mannequin attache a un zombie invisible)
+execute if score $match muerte.state matches 2 as @e[type=minecraft:zombie,tag=!muerte.zrolled] at @s run function muerte:zskin/roll
+execute as @e[type=minecraft:zombie,tag=muerte.skin] at @s run function muerte:zskin/follow
+execute as @e[type=minecraft:mannequin,tag=muerte.zskin_m] run function muerte:zskin/check
+
+# ---------------- Avatars : comptoir (achat, puis envoi au Lieu de la Fin), transformation animee
+execute as @e[type=minecraft:zombie,tag=muerte.av_anim] at @s run function muerte:avatar/anim
+execute as @e[type=minecraft:interaction,tag=muerte.shop_avatar] at @s if data entity @s interaction run function muerte:avatar/click

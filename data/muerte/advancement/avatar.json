@@ -8,12 +8,12 @@
       "text": "Avatar"
     },
     "description": {
-      "text": "Se faire tuer par un avatar (à réclamer)"
+      "text": "Se faire tuer par l'avatar d'un autre joueur"
     },
     "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "done": {
