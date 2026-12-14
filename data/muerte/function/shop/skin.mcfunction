@@ -1,10 +1,9 @@
-# @s = pretre de la boutique (villageois), at @s. Il reste un vrai villageois visible ; l'equipe
-# muerte.shop_balca est lue par ETF (coins-texture, optifine/random/entity/villager/villager.properties)
-# pour lui donner le skin Balca. Sans ETF : villageois vanilla.
-# Profession none + biome plaine : aucune couche de profession/biome ne se dessine par-dessus le skin.
-tag @s add muerte.shop_skinned
+# @s = Pacte shop priest (villager), at @s. He stays a real, visible desert cleric: the team
+# muerte.shop_balca is read by ETF (coins-texture, optifine/random/entity/villager/villager.properties)
+# to give him the Balca skin. Without ETF he is a vanilla desert cleric.
+tag @s add muerte.shop_skin2
 team join muerte.shop_balca @s
-data modify entity @s VillagerData merge value {type:"minecraft:plains",profession:"minecraft:none"}
-# Migration de l'ancienne version (mannequin + villageois invisible)
+data modify entity @s VillagerData merge value {type:"minecraft:desert",profession:"minecraft:cleric"}
+# Clean-up of the earlier mannequin version (invisible villager + mannequin)
 effect clear @s minecraft:invisibility
 kill @e[type=minecraft:mannequin,tag=muerte.shop_skin,distance=..2]

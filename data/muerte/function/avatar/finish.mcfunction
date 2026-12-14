@@ -1,4 +1,4 @@
-# @s = avatar dont l'animation est finie (at @s) : il rejoint l'equipe de sa variante (skin ETF)
+# @s = avatar whose animation is over (at @s): joins the team of its skin (ETF applies it)
 tag @s remove muerte.av_anim
 scoreboard players reset @s muerte.avtimer
 data remove storage muerte:zskin v

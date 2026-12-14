@@ -1,2 +1,2 @@
-# Macro : $(id) de la variante achetee, retenu en tag le temps de l'animation
+# Macro: $(id) of the bought skin, kept as a tag while the animation runs
 $tag @s add muerte.av.$(id)

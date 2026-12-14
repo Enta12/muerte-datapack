@@ -1,2 +1,2 @@
-# Macro : dim x y z d'un Lieu de la Fin
+# Macro: dim x y z of an end place
 $execute in $(dim) run tp @s $(x) $(y) $(z)

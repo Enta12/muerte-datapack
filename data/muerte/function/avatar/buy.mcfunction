@@ -1,11 +1,11 @@
-# @s = joueur qui clique le comptoir des Avatars (at le comptoir), avant la partie.
-# 1er clic : achat de SON avatar (un seul par joueur, conserve entre les parties), pose pres du comptoir,
-# immobile ; il ramasse l'equipement jete. Clic suivant : il est envoye a un Lieu de la Fin tire au hasard.
+# @s = player clicking the Avatar shop counter (at the counter), before a game.
+# First click: buy YOUR avatar (one per player, kept across games); it appears next to the counter,
+# standing still and picking up dropped gear. Next click: it is sent to a random end place.
 execute unless entity @s[type=player] run return fail
 execute if score $match muerte.state matches 1..3 run title @s actionbar {"text":"Les Avatars se gerent avant la partie.","color":"red"}
 execute if score $match muerte.state matches 1..3 run return fail
 
-# Identifiant d'avatar persistant du joueur (muerte.avatar, jamais remis a zero)
+# Persistent avatar id of the player (muerte.avatar, never reset)
 execute unless score @s muerte.avatar matches 1.. run scoreboard players add $nextav muerte.zskin 1
 execute unless score @s muerte.avatar matches 1.. run scoreboard players operation @s muerte.avatar = $nextav muerte.zskin
 scoreboard players operation #owner muerte.zskin = @s muerte.avatar
@@ -16,7 +16,7 @@ execute if score #sent muerte.zskin matches 1 run function muerte:avatar/send
 tag @e[type=minecraft:zombie,tag=muerte._mine] remove muerte._mine
 execute if score #sent muerte.zskin matches 1 run return 0
 
-# Achat. Skin : la variante dont `player` est le nom de l'acheteur
+# Purchase. Skin: the registered skin whose `player` is the buyer's name (several skins: the first one)
 data remove storage muerte:zskin av
 data modify storage muerte:zskin rest set from storage muerte:config zombie_skins
 execute if data storage muerte:zskin rest[0] run function muerte:avatar/find

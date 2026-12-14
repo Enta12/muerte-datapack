@@ -92,30 +92,26 @@ scoreboard objectives add muerte.odd dummy
 scoreboard objectives add muerte.fw_t dummy
 scoreboard objectives add muerte.rec minecraft.custom:minecraft.play_record
 
-# ---- Zombies a skin (equipe par variante, lue par ETF cote client)
+# ---- Skin zombies (one team per skin, read by the ETF client mod)
 scoreboard objectives add muerte.zskin dummy
-# Morts sur l'ile par joueur (nom), cumulees entre les parties : ne pas reset
+# Deaths on the island per player name, kept across games (never reset)
 scoreboard objectives add muerte.zdeaths dummy
-# Probabilite en pour mille, par zombie qui apparait en partie (ne pas ecraser)
+# Chance in per mille that a spawned zombie gets a skin, in or out of a game (do not overwrite)
 execute unless score #chance muerte.zskin matches 0.. run scoreboard players set #chance muerte.zskin 20
-execute unless score $next muerte.zskin matches 0.. run scoreboard players set $next muerte.zskin 0
-# Variantes : id, player (nom du joueur), weight, health, equipment optionnel. Texture : ETF dans coins-texture
+# Base weight added to each player's deaths when drawing a skin (do not overwrite)
+execute unless score #base muerte.zskin matches 0.. run scoreboard players set #base muerte.zskin 1
+scoreboard players set #1000 muerte.zskin 1000
+scoreboard players set #4 muerte.zskin 4
+# Registered skins: id, player (name), weight, health, optional equipment. Texture: coins-texture (ETF)
 execute unless data storage muerte:config zombie_skins run data modify storage muerte:config zombie_skins set value [{id:"enta12",player:"Enta12",weight:1,health:100}]
+function muerte:zskin/init_teams
+# Pacte shop priest team (ETF skin in coins-texture)
+team add muerte.shop_balca
 
-# ---- Avatars (zombie transforme par un joueur) : proprietaire = muerte.id ; prix en pieces netherite
+# ---- Avatars (a zombie bought by a player at the Avatar shop); owner = muerte.avatar id; price in netherite coins
 scoreboard objectives add muerte.owner dummy
-# Id d'avatar du joueur (persistant, jamais reset) ; $nextav = compteur
+# Per-player avatar id (persistent, never reset); $nextav is the counter
 scoreboard objectives add muerte.avatar dummy
 scoreboard objectives add muerte.avtimer dummy
-scoreboard players set #4 muerte.zskin 4
 execute unless score $nextav muerte.zskin matches 0.. run scoreboard players set $nextav muerte.zskin 0
 execute unless score #aprice muerte.cell matches 1.. run scoreboard players set #aprice muerte.cell 3
-
-# Equipes ETF des variantes par defaut (une equipe par variante : muerte.zs_<id>)
-team add muerte.zs_enta12
-# Migration : anciens mannequins / zombies invisibles de la version mannequin
-kill @e[type=minecraft:mannequin,tag=muerte.zskin_m]
-effect clear @e[type=minecraft:zombie,tag=muerte.skin] minecraft:invisibility
-attribute @e[type=minecraft:zombie,tag=muerte.skin] minecraft:scale base reset
-
-team add muerte.shop_balca

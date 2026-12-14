@@ -1,5 +1,6 @@
-# Tire une variante au hasard, ponderee : poids = weight + morts du joueur `player` sur l'ile
-# (muerte.zdeaths, cumule entre les parties). Resultat : muerte:zskin v (vide si liste vide).
+# Weighted random draw of a variant. A player's chance is proportional to
+# (#base + that player's deaths on the island), split between their skins by each skin's weight.
+# Result: muerte:zskin v (unset when the list is empty).
 data remove storage muerte:zskin v
 data modify storage muerte:zskin rest set from storage muerte:config zombie_skins
 scoreboard players set #total muerte.zskin 0
