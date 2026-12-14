@@ -3,7 +3,7 @@ $execute if entity @s[advancements={muerte:$(ach)=true}] run tellraw @s {"text":
 $execute if entity @s[advancements={muerte:$(ach)=true}] run return fail
 $execute if entity @s[tag=muerte.cp_$(ach)] run tellraw @s {"text":"[Succes] Ta demande est deja en attente.","color":"yellow"}
 $execute if entity @s[tag=muerte.cp_$(ach)] run return fail
-execute unless entity @a[tag=muerte.admin] run tellraw @s {"text":"[Succes] Aucun admin en ligne : reessaie plus tard.","color":"red"}
+execute unless entity @a[tag=muerte.admin] run tellraw @s [{"text":"[Succes] Aucun admin en ligne pour valider. ","color":"red"},{"text":"Un op doit se declarer admin : /function muerte:admin/me (ou /tag <pseudo> add muerte.admin).","color":"gray"}]
 execute unless entity @a[tag=muerte.admin] run return fail
 
 execute unless score @s muerte.id matches 1.. run function muerte:death/assign_id

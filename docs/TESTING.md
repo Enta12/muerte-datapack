@@ -9,7 +9,7 @@ Everything here is checked in game: a datapack has no unit tests. Run these in o
 1. Put `coin-datapack` and `muerte-datapack` (this branch) in the world's `datapacks/`. Resource pack optional.
 2. `/reload`. Expected: no red error in the server log. `/datapack list` shows both enabled.
 3. `/scoreboard objectives list` includes: `muerte.fog`, `muerte.coli`, `muerte.cell`, `muerte.lease`, `muerte.gen`, `muerte.ach_coins`, `muerte.odd`, `muerte.rec`, `muerte.wins`, `muerte.lang`, `muerte.bonus`, and the triggers `claim`, `help`, `invisible`, `reclaim`, `endtp`.
-4. Make yourself an admin for chat buttons: `/tag <you> add muerte.admin`. Make yourself op.
+4. Make yourself an admin for chat buttons: `/function muerte:admin/me` (or `/tag <you> add muerte.admin`; `admin/not_me` removes it). Make yourself op.
 5. You need at least 2 players for most tests, and **4** for the Colisée. Solo shortcuts exist (they are called out below). Handy cheats:
    - Enrol yourself: `/function muerte:join/player {color:"FF8800"}`
    - Skip the clock: `/scoreboard players set $time muerte.time 12100` (10 min left is 12000), `... 100` (almost over), `... 68500` (inside the first 3 minutes).
@@ -126,7 +126,7 @@ Test: during a running match, put a disc in a jukebox (survival, from the main h
 Each is a **heuristic** from the death position and state; the "cause" shown to players is unchanged (still claimable). Verify there are no false positives: a normal fall or a PvP death must not unlock any of them.
 
 ### 4.6 Manual claims
-`/trigger claim` shows a menu: **Architecte** (`house`, 2), **Avatar** (`avatar`, 3, killed by the special zombie), **Guilde** (`guild`, 3, formed an alliance). Each claim pings the admins (`/tag <admin> add muerte.admin`) with [Valider] [Refuser].
+`/trigger claim` shows a menu: **Architecte** (`house`, 2), **Guilde** (`guild`, 3, formed an alliance). Each claim pings the admins (`/tag <admin> add muerte.admin`) with [Valider] [Refuser].
 1. No admin online: "Aucun admin en ligne".
 2. Claim, then claim the same again: "demande deja en attente".
 3. Admin clicks Valider: the advancement is granted, the player gets the toast and coins. Refuser: refusal message, can claim again.
@@ -191,7 +191,7 @@ Using the Pacte (match with 2+ players, you enrolled). The Pacte must be **in a 
    - Pacte in the offhand: works.
    - **Only two participants** (`$count` 2): dying with the Pacte gives "Balca se detourne : a deux, nul esprit ne revient", no Esprit, and the Pacte is **not** consumed.
    - **Refresh outside matches / outside the hand:** after a match ends, any Pacte in a player's inventory (not only in hand) switches to the new seal state within 1 s (lore line and model). **Dead Pactes are never left looking alive:** a Pacte whose lease ended (or whose cell was re-sold) in a player's inventory is replaced within 1 s by an inert **Sceau brisé** (gray name, "Le serment de Balca est rompu"; it does nothing). The same replacement happens in a **chest, trapped chest or barrel** (including double chests) the moment a player opens it, so the dead Pacte already shows as Sceau brisé when the GUI is on screen (check: put a Pacte in a chest, let its lease run out, open the chest: it must read Sceau brisé; if it shows the old Pacte for one frame, report it). A merely out-of-date but still valid Pacte in a chest keeps its old state line until it enters an inventory. Not possible from a datapack: refreshing items in chests that nobody opens, or on hover. The cell's lease drops by itself at each real match end, so a forgotten Pacte never locks a cell for more than 4 matches.
-   - Holding the Pacte at match start prints a short role-play line and updates the item's state line/model: new → "Sceau neuf" (4 matches left), then "Sceau fissuré", "Sceau effrité", "Sceau mourant" ("c'est sa derniere partie") after each match. Models come from `muerte:config pact_models` (totem by default; `/function muerte:pact/use_pack` switches to the placeholder textures in `resourcepack/`, to be merged into the coins texture pack).
+   - Holding the Pacte at match start prints a short role-play line and updates the item's state line/model: new → "Sceau neuf" (4 matches left), then "Sceau fissuré", "Sceau effrité", "Sceau mourant" ("c'est sa derniere partie") after each match. Models come from `muerte:config pact_models` (totem by default; `/function muerte:pact/use_pack` switches to the Pacte textures that live in the coins texture pack (`Enta12/coins-texture`, `assets/muerte/`)).
    - The spirit dies again: skull destroyed (no drop), becomes a normal spectator.
    - Two Pacte holders dying on the same tick: each uses their own cell.
    - Last normal player + a spirit alive: the normal player is considered the last survivor and `muerte:end` accepts them; the spirit doesn't block the end, and can't win at the end place.
@@ -277,6 +277,30 @@ Every second each player costs one inventory check unless they carry a Pacte; on
 
 ### Reclaim: never your own death
 With an indirect death (e.g. `/kill` yourself) and another player alive: click "[Reclamer le point]" or `/trigger reclaim` as the dead player. Expected: "Tu ne peux pas reclamer ta propre mort", no kill point, no Esprit return (even with a Pacte waiting). With two indirect deaths A (older) and B, A clicking claims B's death (never A's own), and vice versa.
+
+### Help text and admin message
+`/trigger help` no longer lists a `/trigger pact` (it never existed: the Pacte works from the item held in hand). It describes the Pact of Balca and lists all claimable achievements. With nobody tagged admin, `/trigger claim` now says how to become one: `/function muerte:admin/me` (op) or `/tag <name> add muerte.admin`.
+
+### Zombies à skin (non testé en jeu)
+Prérequis : serveur 1.21.9+ (mannequin) et `coins-texture` chargé avec `assets/muerte/textures/entity/zombie/enta12.png`.
+1. `/function muerte:admin/zombie_chance {value:1000}` (100 %), lancer une partie (`admin/test`), faire apparaître un zombie (`/summon zombie`). Attendu : un zombie invisible avec un mannequin au skin Enta12 qui le suit (position, orientation), sans nom ni « NPC » affiché.
+2. Les coups touchent bien le zombie (hitbox ×1,1) ; il a 100 PV. Il porte armure et objets (ils s'affichent par-dessus le mannequin). Il brûle au soleil sans casque.
+3. Le tuer, `/kill`, ou le laisser despawn : le mannequin disparaît au tick suivant. Aucun mannequin orphelin (`/execute as @e[type=mannequin] run say`).
+4. `zombie_chance {value:0}` : plus aucun zombie à skin. Zombie bébé et jockey : jamais de skin.
+5. Hors partie (état 0) : aucun tirage. Le tirage se fait une seule fois par zombie (tag `muerte.zrolled`).
+6. Points à vérifier : animation de marche du mannequin (téléporté chaque tick), tête qui suit, zombie converti en noyé (le mannequin disparaît, le noyé reste invisible), `/reload` en cours de partie.
+7. Autre skin : `/function muerte:zskin/add {id:"x",player:"X",weight:1,texture:"muerte:entity/zombie/x",model:"slim",health:60}`.
+8. Poids : chaque variante pèse `weight` + morts sur l'île du joueur `player` (`/scoreboard players get Enta12 muerte.zdeaths`, cumulé entre les parties, pas en mode test). Mettre 3 variantes, `zdeaths` à 0/10/100, générer ~200 zombies : la répartition suit les poids.
+9. Boss / équipement : un champ optionnel `equipment:{head:{id:"iron_helmet",count:1},mainhand:{id:"iron_sword",count:1}}` dans la variante s'applique au zombie ; `health` est propre à chaque variante. Sans `equipment`, le zombie garde son équipement naturel.
+
+### Avatars (non testé en jeu)
+1. Admin : `/function muerte:shop/create_avatar` (bibliothécaire neige), `shop/remove` le retire. Prix : `/scoreboard players set #aprice muerte.cell N`. Au moins un `endplace/add`.
+2. Avant la partie (état 0), avec des pièces netherite : clic droit → un zombie « Avatar de <nom> » apparaît à tes pieds, immobile et invulnérable. Il se transforme pendant 3 s façon zombie villageois guéri (tremble, particules de sorcière, sons de guérison), puis son skin apparaît (totem, son de fin de guérison). Pendant ce temps, le renvoyer au prêtre dit d'attendre. Refus sans débit : partie en décompte/en cours/en pause, nom absent de `zombie_skins`, pas assez de pièces. Un second clic n'achète pas : il envoie l'avatar existant.
+3. Jeter casque, armure, arme à ses pieds : il les ramasse et les équipe (⚠ à vérifier : le ramassage avec `NoAI` ; sinon retirer `NoAI` et gérer l'immobilité autrement).
+4. Reclic : l'avatar se téléporte à un Lieu de la Fin tiré au hasard (particules/son), devient normal (IA, vulnérable), garde son équipement. Reclic : « déjà parti ». Il ne despawn pas.
+5. L'avatar survit à `admin/reset`, fin de partie, redémarrage de partie (identifiant `muerte.avatar` du joueur jamais remis à zéro). ⚠ Vérifier qu'il reste en place si son chunk est déchargé.
+6. Un participant tué par un Avatar (≤ 6 blocs, aucun joueur tueur ce tick) : kill + prime pour le propriétaire s'il participe, Succès secret « Avatar » pour la victime, sauf si la victime est le propriétaire. ⚠ Le zombie attaque aussi son propriétaire : à tester.
+7. `/trigger claim` n'a plus d'entrée Avatar (menu : Architecte, Guilde, Piege maison, Piegeur). Mode test : aucun Succès.
 
 ### Trap wording and claim-only trap achievements
 - Indirect deaths with no recognised cause (the old default, wrongly shown as "piege") now print just "<player> est mort." with no reason in brackets; falls, lava, fire, drowning, Brume and explosion still print theirs.
