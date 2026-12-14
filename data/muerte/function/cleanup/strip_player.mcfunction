@@ -24,6 +24,8 @@ tag @s remove muerte._s
 tag @s remove muerte._me
 tag @s remove muerte._ktarget
 tag @s remove muerte.alive
+tag @s remove muerte.place_armed
+tag @s remove muerte.pl_near
 tag @s remove muerte.dead
 tag @s remove muerte.died_now
 tag @s remove muerte.kill_taken
