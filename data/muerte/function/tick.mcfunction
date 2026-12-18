@@ -115,9 +115,6 @@ execute store result score #g muerte.coli run time query gametime
 scoreboard players operation #g muerte.coli %= #20 muerte.coli
 execute if score #g muerte.coli matches 0 as @a run function muerte:pact/refresh
 
-# ---------------- Skin zombies (team muerte.zs_<id> read by the ETF client mod); rolled at any time
-execute as @e[type=minecraft:zombie,tag=!muerte.zrolled] at @s run function muerte:zskin/roll
-
 # ---------------- Avatars: shop counter (buy, then send to an end place), transformation animation
 execute as @e[type=minecraft:zombie,tag=muerte.av_anim] at @s run function muerte:avatar/anim
 execute as @e[type=minecraft:interaction,tag=muerte.shop_avatar] at @s if data entity @s interaction run function muerte:avatar/click
