@@ -5,3 +5,4 @@ $execute if items entity @s weapon.offhand minecraft:echo_shard[minecraft:custom
 $clear @s minecraft:echo_shard[minecraft:custom_data~{muerte_pact:1b,muerte_cell:$(n),muerte_serial:$(s)}] 1
 function muerte:pact/fill_state with storage muerte:temp sale
 function muerte:shop/give with storage muerte:temp sale
+playsound minecraft:entity.item.break player @s ~ ~ ~ 1 1
