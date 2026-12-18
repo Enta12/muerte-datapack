@@ -18,7 +18,7 @@ execute if score #sent muerte.zskin matches 1 run return 0
 
 # Purchase. Skin: the registered skin whose `player` is the buyer's name (several skins: the first one)
 data remove storage muerte:zskin av
-data modify storage muerte:zskin rest set from storage zskin:config skins
+data modify storage muerte:zskin rest set from storage zskin:config skins[{mob:"minecraft:zombie"}]
 execute if data storage muerte:zskin rest[0] run function muerte:avatar/find
 execute unless data storage muerte:zskin av run title @s actionbar {"text":"Impossible : tu n'as pas de skin de zombie.","color":"red"}
 execute unless data storage muerte:zskin av run playsound minecraft:entity.villager.no master @s ~ ~ ~ 1 1
