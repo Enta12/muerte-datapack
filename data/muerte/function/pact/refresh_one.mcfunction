@@ -18,3 +18,4 @@ function muerte:pact/clear_cell with storage muerte:temp sale
 execute if score #ok muerte.cell matches 1.. run function muerte:pact/fill_state with storage muerte:temp sale
 execute if score #ok muerte.cell matches 1.. run function muerte:shop/give with storage muerte:temp sale
 function muerte:pact/give_dead with storage muerte:temp sale
+playsound minecraft:entity.item.break player @s ~ ~ ~ 1 0.8

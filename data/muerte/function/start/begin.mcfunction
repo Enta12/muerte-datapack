@@ -43,6 +43,7 @@ tag @a remove muerte.duelist
 tag @a remove muerte.pact
 tag @a remove muerte.pact_wait
 tag @a remove muerte.pact_tp
+execute as @a[tag=muerte.participant] run function muerte:pact/refresh
 tag @a remove muerte.brume_death
 tag @a remove muerte.bountied
 scoreboard players set @a[tag=muerte.participant] muerte.bonus 0

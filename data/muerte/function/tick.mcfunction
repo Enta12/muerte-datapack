@@ -92,7 +92,7 @@ execute if score #g muerte.coli matches 0 as @a[scores={muerte.ach_coins=1..}] u
 execute if score #g muerte.coli matches 0 as @a[tag=!muerte.participant,scores={muerte.ach_coins=1..}] run function muerte:ach/pay
 
 # ---------------- Pacte / Esprit / Boutique
-execute if score $match muerte.state matches 2 as @a[tag=muerte.alive,tag=!muerte.spirit] run function muerte:pact/scan
+execute if score $match muerte.state matches 2 as @a[tag=muerte.pactholder,tag=muerte.alive,tag=!muerte.spirit] run function muerte:pact/scan
 execute as @e[type=minecraft:interaction,tag=muerte.shop] at @s if data entity @s interaction run function muerte:shop/click
 # Shop priest: Balca skin team (read by ETF) set once, also on counters created earlier
 execute as @e[type=minecraft:villager,tag=muerte.shop_villager,tag=!muerte.shop_skin2] at @s run function muerte:shop/skin
@@ -110,13 +110,18 @@ execute as @a[tag=muerte.pact_tp] run function muerte:pact/late_check
 # Pseudo cache sous une tete / un crane
 execute as @a[tag=muerte.participant,scores={muerte.id=1..}] run function muerte:nametag/update
 
-# Pactes de Balca : etat du sceau mis a jour dans les inventaires (toutes les secondes)
+# Pactes de Balca : etat du sceau verifie quand le Pacte est pris en main, a l'arrivee dans l'inventaire
+# (avancement interne) et par un balayage de securite toutes les 5 minutes (plus chaque seconde)
+execute as @a[tag=muerte.pactholder] run function muerte:pact/held_check
 execute store result score #g muerte.coli run time query gametime
-scoreboard players operation #g muerte.coli %= #20 muerte.coli
+scoreboard players operation #g muerte.coli %= #6000 muerte.coli
 execute if score #g muerte.coli matches 0 as @a run function muerte:pact/refresh
 
-# ---------------- Skin zombies (team muerte.zs_<id> read by the ETF client mod); rolled at any time
-execute as @e[type=minecraft:zombie,tag=!muerte.zrolled] at @s run function muerte:zskin/roll
+# Esprits : particules quand ils bougent
+execute as @a[tag=muerte.spirit,tag=muerte.alive] if score @s muerte.walk matches 1.. at @s run particle minecraft:soul ~ ~0.1 ~ 0.25 0.05 0.25 0.01 3
+execute as @a[tag=muerte.spirit,tag=muerte.alive] if score @s muerte.sprint matches 1.. at @s run particle minecraft:soul_fire_flame ~ ~0.1 ~ 0.25 0.05 0.25 0.01 4
+scoreboard players set @a[tag=muerte.spirit] muerte.walk 0
+scoreboard players set @a[tag=muerte.spirit] muerte.sprint 0
 
 # ---------------- Avatars: shop counter (buy, then send to an end place), transformation animation
 execute as @e[type=minecraft:zombie,tag=muerte.av_anim] at @s run function muerte:avatar/anim

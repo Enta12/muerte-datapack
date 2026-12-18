@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "pact": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:echo_shard",
+            "predicates": {
+              "minecraft:custom_data": {
+                "muerte_pact": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "muerte:pact/inv_changed"
+  }
+}

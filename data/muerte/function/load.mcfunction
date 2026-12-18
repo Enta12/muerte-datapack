@@ -55,6 +55,12 @@ scoreboard objectives add muerte.gen dummy
 scoreboard objectives add muerte.killer dummy
 scoreboard objectives add muerte.target dummy
 scoreboard objectives add muerte.pact_cell dummy
+scoreboard objectives add muerte.pact_held dummy
+scoreboard objectives add muerte.walk minecraft.custom:minecraft.walk_one_cm
+scoreboard objectives add muerte.sprint minecraft.custom:minecraft.sprint_one_cm
+scoreboard players set #6000 muerte.coli 6000
+# One-time sweep: tag current Pacte holders
+execute as @a run function muerte:pact/refresh
 scoreboard objectives add muerte.potion_t dummy
 scoreboard objectives add muerte.sp minecraft.used:minecraft.splash_potion
 scoreboard objectives add muerte.lp minecraft.used:minecraft.lingering_potion
