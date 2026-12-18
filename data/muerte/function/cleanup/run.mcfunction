@@ -60,6 +60,7 @@ data remove storage muerte:match endplace
 
 # Faux joueurs d'état
 scoreboard players set $match muerte.state 0
+function zskin:island_off
 scoreboard players set $time muerte.time 0
 scoreboard players set $grace muerte.time 0
 scoreboard players set $next muerte.id 0
