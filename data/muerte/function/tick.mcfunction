@@ -69,6 +69,7 @@ execute if score $match muerte.state matches 2 if score $r muerte.fog matches 1.
 execute if score $match muerte.state matches 2 if score $time muerte.time matches ..12000 unless score $revealed muerte.state matches 1 run function muerte:endplace/reveal
 execute if score $match muerte.state matches 2 if score $time muerte.time matches 0 unless score $endopen muerte.state matches 1 unless score $endwon muerte.state matches 1 run function muerte:endplace/open
 execute if score $revealed muerte.state matches 1 as @e[type=minecraft:marker,tag=muerte.endmark] at @s run function muerte:endplace/fx
+execute if score $revealed muerte.state matches 1 as @e[type=minecraft:armor_stand,tag=muerte.endmark,tag=!muerte.wpset] run function muerte:endplace/waypoint
 execute if score $match muerte.state matches 2 if score $endopen muerte.state matches 1 as @e[type=minecraft:marker,tag=muerte.endmark,limit=1] at @s as @a[tag=muerte.alive,tag=!muerte.spirit,distance=..3,limit=1,sort=nearest] run function muerte:endplace/win
 
 # ---------------- Colisee

@@ -69,6 +69,7 @@ scoreboard players set $time muerte.time 72000
 
 # État : décompte (les coups ne comptent pas encore)
 scoreboard players set $match muerte.state 1
+function zskin:island_on
 
 # Barre de boss — temps restant
 bossbar remove muerte:timer
