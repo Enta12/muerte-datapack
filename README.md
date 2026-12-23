@@ -53,7 +53,7 @@ Configuration conservée entre les parties : Brume, Lieux de la Fin, points du C
 
 ## Dépendance
 
-`coin-datapack` et [zombie-skins](https://github.com/Enta12/zombie-skins) doivent être chargés dans le même monde (zombie-skins fournit les skins de zombie utilisés par les Avatars ; ses commandes `zskin:*` remplacent les anciennes `muerte:zskin/*`, `admin/zombie_chance` et `admin/zombie_base`). Au premier chargement, zombie-skins reprend les skins, les chances et les zombies existants. Charger les deux packs ensemble la première fois. Format de pack aligné sur celui des pièces : `min_format` 88, `max_format` 101.1.
+`coin-datapack` et [zombie-skins](https://github.com/Enta12/zombie-skins) doivent être chargés dans le même monde (zombie-skins fournit les skins de zombie utilisés par les Avatars ; ses commandes `zskin:*` remplacent les anciennes `muerte:zskin/*`, `admin/zombie_chance` et `admin/zombie_base`). Au premier chargement, zombie-skins reprend les skins, les chances et les zombies existants. Charger les deux packs ensemble la première fois. Format de pack aligné sur celui des pièces : `min_format` 88, `max_format` 129.0.
 
 ## CI/CD
 
